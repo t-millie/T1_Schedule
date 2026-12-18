@@ -2587,7 +2587,7 @@
   "standings": {
     "season": "2027 LCK컵",
     "rows": [],
-    "note": "시즌이 시작되면 순위가 표시됩니다.",
+    "note": "시즌 개막 후 순위 표시",
     "source": "https://lolesports.com/ko-KR/leagues/lck"
   },
   "birthdays": [
@@ -2624,7 +2624,7 @@
         "name": "NOL 티켓",
         "url": "https://nol.yanolja.com/ticket/genre/sports/lck"
       },
-      "note": "입장·좌석 규정은 경기별 예매 페이지 공지 기준"
+      "note": "입장·좌석 규정: 예매 페이지 공지 기준"
     },
     {
       "id": "inspire",
@@ -2665,7 +2665,7 @@
       "id": "nagoya",
       "name": "일본 나고야",
       "what": "2027 월즈 스위스 스테이지",
-      "note": "경기장은 아직 발표되지 않았습니다",
+      "note": "경기장 미발표",
       "source": "https://www.invenglobal.com/articles/28578/from-nagoya-to-seoul-2027-lol-world-championship-to-be-co-hosted-by-korea-and-japan"
     },
     {
@@ -2673,7 +2673,7 @@
       "name": "스페인 발렌시아 Feria Valencia",
       "what": "MSI 2027",
       "map": "Feria Valencia",
-      "note": "날짜와 예매처는 아직 발표되지 않았습니다"
+      "note": "날짜·예매처 미발표"
     }
   ]
 }
