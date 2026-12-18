@@ -2360,6 +2360,14 @@
         "win": false,
         "score": "1:3"
       }
+    },
+    {
+      "id": "oner-bday-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "오너 생일",
+      "start": "2026-12-24T00:00+09:00",
+      "allDay": true
     }
   ],
   "standings": {
