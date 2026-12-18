@@ -14,7 +14,8 @@ API = "https://esports-api.lolesports.com/persisted/gw/"
 KEY = "0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z"  # public key used by lolesports.com itself
 TEAM = "T1"
 KST = dt.timezone(dt.timedelta(hours=9))
-INTL = ("msi", "worlds", "first_stand")
+INTL = ("msi", "worlds", "first_stand", "ewc_lol")
+SINCE = dt.datetime(dt.datetime.now(KST).year - 1, 1, 1, tzinfo=KST)  # keep last season + this one
 LCK_VENUE = "CHZZK 롤파크 (서울 종로구 그랑서울)"
 
 
@@ -29,9 +30,7 @@ def get(endpoint, **params):
 def leagues():
     """Korean and international leagues (LCK, LCK Cup, First Stand, MSI, Worlds...)."""
     out = {}
-    all_lgs = get("getLeagues", hl="en-US")["leagues"]  # English: region names are not translated
-    (ROOT / "tools" / "leagues.txt").write_text("\n".join(f"{l.get('id')}\t{l.get('slug')}\t{l.get('name')}\t{l.get('region')}" for l in all_lgs) + "\n", encoding="utf-8")
-    for lg in all_lgs:
+    for lg in get("getLeagues", hl="en-US")["leagues"]:  # English: region names are not translated
         region = (lg.get("region") or "").upper()
         if region in ("KOREA", "INTERNATIONAL") or lg.get("slug", "").startswith("lck") or lg.get("slug") in INTL:
             out[lg["id"]] = lg
@@ -52,7 +51,7 @@ def schedule(league_ids):
         events += data.get("events", [])
         newer = data.get("pages", {}).get("newer")
     # Older pages back to Jan 1 of last year, so past seasons keep their full results.
-    since = dt.datetime(dt.datetime.now(KST).year - 1, 1, 1, tzinfo=KST)
+    since = SINCE
     for _ in range(40):
         if not older:
             break
@@ -85,7 +84,8 @@ def to_item(ev, league_info):
         "kind": "match",
         "cat": "intl" if intl else "league",
         "status": "confirmed",
-        "tour": " ".join(x for x in [lg.get("name"), ev.get("blockName")] if x),
+        # The LCK Cup (Jan-Mar) is published under the LCK league; label it so fans can tell.
+        "tour": " ".join(x for x in [("LCK컵" if slug == "lck" and start.month <= 3 else lg.get("name")), ev.get("blockName")] if x),
         "start": start.isoformat(timespec="minutes"),
         "opp": opp.get("name") if opp.get("code") != "TBD" else "미정",
         "bo": f"BO{strat['count']}" if strat.get("type") == "bestOf" and strat.get("count") else None,
@@ -109,7 +109,7 @@ def main():
     try:
         lgs = leagues()
         by_slug = {lg["slug"]: lg for lg in lgs.values()}
-        fetched = [x for x in (to_item(e, by_slug) for e in schedule(list(lgs))) if x]
+        fetched = [x for x in (to_item(e, by_slug) for e in schedule(list(lgs))) if x and x["start"] >= SINCE.isoformat()[:10]]
     except Exception as e:  # API down: keep what we have
         print("LoL Esports API failed:", e)
         return 0
@@ -119,6 +119,7 @@ def main():
         for extra in ("vod", "note", "ticketNote", "venue"):
             if extra in old.get(k, {}) and extra not in e:
                 e[extra] = old[k][extra]
+    old = {k: v for k, v in old.items() if v["start"] >= SINCE.isoformat()[:10]}
     merged = {**old, **new}  # matches that dropped off the API window stay as they were
     manual = [e for e in D["events"] if not e["id"].startswith("lol-")]
     D["events"] = manual + sorted(merged.values(), key=lambda e: e["start"])

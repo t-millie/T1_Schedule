@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add schedule.json cal tools/leagues.txt
+          git add -A schedule.json cal
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "자동 일정 업데이트 $(TZ=Asia/Seoul date +%Y-%m-%d)"
           git push
