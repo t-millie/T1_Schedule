@@ -2611,5 +2611,69 @@
       "name": "오너",
       "md": "12-24"
     }
+  ],
+  "venues": [
+    {
+      "id": "lolpark",
+      "name": "CHZZK 롤파크",
+      "what": "LCK · LCK컵 정규 경기",
+      "address": "서울 종로구 종로 33 그랑서울 3층",
+      "map": "CHZZK 롤파크",
+      "transit": "1호선 종각역 바로 앞",
+      "tickets": {
+        "name": "NOL 티켓",
+        "url": "https://nol.yanolja.com/ticket/genre/sports/lck"
+      },
+      "note": "입장·좌석 규정은 경기별 예매 페이지 공지 기준"
+    },
+    {
+      "id": "inspire",
+      "name": "인스파이어 아레나",
+      "what": "2026 T1 홈그라운드 (4월 24~26일)",
+      "address": "인천 중구 영종도 인스파이어 리조트",
+      "map": "인스파이어 아레나",
+      "source": "https://www.ddaily.co.kr/page/view/2026030909333553778"
+    },
+    {
+      "id": "kspo",
+      "name": "KSPO DOME",
+      "what": "2026 T1 홈그라운드 (8월)",
+      "address": "서울 송파구 올림픽로 424 올림픽공원",
+      "map": "KSPO DOME",
+      "transit": "5호선 올림픽공원역",
+      "source": "https://www.ddaily.co.kr/page/view/2026070310482121390"
+    },
+    {
+      "id": "suwon",
+      "name": "수원컨벤션센터",
+      "what": "2027 월즈 8강 · 4강",
+      "address": "경기 수원시 영통구 광교중앙로 140",
+      "map": "수원컨벤션센터",
+      "transit": "신분당선 광교중앙역",
+      "source": "https://biz.heraldcorp.com/article/10936855"
+    },
+    {
+      "id": "seoularena",
+      "name": "서울 아레나",
+      "what": "2027 월즈 결승",
+      "address": "서울 도봉구 창동 (건설 중)",
+      "map": "서울아레나 창동",
+      "transit": "1·4호선 창동역",
+      "source": "https://www.invenglobal.com/articles/28578/from-nagoya-to-seoul-2027-lol-world-championship-to-be-co-hosted-by-korea-and-japan"
+    },
+    {
+      "id": "nagoya",
+      "name": "일본 나고야",
+      "what": "2027 월즈 스위스 스테이지",
+      "note": "경기장은 아직 발표되지 않았습니다",
+      "source": "https://www.invenglobal.com/articles/28578/from-nagoya-to-seoul-2027-lol-world-championship-to-be-co-hosted-by-korea-and-japan"
+    },
+    {
+      "id": "valencia",
+      "name": "스페인 발렌시아 Feria Valencia",
+      "what": "MSI 2027",
+      "map": "Feria Valencia",
+      "note": "날짜와 예매처는 아직 발표되지 않았습니다"
+    }
   ]
 }

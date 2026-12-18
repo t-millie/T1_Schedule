@@ -54,7 +54,7 @@ FEEDS = {
     "all": ("티밀리 · T1 전체 일정", lambda e: True),
     "matches": ("티밀리 · T1 경기", lambda e: e.get("kind") in ("match", "event")),
     "tickets": ("티밀리 · T1 티켓팅", lambda e: e.get("kind") == "ticket"),
-    "events": ("티밀리 · T1 굿즈·이벤트", lambda e: e.get("kind") in ("goods", "fan", "bday")),
+    "events": ("티밀리 · T1 이벤트", lambda e: e.get("kind") in ("goods", "fan", "bday")),
 }
 # Player birthdays: this year and next, as all-day items.
 _y = dt.date.today().year
