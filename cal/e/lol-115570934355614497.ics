@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lol-115570934355614497@t1-milly
+DTSTAMP:20261218T041346Z
+SUMMARY:T1 vs Team Liquid Alienware (승 3:0)
+DTSTART:20260628T030000Z
+DTEND:20260628T080000Z
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T1 vs Team Liquid Alienware (승 3:0)
+TRIGGER:-PT30M
+END:VALARM
+DESCRIPTION:MSI 플레이-인 토너먼트 스테이지\nBO5\n생중계: 치지직 https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0 / SOOP https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports / LoL Esports https://lolesports.com/ko-KR\n비공식 팬 제작 · 티밀리
+URL:https://lolesports.com/ko-KR/leagues/msi
+END:VEVENT
+END:VCALENDAR

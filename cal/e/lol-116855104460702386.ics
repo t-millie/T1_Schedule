@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lol-116855104460702386@t1-milly
+DTSTAMP:20261218T041346Z
+SUMMARY:T1 vs Gen.G Esports (패 1:2)
+DTSTART:20260719T100000Z
+DTEND:20260719T130000Z
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T1 vs Gen.G Esports (패 1:2)
+TRIGGER:-PT30M
+END:VALARM
+DESCRIPTION:Esports World Cup 결승\nBO3\n생중계: 치지직 https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0 / SOOP https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports / LoL Esports https://lolesports.com/ko-KR\n비공식 팬 제작 · 티밀리
+URL:https://lolesports.com/ko-KR/leagues/ewc_lol
+END:VEVENT
+END:VCALENDAR

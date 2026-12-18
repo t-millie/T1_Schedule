@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lol-116929405398989053@t1-milly
+DTSTAMP:20261218T041346Z
+SUMMARY:T1 vs NONGSHIM RED FORCE (패 0:1)
+DTSTART:20260727T094500Z
+DTEND:20260727T111500Z
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T1 vs NONGSHIM RED FORCE (패 0:1)
+TRIGGER:-PT30M
+END:VALARM
+LOCATION:CHZZK 롤파크 (서울 종로구 그랑서울)
+DESCRIPTION:KeSPA Cup 그룹\nBO1\n생중계: 치지직 https://chzzk.naver.com/search?query=LCK / SOOP https://www.sooplive.co.kr/search?szKeyword=LCK / LoL Esports https://lolesports.com/ko-KR/leagues/lck\n예매: NOL 티켓 (LCK) https://nol.yanolja.com/ticket/genre/sports/lck\n비공식 팬 제작 · 티밀리
+URL:https://lolesports.com/ko-KR/leagues/kespa_cup
+END:VEVENT
+END:VCALENDAR

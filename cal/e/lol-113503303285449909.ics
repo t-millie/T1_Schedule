@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lol-113503303285449909@t1-milly
+DTSTAMP:20261218T041346Z
+SUMMARY:T1 vs Hanwha Life Esports (승 3:0)
+DTSTART:20250615T060000Z
+DTEND:20250615T110000Z
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:T1 vs Hanwha Life Esports (승 3:0)
+TRIGGER:-PT30M
+END:VALARM
+LOCATION:CHZZK 롤파크 (서울 종로구 그랑서울)
+DESCRIPTION:LCK 대표 선발전\nBO5\n생중계: 치지직 https://chzzk.naver.com/search?query=LCK / SOOP https://www.sooplive.co.kr/search?szKeyword=LCK / LoL Esports https://lolesports.com/ko-KR/leagues/lck\n예매: NOL 티켓 (LCK) https://nol.yanolja.com/ticket/genre/sports/lck\n비공식 팬 제작 · 티밀리
+URL:https://lolesports.com/ko-KR/leagues/lck
+END:VEVENT
+END:VCALENDAR
