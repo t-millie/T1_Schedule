@@ -52,6 +52,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--intl);outline-offse
 .chip[aria-pressed=true]{background:var(--soft);border-color:transparent;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .d-league{background:var(--red)}.d-intl{background:var(--intl)}.d-ticket{background:var(--tk)}.d-goods,.d-fan{background:var(--ev)}
+.years{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.ysum{margin:10px 0 0;font-size:15px;color:var(--sub)}.ysum b{color:var(--red)}
 .past{margin:8px 0 0;font-size:14px;color:var(--sub);text-decoration:underline;min-height:40px}
 .mhead{font-size:18px;font-weight:900;margin:22px 0 8px;padding:0 0 6px;border-bottom:2px solid var(--line)}
 .evs{display:flex;flex-direction:column;gap:8px}
@@ -184,7 +186,7 @@ footer a{color:var(--sub)}
         <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 17 · <a href="guide.html">설치 가이드</a></p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 18 · <a href="guide.html">설치 가이드</a></p>
   </section>
 
   <footer>
@@ -229,7 +231,7 @@ const EV = D.events.map(e => {
 }).sort((a,b) => a.sort - b.sort);
 
 const todayKey = keyOf(new Date());
-let st = Object.assign({view:'agenda', f:'all'}, store.get('t1cal', {}), {past:false, ym: todayKey.slice(0,7)});
+let st = Object.assign({view:'agenda', f:'all'}, store.get('t1cal', {}), {year:null, ym: todayKey.slice(0,7)});
 const saveSt = () => store.set('t1cal', {view:st.view, f:st.f});
 const vis = e => st.f === 'all' || e.ty === st.f || (st.f === 'event' && (e.ty === 'goods' || e.ty === 'fan'));
 
@@ -284,11 +286,17 @@ function renderNext(){
 }
 
 function renderAgenda(){
-  const curM = todayKey.slice(0,7);
-  const all = EV.filter(vis);
-  const list = all.filter(e => st.past || (e.s ? (e.ek||e.k) >= todayKey : e.m >= curM));
-  if (!list.length) return `<p class="empty">표시할 일정이 없어요.</p>`;
-  let out = '', lastM = '';
+  const years = [...new Set(EV.map(e => e.m.slice(0,4)))].sort();
+  if (!st.year || !years.includes(st.year)) {
+    const curM = todayKey.slice(0,7);
+    const up = EV.find(e => e.s ? (e.ek||e.k) >= todayKey : e.m >= curM);
+    st.year = up ? up.m.slice(0,4) : todayKey.slice(0,4);
+  }
+  const yearBar = `<div class="years" role="tablist" aria-label="연도">${years.map(y => `<button class="chip" data-year="${y}" aria-pressed="${y===st.year}">${y}년</button>`).join('')}</div>`;
+  const list = EV.filter(vis).filter(e => e.m.slice(0,4) === st.year);
+  if (!list.length) return yearBar + `<p class="empty">${st.year}년에 표시할 일정이 없어요.</p>`;
+  const done = list.filter(e => e.result).length, wins = list.filter(e => e.result?.win).length;
+  let out = yearBar + (done ? `<p class="ysum">${st.year}년 T1 경기 결과 <b>${wins}승 ${done-wins}패</b></p>` : ''), lastM = '';
   for (const e of list) {
     if (e.m !== lastM) {
       if (lastM) out += `</div>`;
@@ -304,8 +312,6 @@ function renderAgenda(){
     out += chip(e, dl);
   }
   out += `</div>`;
-  const hidden = all.length - list.length;
-  if (!st.past && hidden > 0) out = `<button class="past" id="pastBtn">지난 일정 ${hidden}개 보기 (결과 포함)</button>` + out;
   return out;
 }
 
@@ -416,12 +422,12 @@ function render(){
 document.addEventListener('click', async ev => {
   const t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.id) return openSheet(t.dataset.id);
+  if (t.dataset.year) { if (t.dataset.year !== st.year) { st.year = t.dataset.year; history.pushState({view: st.view, year: st.year}, ''); render(); } return; }
   if (t.dataset.f) { st.f = t.dataset.f; saveSt(); return render(); }
   if (t.dataset.tab) { if (t.dataset.tab !== st.view) { st.view = t.dataset.tab; history.pushState({view: st.view}, ''); saveSt(); render(); } return scrollTo({top:0}); }
   switch (t.id) {
     case 'todayBtn': st.ym = todayKey.slice(0,7); render(); scrollTo({top:0,behavior:'smooth'}); break;
     case 'prevM': case 'nextM': { let [y,m] = st.ym.split('-').map(Number); m += t.id==='nextM'?1:-1; if(m<1){m=12;y--} if(m>12){m=1;y++} st.ym=`${y}-${pad(m)}`; render(); break; }
-    case 'pastBtn': st.past = true; history.pushState({view: st.view, past: true}, ''); render(); break;
     case 'closeSh': closeSheet(); break;
     case 'goInfo': hideSheet(); st.view='info'; history.replaceState({view:'info'}, ''); saveSt(); render(); scrollTo({top:0}); break;
   }
@@ -443,7 +449,7 @@ if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
 history.replaceState({view: st.view}, '');
 addEventListener('popstate', e => {
   const s = e.state || {view: 'agenda'};
-  st.past = !!s.past;
+  if (s.year) st.year = s.year;
   if (s.view && s.view !== st.view) { st.view = s.view; saveSt(); }
   render();
   if (s.open) openSheet(s.open, true); else hideSheet();
@@ -454,7 +460,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '17';
+const APP_VERSION = '18';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

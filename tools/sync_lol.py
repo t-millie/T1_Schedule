@@ -49,9 +49,18 @@ def schedule(league_ids):
         data = get("getSchedule", leagueId=ids, pageToken=newer)["schedule"]
         events += data.get("events", [])
         newer = data.get("pages", {}).get("newer")
-    if older:  # one older page so recent results stay visible
+    # Older pages back to Jan 1 of last year, so past seasons keep their full results.
+    since = dt.datetime(dt.datetime.now(KST).year - 1, 1, 1, tzinfo=KST)
+    for _ in range(40):
+        if not older:
+            break
         data = get("getSchedule", leagueId=ids, pageToken=older)["schedule"]
-        events += data.get("events", [])
+        page = data.get("events", [])
+        events += page
+        older = data.get("pages", {}).get("older")
+        starts = [dt.datetime.fromisoformat(e["startTime"].replace("Z", "+00:00")) for e in page if e.get("startTime")]
+        if not starts or min(starts) < since:
+            break
     return events
 
 
