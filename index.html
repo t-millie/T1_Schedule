@@ -214,7 +214,7 @@ let D;
 try { D = await (await fetch('schedule.json', {cache:'no-cache'})).json(); }
 catch (e) { document.getElementById('view').innerHTML = '<p class="empty">일정을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; return; }
 
-const SHORT = {'Gen.G':'GEN','한화생명e스포츠':'HLE','Hanwha Life Esports':'HLE','kt 롤스터':'KT','KT Rolster':'KT','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','농심 레드포스':'NS','Nongshim RedForce':'NS','DN SOOPers':'DNS','DN 수퍼스':'DNS','OK저축은행 브리온':'BRO','HANJIN BRION':'BRO','한진 브리온':'BRO'};
+const SHORT = {'Gen.G Esports':'GEN','KIWOOM DRX':'DRX','kt Rolster':'KT','Hanwha Life Esports':'HLE','Gen.G':'GEN','한화생명e스포츠':'HLE','Hanwha Life Esports':'HLE','kt 롤스터':'KT','KT Rolster':'KT','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','농심 레드포스':'NS','Nongshim RedForce':'NS','DN SOOPers':'DNS','DN 수퍼스':'DNS','OK저축은행 브리온':'BRO','HANJIN BRION':'BRO','한진 브리온':'BRO'};
 const abbr = n => SHORT[n] || String(n||'?').replace(/[^A-Za-z0-9가-힣]/g,'').slice(0,3).toUpperCase();
 // colour/filter type of an item
 const typeOf = e => ['ticket','goods','fan'].includes(e.kind) ? e.kind : (e.cat || 'league');

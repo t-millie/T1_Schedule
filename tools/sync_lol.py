@@ -14,6 +14,7 @@ API = "https://esports-api.lolesports.com/persisted/gw/"
 KEY = "0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z"  # public key used by lolesports.com itself
 TEAM = "T1"
 KST = dt.timezone(dt.timedelta(hours=9))
+INTL = ("msi", "worlds", "first_stand")
 LCK_VENUE = "CHZZK 롤파크 (서울 종로구 그랑서울)"
 
 
@@ -28,9 +29,9 @@ def get(endpoint, **params):
 def leagues():
     """Korean and international leagues (LCK, LCK Cup, First Stand, MSI, Worlds...)."""
     out = {}
-    for lg in get("getLeagues")["leagues"]:
+    for lg in get("getLeagues", hl="en-US")["leagues"]:  # English: region names are not translated
         region = (lg.get("region") or "").upper()
-        if region in ("KOREA", "INTERNATIONAL") or lg.get("slug", "").startswith("lck"):
+        if region in ("KOREA", "INTERNATIONAL") or lg.get("slug", "").startswith("lck") or lg.get("slug") in INTL:
             out[lg["id"]] = lg
     return out
 
@@ -65,7 +66,7 @@ def to_item(ev, league_info):
     lg = ev.get("league") or {}
     slug = lg.get("slug", "")
     region = (league_info.get(slug, {}).get("region") or "").upper()
-    intl = region == "INTERNATIONAL" or slug in ("msi", "worlds", "first_stand")
+    intl = region == "INTERNATIONAL" or slug in INTL
     start = dt.datetime.fromisoformat(ev["startTime"].replace("Z", "+00:00")).astimezone(KST)
     strat = m.get("strategy") or {}
     item = {
