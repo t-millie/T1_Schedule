@@ -322,7 +322,7 @@ function renderMonth(){
   const startDow = new Date(Date.UTC(y, m-1, 1)).getUTCDay();
   const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const tba = EV.filter(vis).filter(e => !e.s && e.m === st.ym);
-  const total = Math.ceil((startDow + dim)/7)*7, weeks = [];
+  const total = Math.ceil((startDow + dim)/7)*7, weeks = [], wkData = [], segs = {};
   const keyAt = i => { const d = new Date(Date.UTC(y, m-1, 1 - startDow + i)); return [d, `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`]; };
   for (let w=0; w<total/7; w++){
     const days = Array.from({length:7}, (_,i) => keyAt(w*7+i));
@@ -340,9 +340,23 @@ function renderMonth(){
       for (let c=x.a; c<=x.b; c++) lanes[L][c] = true;
       x.lane = L;
     }
-    const n = lanes.length;
+    wkData.push({days, evs, n: lanes.length});
+    for (const x of evs) (segs[x.e.id] ||= []).push(x);
+  }
+  // Labels: an event cut across week rows with only one day per row gets its name split
+  // word by word across the rows (오사카 | 팬미팅). Other one-day pieces of a longer bar stay one line.
+  for (const list of Object.values(segs)) {
+    const e = list[0].e, name = e.kind==='ticket' ? (e.short||'티켓') : (e.short||e.title);
+    if (list.length < 2 || e.kind === 'match') continue;
+    const words = String(name).split(' ');
+    if (list.every(x => x.a === x.b) && words.length >= list.length) {
+      const per = Math.ceil(words.length / list.length);
+      list.forEach((x,i) => x.label = `<span class="ln">${esc(words.slice(i*per, (i+1)*per).join(' '))}</span>`);
+    } else list.forEach(x => { if (x.a === x.b) x.label = `<span class="ln">${esc(name)}</span>`; });
+  }
+  for (const {days, evs, n} of wkData) {
     const cells = days.map(([d,k],i) => `<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}" style="grid-column:${i+1};grid-row:1 / span ${n+2}"><div class="n">${d.getUTCDate()}</div></div>`).join('');
-    const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}">${mcLabel(x.e, x.b===x.a)}</button>`).join('');
+    const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}">${x.label || mcLabel(x.e, x.b===x.a)}</button>`).join('');
     weeks.push(`<div class="wk" style="grid-template-rows:28px repeat(${n},auto) minmax(6px,1fr)">${cells}${bars}</div>`);
   }
   return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
@@ -457,7 +471,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 31 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 32 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -477,7 +491,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '31';
+const APP_VERSION = '32';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
