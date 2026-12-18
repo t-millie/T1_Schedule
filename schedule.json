@@ -130,7 +130,8 @@
       "source": "https://www.invenglobal.com/articles/29107/2027-t1-announcement-to-be-streamed-live-online-on-soop",
       "short": "T1 출정식",
       "link": "https://www.sooplive.co.kr/station/t1esports",
-      "linkName": "SOOP T1 채널"
+      "linkName": "SOOP T1 채널",
+      "map": "서울 서초구 서초대로77길 55"
     },
     {
       "id": "t1-saga-osaka-2026",
@@ -2620,14 +2621,16 @@
           "name": "에이블리"
         },
         {
-          "name": "T1 플래그십 스토어 강남"
+          "name": "T1 플래그십 스토어 강남",
+          "map": "서울 서초구 서초대로77길 55"
         },
         {
           "name": "T1 BASE CAMP 홍대",
           "map": "서울 마포구 양화로 147"
         },
         {
-          "name": "T1 BASE CAMP 부산"
+          "name": "T1 BASE CAMP 부산",
+          "map": "부산 해운대구 구남로 37"
         }
       ]
     }
