@@ -13,7 +13,7 @@ const firebaseConfig = {
   appId: '1:878482073750:web:606985ef16f35bd88afab7'
 };
 // Public "Web Push certificate" key from Firebase > Project settings > Cloud Messaging.
-export const VAPID_KEY = '';
+export const VAPID_KEY = 'BC0tuBgo5iR758zp2u2gFPpH2JB_DAdXwjCy8BtMS2vt77atMhw-CWxiJfvjyPn5ZvxGFvJE77KYyg1sHaSd3MY';
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
