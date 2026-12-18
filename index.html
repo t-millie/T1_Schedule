@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#131314);--ink:light-dark(#1f1f1f,#e3e3e3);--sub:light-dark(#5f6368,#a8abb0);
 --line:light-dark(#e3e3e3,#2e2f31);--soft:light-dark(#f4f4f4,#1f2022);--card:light-dark(#ffffff,#1b1c1e);
---red:#e2012d;--intl:light-dark(#1967d2,#8ab4f8);--tk:light-dark(#b07d00,#f2c14e);--ev:light-dark(#0b8043,#5bd08f)}
+--red:#e2012d;--intl:light-dark(#1967d2,#8ab4f8);--tk:light-dark(#b07d00,#f2c14e);--ev:light-dark(#0b8043,#5bd08f);--pk:light-dark(#d6337f,#f48fb8)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit}
@@ -54,6 +54,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .ev.intl{background:var(--intl);color:light-dark(#fff,#0b1d3a)}
 .ev.ticket{background:var(--tk);color:light-dark(#fff,#2a1f00)}
 .ev.goods,.ev.fan{background:var(--ev);color:light-dark(#fff,#062012)}
+.ev.bday{background:var(--pk);color:light-dark(#fff,#2a0616)}
 .ev.tba{background:transparent;color:var(--ink);border:1.5px dashed var(--red)}
 .ev.tba.intl{border-color:var(--intl)}
 .ev .dl{font-size:13.5px;opacity:.85}
@@ -91,6 +92,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .cell.now .n{background:var(--red);color:#fff;font-weight:700}
 .mc{position:relative;z-index:1;font-size:11.5px;line-height:1.25;border-radius:3px;padding:2px 4px;margin:0 2px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#fff}
 .mc.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.mc.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.mc.bday{background:var(--pk)}.mc.past.bday{background:color-mix(in srgb,var(--pk) 14%,var(--bg));color:var(--pk)}
 .mc.league{background:var(--red)}.mc.intl{background:var(--intl)}.mc.ticket{background:var(--tk)}.mc.goods,.mc.fan{background:var(--ev)}
 .mc.past{background:var(--soft);color:var(--sub)}
 .mc .mq{display:inline-block;white-space:nowrap}
@@ -213,12 +215,17 @@ catch (e) { document.getElementById('view').innerHTML = '<p class="empty">일정
 
 const SHORT = {'Gen.G Esports':'GEN','Gen.G':'GEN','KIWOOM DRX':'DRX','kt Rolster':'KT','Hanwha Life Esports':'HLE','한화생명e스포츠':'HLE','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','NONGSHIM RED FORCE':'NS','DN SOOPers':'DNS','HANJIN BRION':'BRO','BILIBILI GAMING':'BLG'};
 const abbr = n => SHORT[n] || String(n||'?').replace(/[^A-Za-z0-9가-힣]/g,'').slice(0,3).toUpperCase();
-const typeOf = e => ['ticket','goods','fan'].includes(e.kind) ? e.kind : (e.cat || 'league');
-const TNAME = {league:'리그', intl:'국제전', ticket:'티켓팅', goods:'굿즈', fan:'팬 이벤트'};
+const typeOf = e => ['ticket','goods','fan','bday'].includes(e.kind) ? e.kind : (e.cat || 'league');
+const TNAME = {league:'리그', intl:'국제전', ticket:'티켓팅', goods:'굿즈', fan:'팬 이벤트', bday:'선수 생일'};
 const res = v => typeof v === 'string' ? D.links?.[v] : v;
 
 const now0 = new Date();
-const EV = D.events.map(e => {
+// Player birthdays repeat every year (schedule.json "birthdays").
+const thisY = new Date().getFullYear();
+const BDAYS = (D.birthdays || []).flatMap(b => [thisY-1, thisY, thisY+1].map(y => ({
+  id: `bday-${b.md}-${y}`, kind: 'bday', status: 'confirmed', title: `${b.name} 생일`, short: `${b.name} 생일`,
+  start: `${y}-${b.md}T00:00+09:00`, allDay: true })));
+const EV = [...D.events, ...BDAYS].map(e => {
   const s = e.start ? new Date(e.start) : null, en = e.end ? new Date(e.end) : null;
   const k = s ? keyOf(s) : null, ek = en ? keyOf(en) : k;
   const past = !!e.result || (e.kind !== 'event' && !!s && (en || new Date(s.getTime() + 4*36e5)) < now0);
@@ -229,13 +236,13 @@ const EV = D.events.map(e => {
 const todayKey = keyOf(new Date());
 let st = Object.assign({view:'agenda', f:'all'}, store.get('t1cal', {}), {year:null, ym: todayKey.slice(0,7)});
 const saveSt = () => store.set('t1cal', {view:st.view, f:st.f});
-const vis = e => { const f = curF(); return (st.view === 'month' || isGame(e)) && (f === 'all' || e.ty === f || (f === 'event' && ['goods','fan','ticket'].includes(e.ty))); };
+const vis = e => { const f = curF(); return (st.view === 'month' || isGame(e)) && (f === 'all' || e.ty === f || (f === 'event' && ['goods','fan','ticket','bday'].includes(e.ty))); };
 
 // Filters: only categories that actually have items.
 // 경기 일정 tab = matches (and tournament placeholders) only; 캘린더 = everything.
 const isGame = e => e.kind === 'match' || e.kind === 'event';
 const FILTERS = [['all','전체'],['league','리그'],['intl','국제전'],['event','이벤트']];
-const present = new Set(EV.map(e => ['goods','fan','ticket'].includes(e.ty) ? 'event' : e.ty));
+const present = new Set(EV.map(e => ['goods','fan','ticket','bday'].includes(e.ty) ? 'event' : e.ty));
 const shownFilters = () => FILTERS.filter(([k]) => k === 'all' || (present.has(k) && (st.view === 'month' || ['league','intl'].includes(k))));
 const curF = () => shownFilters().some(([k]) => k === st.f) ? st.f : 'all';
 
@@ -476,7 +483,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.0 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.1 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -496,7 +503,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

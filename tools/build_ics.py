@@ -54,8 +54,12 @@ FEEDS = {
     "all": ("티밀리 · T1 전체 일정", lambda e: True),
     "matches": ("티밀리 · T1 경기", lambda e: e.get("kind") in ("match", "event")),
     "tickets": ("티밀리 · T1 티켓팅", lambda e: e.get("kind") == "ticket"),
-    "events": ("티밀리 · T1 굿즈·이벤트", lambda e: e.get("kind") in ("goods", "fan")),
+    "events": ("티밀리 · T1 굿즈·이벤트", lambda e: e.get("kind") in ("goods", "fan", "bday")),
 }
+# Player birthdays: this year and next, as all-day items.
+_y = dt.date.today().year
+D["events"] += [{"id": f"bday-{b['md']}-{y}", "kind": "bday", "title": f"{b['name']} 생일", "allDay": True,
+                 "start": f"{y}-{b['md']}T00:00+09:00"} for b in D.get("birthdays", []) for y in (_y, _y + 1)]
 stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 out = ROOT / "cal"
 out.mkdir(exist_ok=True)
