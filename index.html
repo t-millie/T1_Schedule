@@ -196,6 +196,7 @@ footer a{color:var(--sub)}
   <section id="setView" hidden>
     <div class="sec">
       <h2>알림</h2>
+      <a class="tkbar" href="guide.html" style="text-decoration:none;color:inherit"><span class="dot d-ticket"></span><span><b>처음이세요?</b> 설치·알림 켜는 방법 보기 ›</span></a>
       <div class="box">
         <div class="set"><div class="tx">알림 받기<small id="permNote">휴대폰 알림으로 미리 알려드려요</small></div><label class="sw"><input type="checkbox" id="nOn" aria-label="알림 받기"><span></span></label></div>
         <div class="set"><div class="tx">얼마나 미리 알릴까요?</div><select id="nLead" aria-label="알림 시간"><option value="10">10분 전</option><option value="30" selected>30분 전</option><option value="60">1시간 전</option></select></div>
@@ -214,7 +215,7 @@ footer a{color:var(--sub)}
         <div class="links" id="calLinks"></div>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 8</p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 9</p>
   </section>
 
   <footer>
@@ -277,7 +278,7 @@ const hasPush = () => { try { return !!localStorage.getItem('t1push'); } catch(e
 async function syncPush(){
   try {
     pushErr = S.on ? '알림 등록 준비 중…' : ''; if (st.view === 'settings') renderSettings();
-    pushMod ??= await import('./push.js?v=8');
+    pushMod ??= await import('./push.js?v=9');
     if (S.on) { await pushMod.savePush(S, msg => { pushErr = '알림 등록 중… ' + msg; if (st.view === 'settings') renderSettings(); }); pushErr = ''; }
     else await pushMod.removePush();
   } catch (e) { pushErr = '알림 등록 실패: ' + (e?.code || e?.message || e); console.warn('push', e); }
@@ -522,7 +523,7 @@ document.addEventListener('change', async ev => {
       S.on = p === 'granted';
       permMsg = S.on ? '' : p === 'denied'
         ? '알림이 차단돼 있어요. 휴대폰 설정 > 애플리케이션 > 티밀리(또는 Chrome) > 알림을 허용한 뒤 다시 켜주세요.'
-        : '알림 허용 창이 뜨지 않았어요. 휴대폰 설정 > 애플리케이션 > 티밀리(또는 Chrome) > 알림을 켜고, 크롬에서 이 주소의 사이트 설정 > 알림도 허용한 뒤 다시 켜주세요.';
+        : '알림 허용 창이 뜨지 않았어요. 위의 "설치·알림 켜는 방법 보기"에서 해결 방법을 확인해 주세요.';
       if (!S.on) toast('알림 권한이 아직 허용되지 않았어요');
       else { toast(`일정 ${S.lead}분 전에 알려드릴게요`); try { const reg = await navigator.serviceWorker.ready; await reg.periodicSync?.register('t1-alarms', {minInterval: 15*6e4}); } catch(e) {} }
     } else S.on = false;
@@ -551,7 +552,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 })();
 </script>
 <script>
-const APP_VERSION = '8';
+const APP_VERSION = '9';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

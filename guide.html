@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e2012d">
+<meta name="description" content="티밀리 설치와 알림 켜는 방법 (안드로이드·아이폰)">
+<link rel="icon" href="icons/icon-192.png">
+<title>티밀리 설치·알림 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131314);--ink:light-dark(#1f1f1f,#e3e3e3);--sub:light-dark(#5f6368,#a8abb0);
+--line:light-dark(#e3e3e3,#2e2f31);--soft:light-dark(#f1f3f4,#1f2022);--red:#e2012d;--redsoft:light-dark(#fde7eb,#3a1118);--tksoft:light-dark(#fff4d6,#3a2e10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 20px}
+.top .in{max-width:720px;margin:auto;display:flex;gap:12px;align-items:center}
+.top img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.85);flex:none}
+.top h1{margin:0;font-size:clamp(24px,6vw,32px);line-height:1.1;font-weight:900}
+.top p{margin:4px 0 0;font-size:14px;opacity:.9}
+.wrap{max-width:720px;margin:auto;padding:16px 16px 40px}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;position:sticky;top:8px;z-index:2}
+.seg button{flex:1;min-height:46px;border:0;border-radius:10px;font:inherit;font-weight:700;color:inherit;background:none;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #1967d2;outline-offset:2px}
+h2{font-size:21px;font-weight:900;margin:28px 0 10px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;margin:0 0 18px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.step b{display:block;font-size:17px;margin-top:6px}
+.step p{margin:2px 0 8px;color:var(--sub);font-size:15px}
+.phone{border:2px solid var(--line);border-radius:18px;padding:10px;max-width:300px;background:var(--bg);font-size:14px}
+.bar{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:10px;padding:6px 10px;color:var(--sub);font-size:13px}
+.bar .u{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.menu div{padding:8px 12px;border-bottom:1px solid var(--line)}
+.menu div:last-child{border-bottom:0}
+.hi{background:var(--redsoft);color:var(--red);font-weight:700;position:relative}
+.hi::after{content:"← 이걸 눌러요";position:absolute;right:10px;font-size:12px}
+.home{display:flex;gap:14px;padding:8px 4px}
+.app{display:grid;justify-items:center;gap:4px;font-size:12px}
+.app i{width:46px;height:46px;border-radius:12px;background:var(--soft);display:block}
+.app img{width:46px;height:46px;border-radius:12px}
+.app.me{font-weight:700;color:var(--red)}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:6px 2px}
+.tg{width:44px;height:26px;border-radius:13px;background:var(--red);position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.dlg{margin-top:8px;border-radius:14px;background:var(--soft);padding:12px;text-align:center}
+.dlg .bt{display:flex;gap:8px;margin-top:10px}
+.dlg .bt span{flex:1;border-radius:10px;padding:6px;border:1px solid var(--line)}
+.dlg .bt .y{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.ok{margin-top:8px;border-radius:10px;background:var(--tksoft);padding:8px 10px}
+.share{display:flex;justify-content:center;gap:28px;padding:8px;border-top:1px solid var(--line);margin-top:8px;font-size:18px;color:var(--sub)}
+.share .s{color:var(--red);font-weight:900}
+.box{border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p,details ol{margin:8px 0 0;color:var(--sub);font-size:15px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
+.note{font-size:14px;color:var(--sub)}
+.url{font-weight:700;color:var(--red);overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="icons/icon-192.png" alt="" width="52" height="52">
+  <div><h1>티밀리 설치·알림 가이드</h1><p>3분이면 T1 경기·티켓팅 알림을 받을 수 있어요</p></div>
+</div></header>
+
+<div class="wrap">
+  <p>설치 주소: <span class="url">millie-kim.github.io/T1_Schedule</span></p>
+  <div class="seg" role="tablist">
+    <button role="tab" id="t-and" aria-selected="true">안드로이드</button>
+    <button role="tab" id="t-ios" aria-selected="false">아이폰</button>
+  </div>
+
+  <section id="and">
+    <h2>안드로이드 (크롬)</h2>
+    <div class="step"><span class="num">1</span><div>
+      <b>크롬으로 티밀리 주소를 열어요</b>
+      <p>삼성 인터넷 말고 꼭 <strong>크롬</strong>에서 열어주세요.</p>
+      <div class="phone"><div class="bar"><span>🔒</span><span class="u">millie-kim.github.io/T1_Schedule</span><span>⋮</span></div></div>
+    </div></div>
+    <div class="step"><span class="num">2</span><div>
+      <b>메뉴(⋮)에서 "앱 설치"를 눌러요</b>
+      <p>"홈 화면에 추가"만 보이면 그걸 누른 뒤 <strong>"설치"</strong>를 골라요. 바로가기로 만들면 알림이 잘 안 와요.</p>
+      <div class="phone"><div class="menu"><div>새 탭</div><div>북마크</div><div class="hi">앱 설치</div><div>공유…</div></div></div>
+    </div></div>
+    <div class="step"><span class="num">3</span><div>
+      <b>홈 화면의 티밀리를 열어요</b>
+      <p>휴대폰 설정 → 애플리케이션 목록에 티밀리가 보이면 제대로 설치된 거예요.</p>
+      <div class="phone"><div class="home"><span class="app"><i></i>카메라</span><span class="app me"><img src="icons/icon-192.png" alt="">티밀리</span><span class="app"><i></i>메시지</span></div></div>
+    </div></div>
+    <div class="step"><span class="num">4</span><div>
+      <b>설정 탭 → "알림 받기"를 켜고 "허용"을 눌러요</b>
+      <p>받고 싶은 알림(티켓팅, 경기, 굿즈, 팬 이벤트)과 알림 시간(10분·30분·1시간 전)도 여기서 골라요.</p>
+      <div class="phone"><div class="sw"><span>알림 받기</span><span class="tg"></span></div>
+        <div class="dlg">티밀리에서 알림을 보내도록 허용할까요?<div class="bt"><span>허용 안함</span><span class="y">허용</span></div></div></div>
+    </div></div>
+    <div class="step"><span class="num">5</span><div>
+      <b>노란 상자 문구를 확인해요</b>
+      <p>"알림 등록 중… 1/3 → 3/3"이 지나고 이 문구가 보이면 끝이에요.</p>
+      <div class="phone"><div class="ok">앱을 닫아도 알림이 와요. 설정을 바꾸면 바로 반영돼요.</div></div>
+    </div></div>
+  </section>
+
+  <section id="ios" hidden>
+    <h2>아이폰 (사파리, iOS 16.4 이상)</h2>
+    <div class="step"><span class="num">1</span><div>
+      <b>사파리로 티밀리 주소를 열어요</b>
+      <p>아이폰에서는 <strong>사파리</strong>로 설치해야 알림을 받을 수 있어요. 크롬이나 카카오톡 안 브라우저는 안 돼요.</p>
+      <div class="phone"><div class="bar"><span class="u" style="text-align:center">millie-kim.github.io</span></div></div>
+    </div></div>
+    <div class="step"><span class="num">2</span><div>
+      <b>아래쪽 공유 버튼 → "홈 화면에 추가" → "추가"</b>
+      <p>공유 메뉴를 위로 올리면 "홈 화면에 추가"가 있어요.</p>
+      <div class="phone"><div class="menu"><div>복사</div><div>읽기 목록에 추가</div><div class="hi">홈 화면에 추가</div></div><div class="share"><span>‹</span><span>›</span><span class="s">⇪</span><span>▭</span></div></div>
+    </div></div>
+    <div class="step"><span class="num">3</span><div>
+      <b>홈 화면에 생긴 티밀리를 열어요</b>
+      <p>사파리 창에서는 알림을 켤 수 없어요. 꼭 홈 화면 아이콘으로 열어주세요.</p>
+      <div class="phone"><div class="home"><span class="app"><i></i>사진</span><span class="app me"><img src="icons/icon-192.png" alt="">티밀리</span><span class="app"><i></i>메모</span></div></div>
+    </div></div>
+    <div class="step"><span class="num">4</span><div>
+      <b>설정 탭 → "알림 받기"를 켜고 "허용"을 눌러요</b>
+      <p>받고 싶은 알림 종류와 알림 시간도 여기서 골라요.</p>
+      <div class="phone"><div class="sw"><span>알림 받기</span><span class="tg"></span></div>
+        <div class="dlg">"티밀리"에서 알림을 보내고자 합니다<div class="bt"><span>허용 안 함</span><span class="y">허용</span></div></div></div>
+    </div></div>
+    <div class="step"><span class="num">5</span><div>
+      <b>노란 상자 문구를 확인해요</b>
+      <div class="phone"><div class="ok">앱을 닫아도 알림이 와요. 설정을 바꾸면 바로 반영돼요.</div></div>
+    </div></div>
+  </section>
+
+  <h2>알림이 안 와요</h2>
+  <div class="box">
+    <details><summary>"알림 허용 창이 뜨지 않았어요"라고 나와요</summary>
+      <ol id="fixAnd"><li>크롬에서 티밀리 주소를 열고 주소창 왼쪽 아이콘 → <strong>권한</strong>(또는 사이트 설정) → <strong>알림</strong>을 허용으로 바꿔요.</li><li>휴대폰 설정 → 애플리케이션 → <strong>티밀리</strong>(없으면 Chrome) → 알림을 켜요.</li><li>티밀리로 돌아와 "알림 받기"를 다시 켜요.</li></ol>
+    </details>
+    <details><summary>앱 목록에 티밀리가 없어요</summary>
+      <p>바로가기로 설치된 거예요. 홈 화면의 티밀리를 지우고, 크롬 메뉴(⋮)의 <strong>"앱 설치"</strong>로 다시 설치해 주세요.</p>
+    </details>
+    <details><summary>아이폰에서 "알림 받기" 스위치가 안 켜져요</summary>
+      <p>사파리에서 "홈 화면에 추가"로 설치한 아이콘으로 열었는지 확인해 주세요. iOS 버전이 16.4보다 낮으면 알림을 받을 수 없어요(설정 → 일반 → 정보에서 확인). 그다음 설정 → 알림 → 티밀리에서 알림 허용이 켜져 있는지 봐주세요.</p>
+    </details>
+    <details><summary>설정 탭 맨 아래 버전이 예전 그대로예요</summary>
+      <p>앱을 완전히 닫았다가 다시 열면 새 버전을 받아요. 그래도 그대로면 크롬 메뉴 → 기록 → 인터넷 사용 기록 삭제에서 "캐시된 이미지 및 파일"만 지우고 다시 열어주세요.</p>
+    </details>
+    <details><summary>알림이 늦게 와요</summary>
+      <p>알림은 10분마다 확인해서 보내기 때문에 몇 분 일찍이나 늦게 올 수 있어요. 휴대폰의 절전 모드나 방해 금지 모드도 알림을 늦출 수 있어요.</p>
+    </details>
+  </div>
+
+  <a class="cta" href="./?tab=settings">티밀리 알림 설정 열기</a>
+  <p class="note">이 페이지 주소를 친구에게 보내면 같은 방법으로 설치할 수 있어요: <span class="url">millie-kim.github.io/T1_Schedule/guide.html</span></p>
+
+  <footer>비공식 팬 제작 · T1·라이엇 게임즈와 무관</footer>
+</div>
+
+<script>
+{
+  const show = ios => {
+    document.getElementById('and').hidden = ios;
+    document.getElementById('ios').hidden = !ios;
+    document.getElementById('t-and').setAttribute('aria-selected', !ios);
+    document.getElementById('t-ios').setAttribute('aria-selected', ios);
+  };
+  document.getElementById('t-and').addEventListener('click', () => show(false));
+  document.getElementById('t-ios').addEventListener('click', () => show(true));
+  show(/iphone|ipad|ipod/i.test(navigator.userAgent) || location.hash === '#ios');
+}
+</script>
+</body>
+</html>
