@@ -67,4 +67,13 @@ for name, (cal_name, keep) in FEEDS.items():
             lines += vevent(e, stamp)
     lines.append("END:VCALENDAR")
     (out / f"{name}.ics").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8")
+# One file per dated item, for "애플 캘린더에 추가" buttons.
+single = out / "e"
+single.mkdir(exist_ok=True)
+for f in single.glob("*.ics"):
+    f.unlink()
+for e in D["events"]:
+    if e.get("start"):
+        lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//t1-milly//KO", "METHOD:PUBLISH"] + vevent(e, stamp) + ["END:VCALENDAR"]
+        (single / f"{e['id']}.ics").write_text("\r\n".join(lines) + "\r\n", encoding="utf-8")
 print("built", ", ".join(f"cal/{n}.ics" for n in FEEDS))

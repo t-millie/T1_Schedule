@@ -177,14 +177,14 @@ footer a{color:var(--sub)}
       </div>
     </div>
     <div class="sec">
-      <h2>구글 캘린더에 연동하기</h2>
+      <h2>캘린더에 연동하기</h2>
       <div class="box">
-        <p style="margin:0 0 8px;font-size:15px">구독하면 티밀리 일정이 내 캘린더에 자동으로 들어오고, 새 일정도 알아서 추가돼요. 꼭 챙길 티켓팅이나 경기는 일정을 눌러 "구글 캘린더에 추가"를 누르면 내 캘린더의 기본 알림(보통 30분 전)으로 알려줘요. 아이폰 캘린더로 구독하면 30분 전 알림이 함께 들어 있어요.</p>
-        <div class="links" id="calLinks"></div>
+        <p style="margin:0 0 8px;font-size:15px">구독하면 티밀리 일정이 내 캘린더에 자동으로 들어오고, 새 일정도 알아서 추가돼요. 꼭 챙길 티켓팅이나 경기는 일정을 눌러 "구글 캘린더에 추가" 또는 "애플 캘린더에 추가"를 누르면 알림까지 받을 수 있어요. 애플 캘린더로 구독할 때 "알림 제거"를 끄면 모든 일정 30분 전에 알려줘요.</p>
+        <div id="calLinks"></div>
         <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 13 · <a href="guide.html">설치 가이드</a></p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 15 · <a href="guide.html">설치 가이드</a></p>
   </section>
 
   <footer>
@@ -342,15 +342,17 @@ function renderInfo(){
 function renderCal(){
   const base = new URL('cal/', location.href).href;
   const feeds = [['all','전체 일정'],['tickets','티켓팅만'],['matches','경기만'],['events','굿즈·이벤트만']];
-  document.getElementById('calLinks').innerHTML = feeds.map(([f,n],i) => {
-    const webcal = base.replace(/^https?:/, 'webcal:') + f + '.ics';
-    return `<a class="lk ${i===0?'pri':''}" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">구글 캘린더: ${n} ↗</a>`;
-  }).join('') + `<a class="lk" href="${esc(base.replace(/^https?:/, 'webcal:'))}all.ics">다른 캘린더 앱 ↗</a>`;
+  const webcal = f => base.replace(/^https?:/, 'webcal:') + f + '.ics';
+  const g = feeds.map(([f,n],i) => `<a class="lk ${i===0?'pri':''}" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal(f))}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+  const a = feeds.map(([f,n],i) => `<a class="lk ${i===0?'pri':''}" href="${esc(webcal(f))}">${n} ↗</a>`).join('');
+  document.getElementById('calLinks').innerHTML = `<p style="margin:4px 0 0;font-weight:700">구글 캘린더</p><div class="links">${g}</div>
+    <p style="margin:14px 0 0;font-weight:700">애플 캘린더 (아이폰·아이패드·맥)</p><div class="links">${a}</div>`;
 }
 
 let openId = null;
-function openSheet(id){
+function openSheet(id, fromHistory){
   const e = EV.find(x => x.id === id); if (!e) return;
+  if (!fromHistory && openId !== id) history.pushState({view: st.view, open: id}, '');
   openId = id;
   const res = (v => typeof v === 'string' ? D.links?.[v] : v);
   const streams = res(e.streams) || [], tickets = res(e.tickets);
@@ -375,7 +377,7 @@ function openSheet(id){
     const end = e.en || new Date(e.s.getTime() + (e.kind==='match' ? (e.bo==='BO5'?5:e.bo==='BO1'?1.5:3) : .5)*36e5);
     const u = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(e)) +
       '&dates=' + f(e.s) + '/' + f(end) + '&location=' + encodeURIComponent(e.venue||e.place||'') + '&details=' + encodeURIComponent([e.tour, e.bo, e.url].filter(Boolean).join(' · '));
-    return `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">구글 캘린더에 추가 ↗</a>`;
+    return `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">구글 캘린더에 추가 ↗</a><a class="lk" href="cal/e/${encodeURIComponent(e.id)}.ics">애플 캘린더에 추가 ↗</a>`;
   })();
   const venueQ = (e.venue||'').split(' · ')[0].replace(/\(.*\)/,'').replace(/^[^:]*:\s*/,'');
   const sh = document.getElementById('sheet');
@@ -395,7 +397,9 @@ function openSheet(id){
   sh.classList.add('on'); document.getElementById('scrim').classList.add('on');
   document.getElementById('closeSh').focus();
 }
-function closeSheet(){ openId = null; document.getElementById('sheet').classList.remove('on'); document.getElementById('scrim').classList.remove('on'); }
+// Closing by hand goes back in history so the phone's back button and the ✕ agree.
+function closeSheet(){ if (openId && history.state?.open) return history.back(); hideSheet(); }
+function hideSheet(){ openId = null; document.getElementById('sheet').classList.remove('on'); document.getElementById('scrim').classList.remove('on'); }
 
 function render(){
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===st.view));
@@ -413,13 +417,13 @@ document.addEventListener('click', async ev => {
   const t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.id) return openSheet(t.dataset.id);
   if (t.dataset.f) { st.f = t.dataset.f; saveSt(); return render(); }
-  if (t.dataset.tab) { st.view = t.dataset.tab; saveSt(); render(); return scrollTo({top:0}); }
+  if (t.dataset.tab) { if (t.dataset.tab !== st.view) { st.view = t.dataset.tab; history.pushState({view: st.view}, ''); saveSt(); render(); } return scrollTo({top:0}); }
   switch (t.id) {
     case 'todayBtn': st.ym = todayKey.slice(0,7); render(); scrollTo({top:0,behavior:'smooth'}); break;
     case 'prevM': case 'nextM': { let [y,m] = st.ym.split('-').map(Number); m += t.id==='nextM'?1:-1; if(m<1){m=12;y--} if(m>12){m=1;y++} st.ym=`${y}-${pad(m)}`; render(); break; }
-    case 'pastBtn': st.past = true; render(); break;
+    case 'pastBtn': st.past = true; history.pushState({view: st.view, past: true}, ''); render(); break;
     case 'closeSh': closeSheet(); break;
-    case 'goInfo': closeSheet(); st.view='info'; render(); scrollTo({top:0}); break;
+    case 'goInfo': hideSheet(); st.view='info'; history.replaceState({view:'info'}, ''); saveSt(); render(); scrollTo({top:0}); break;
   }
 });
 document.getElementById('scrim').addEventListener('click', closeSheet);
@@ -435,13 +439,22 @@ document.getElementById('src').innerHTML = `마지막 확인: ${esc(new Intl.Dat
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
+// Phone back button: close the open item first, then step back through tabs.
+history.replaceState({view: st.view}, '');
+addEventListener('popstate', e => {
+  const s = e.state || {view: 'agenda'};
+  st.past = !!s.past;
+  if (s.view && s.view !== st.view) { st.view = s.view; saveSt(); }
+  render();
+  if (s.open) openSheet(s.open, true); else hideSheet();
+});
 render();
 if (q) openSheet(q);
 setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 30000);
 })();
 </script>
 <script>
-const APP_VERSION = '13';
+const APP_VERSION = '15';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
