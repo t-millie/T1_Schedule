@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ably-yearend-2026@t1-milly
+DTSTAMP:20261218T044613Z
+SUMMARY:에이블리 연말고사 이벤트
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261217
+LOCATION:인스타그램 @ably_official
+DESCRIPTION:퀴즈 정답 댓글 · T1 사인 유니폼 추첨 · 발표 12/21 DM\n비공식 팬 제작 · 티밀리
+URL:https://www.instagram.com/ably_official/
+END:VEVENT
+END:VCALENDAR

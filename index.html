@@ -90,6 +90,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .mc{font-size:11.5px;line-height:1.25;border-radius:3px;padding:2px 4px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;color:#fff}
 .mc.league{background:var(--red)}.mc.intl{background:var(--intl)}.mc.ticket{background:var(--tk)}.mc.goods,.mc.fan{background:var(--ev)}
 .mc.past{background:var(--soft);color:var(--sub)}
+.mc.fan,.mc.goods{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .mc.past.fan,.mc.past.goods{background:color-mix(in srgb,var(--ev) 14%,transparent);color:var(--ev)}.mc.past.ticket{background:color-mix(in srgb,var(--tk) 14%,transparent);color:var(--tk)}
 .mc.past .mtg.league{color:var(--red)}.mc.past .mtg.intl{color:var(--intl)}
 @media(min-width:700px){.cell{min-height:110px}.mc{font-size:12.5px}}
@@ -312,7 +313,7 @@ function renderMonth(){
     const k = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
     const evs = EV.filter(vis).filter(e => e.k && e.k <= k && (e.ek||e.k) >= k);
     cells.push(`<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}"><div class="n">${d.getUTCDate()}</div>${
-      evs.map(e => `<button class="mc ${e.ty} ${e.past?'past':''}" data-id="${esc(e.id)}">${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?'티켓':e.title)}</button>`).join('')
+      evs.map(e => `<button class="mc ${e.ty} ${e.past?'past':''}" data-id="${esc(e.id)}">${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?'티켓':(e.short||e.title))}</button>`).join('')
     }</div>`);
   }
   return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
@@ -425,7 +426,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 26 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 27 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -445,7 +446,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '26';
+const APP_VERSION = '27';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

@@ -2367,7 +2367,8 @@
       "status": "confirmed",
       "title": "오너 생일",
       "start": "2026-12-24T00:00+09:00",
-      "allDay": true
+      "allDay": true,
+      "short": "오너 생일"
     },
     {
       "id": "t1-announce-2027",
@@ -2377,7 +2378,8 @@
       "start": "2026-11-25T19:00+09:00",
       "place": "T1 BASE CAMP 강남",
       "note": "SOOP T1 채널 생중계",
-      "source": "https://www.invenglobal.com/articles/29107/2027-t1-announcement-to-be-streamed-live-online-on-soop"
+      "source": "https://www.invenglobal.com/articles/29107/2027-t1-announcement-to-be-streamed-live-online-on-soop",
+      "short": "출정식"
     },
     {
       "id": "t1-saga-osaka-2026",
@@ -2389,7 +2391,46 @@
       "allDay": true,
       "place": "일본 인텍스 오사카",
       "note": "SOOP 단독 생중계",
-      "source": "https://helloondo.com/event/t1-saga-osaka-2026/"
+      "source": "https://helloondo.com/event/t1-saga-osaka-2026/",
+      "short": "오사카"
+    },
+    {
+      "id": "ably-yearend-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "에이블리 연말고사 이벤트",
+      "start": "2026-12-11T00:00+09:00",
+      "end": "2026-12-16T00:00+09:00",
+      "allDay": true,
+      "place": "인스타그램 @ably_official",
+      "note": "퀴즈 정답 댓글 · T1 사인 유니폼 추첨 · 발표 12/21 DM",
+      "source": "https://www.instagram.com/ably_official/",
+      "short": "연말고사"
+    },
+    {
+      "id": "ably-oner-bday-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "오너 생일 전광판 (에이블리)",
+      "start": "2026-12-15T00:00+09:00",
+      "end": "2026-12-27T00:00+09:00",
+      "allDay": true,
+      "place": "CGV 강남 외벽 전광판 (서울 강남구 강남대로 438)",
+      "note": "6~24시 랜덤 상영 · 인증샷·댓글 이벤트",
+      "source": "https://www.instagram.com/ably_official/",
+      "short": "오너 전광판"
+    },
+    {
+      "id": "steelseries-fanmeet-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "스틸시리즈 T1 팬미팅",
+      "start": "2026-12-22T19:30+09:00",
+      "end": "2026-12-22T21:00+09:00",
+      "place": "슈피겐홀 B2 (서울 강남구 봉은사로 446)",
+      "note": "스틸시리즈 구매자 대상 추첨 150명 · 응모 마감",
+      "source": "https://www.instagram.com/steelserieskr/",
+      "short": "팬미팅"
     }
   ],
   "standings": {

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ably-oner-bday-2026@t1-milly
+DTSTAMP:20261218T044613Z
+SUMMARY:오너 생일 전광판 (에이블리)
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261228
+LOCATION:CGV 강남 외벽 전광판 (서울 강남구 강남대로 438)
+DESCRIPTION:6~24시 랜덤 상영 · 인증샷·댓글 이벤트\n비공식 팬 제작 · 티밀리
+URL:https://www.instagram.com/ably_official/
+END:VEVENT
+END:VCALENDAR
