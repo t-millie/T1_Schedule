@@ -90,6 +90,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .mc{font-size:11.5px;line-height:1.25;border-radius:3px;padding:2px 4px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;color:#fff}
 .mc.league{background:var(--red)}.mc.intl{background:var(--intl)}.mc.ticket{background:var(--tk)}.mc.goods,.mc.fan{background:var(--ev)}
 .mc.past{background:var(--soft);color:var(--sub)}
+.mc.past.fan,.mc.past.goods{background:color-mix(in srgb,var(--ev) 14%,transparent);color:var(--ev)}.mc.past.ticket{background:color-mix(in srgb,var(--tk) 14%,transparent);color:var(--tk)}
 .mc.past .mtg.league{color:var(--red)}.mc.past .mtg.intl{color:var(--intl)}
 @media(min-width:700px){.cell{min-height:110px}.mc{font-size:12.5px}}
 @media(max-width:699px){.mc .mt{display:none}}
@@ -144,7 +145,7 @@ footer a{color:var(--sub)}
     <button class="hb" id="todayBtn">오늘</button>
   </div>
   <div class="tabs" role="tablist">
-    <button role="tab" data-tab="agenda" aria-selected="true">모든 일정</button>
+    <button role="tab" data-tab="agenda" aria-selected="true">경기 일정</button>
     <button role="tab" data-tab="month" aria-selected="false">캘린더</button>
     <button role="tab" data-tab="info" aria-selected="false">팬 정보</button>
   </div>
@@ -220,13 +221,15 @@ const EV = D.events.map(e => {
 const todayKey = keyOf(new Date());
 let st = Object.assign({view:'agenda', f:'all'}, store.get('t1cal', {}), {year:null, ym: todayKey.slice(0,7)});
 const saveSt = () => store.set('t1cal', {view:st.view, f:st.f});
-const vis = e => st.f === 'all' || e.ty === st.f || (st.f === 'event' && (e.ty === 'goods' || e.ty === 'fan'));
+const vis = e => { const f = curF(); return (st.view === 'month' || isGame(e)) && (f === 'all' || e.ty === f || (f === 'event' && (e.ty === 'goods' || e.ty === 'fan'))); };
 
 // Filters: only categories that actually have items.
-const FILTERS = [['all','전체'],['league','리그'],['intl','국제전'],['ticket','티켓팅'],['event','굿즈·이벤트']];
+// 경기 일정 tab = matches (and tournament placeholders) only; 캘린더 = everything.
+const isGame = e => e.kind === 'match' || e.kind === 'event';
+const FILTERS = [['all','전체'],['league','리그'],['intl','국제전'],['ticket','티켓팅'],['event','이벤트']];
 const present = new Set(EV.map(e => e.ty === 'goods' || e.ty === 'fan' ? 'event' : e.ty));
-const shownFilters = FILTERS.filter(([k]) => k === 'all' || present.has(k));
-if (!shownFilters.some(([k]) => k === st.f)) st.f = 'all';
+const shownFilters = () => FILTERS.filter(([k]) => k === 'all' || (present.has(k) && (st.view === 'month' || ['league','intl'].includes(k))));
+const curF = () => shownFilters().some(([k]) => k === st.f) ? st.f : 'all';
 
 const evTitle = e => e.kind === 'match' ? `T1 vs ${e.opp || '미정'}` : e.kind === 'ticket' ? (e.title || `${e.tour || ''} 티켓 오픈`) : e.title;
 function evSub(e){
@@ -271,14 +274,15 @@ function renderNext(){
   }
 }
 function renderFilters(){
-  document.getElementById('filters').innerHTML = shownFilters.length > 2
-    ? shownFilters.map(([k,n]) => `<button data-f="${k}" aria-pressed="${k===st.f}">${n}</button>`).join('') : '';
+  const fs = shownFilters();
+  document.getElementById('filters').innerHTML = fs.length > 2
+    ? fs.map(([k,n]) => `<button data-f="${k}" aria-pressed="${k===curF()}">${n}</button>`).join('') : '';
 }
 
 function renderAgenda(){
-  const years = [...new Set(EV.map(e => e.m.slice(0,4)))].sort().reverse();
+  const years = [...new Set(EV.filter(isGame).map(e => e.m.slice(0,4)))].sort().reverse();
   if (!st.year || !years.includes(st.year)) {
-    const up = EV.find(e => !e.past && (e.s ? (e.ek||e.k) >= todayKey : e.m >= todayKey.slice(0,7)));
+    const up = EV.find(e => isGame(e) && !e.past && (e.s ? (e.ek||e.k) >= todayKey : e.m >= todayKey.slice(0,7)));
     st.year = up ? up.m.slice(0,4) : todayKey.slice(0,4);
   }
   const yearBar = `<div class="years"><label for="yearSel">연도</label><select id="yearSel">${years.map(y => `<option value="${y}" ${y===st.year?'selected':''}>${y}년</option>`).join('')}</select></div>`;
@@ -421,7 +425,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 25 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 26 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -441,7 +445,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '25';
+const APP_VERSION = '26';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

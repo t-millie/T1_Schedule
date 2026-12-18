@@ -2368,6 +2368,28 @@
       "title": "오너 생일",
       "start": "2026-12-24T00:00+09:00",
       "allDay": true
+    },
+    {
+      "id": "t1-announce-2027",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "2027 T1 출정식",
+      "start": "2026-11-25T19:00+09:00",
+      "place": "T1 BASE CAMP 강남",
+      "note": "SOOP T1 채널 생중계",
+      "source": "https://www.invenglobal.com/articles/29107/2027-t1-announcement-to-be-streamed-live-online-on-soop"
+    },
+    {
+      "id": "t1-saga-osaka-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "T1 SAGA: OSAKA 팬미팅",
+      "start": "2026-12-12T00:00+09:00",
+      "end": "2026-12-13T00:00+09:00",
+      "allDay": true,
+      "place": "일본 인텍스 오사카",
+      "note": "SOOP 단독 생중계",
+      "source": "https://helloondo.com/event/t1-saga-osaka-2026/"
     }
   ],
   "standings": {
