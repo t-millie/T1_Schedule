@@ -64,7 +64,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .ev .s:empty{display:none}
 /* finished matches: one quiet line each */
 .evs:has(.done){gap:0}
-.done{display:grid;grid-template-columns:4.4em 3.6em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:14px 4px 14px 12px;border-left:3px solid var(--line);border-bottom:1px solid var(--line);color:var(--sub);font-size:15.5px;min-height:56px}
+.cols,.done{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr .8fr;gap:8px}
+.cols{position:sticky;top:var(--toph,110px);z-index:3;background:var(--bg);margin-top:14px;padding:8px 4px 8px 15px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--ink)}
+.cols span:nth-child(n+4),.done .num,.done .rs{text-align:center}
+.done .num{font-variant-numeric:tabular-nums;color:var(--ink)}
+.done{align-items:center;width:100%;text-align:start;padding:14px 4px 14px 12px;border-left:3px solid var(--line);border-bottom:1px solid var(--line);color:var(--sub);font-size:15.5px;min-height:56px}
 .done.intl{border-left-color:color-mix(in srgb,var(--intl) 45%,transparent)}.done.league{border-left-color:color-mix(in srgb,var(--red) 45%,transparent)}
 .done .tg{font-weight:900;font-size:14px;white-space:nowrap}
 .done .tg.league{color:var(--red)}.done .tg.intl{color:var(--intl)}
@@ -271,7 +275,7 @@ function chip(e){
 }
 function doneRow(e){
   const dd = new Date(e.k + 'T12:00:00+09:00'), r = e.result;
-  return `<button class="done ${e.ty}" data-id="${esc(e.id)}"><span>${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}</span><span class="tg ${e.ty}">${tag(e)}</span><span class="o">${e.kind==='match'?esc(oppTag(e)):esc(evTitle(e))}</span>${r?`<span class="sc"><span class="num">${esc(r.score)}</span><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span></span>'}</button>`;
+  return `<button class="done ${e.ty}" data-id="${esc(e.id)}"><span>${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}</span><span class="tg ${e.ty}">${tag(e)}</span><span class="o">${e.kind==='match'?esc(oppTag(e)):esc(evTitle(e))}</span>${r?`<span class="num">${esc(r.score)}</span><span class="rs"><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span></span><span></span>'}</button>`;
 }
 const left = ms => { const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4); return d>0 ? `${d}일 ${h}시간` : h>0 ? `${h}시간 ${m}분` : `${m}분`; };
 
@@ -306,7 +310,7 @@ function renderAgenda(){
   const list = EV.filter(vis).filter(e => e.m.slice(0,4) === st.year);
   if (!list.length) return yearBar + `<p class="empty">일정 없음</p>`;
   const done = list.filter(e => e.result).length, wins = list.filter(e => e.result?.win).length;
-  let out = yearBar + (done ? `<p class="ysum">${wins}승 ${done-wins}패</p>` : ''), lastM = '';
+  let out = yearBar + (done ? `<p class="ysum">${wins}승 ${done-wins}패</p><div class="cols" aria-hidden="true"><span>날짜</span><span>대회</span><span>상대</span><span>스코어</span><span>결과</span></div>` : ''), lastM = '';
   for (const e of list) {
     if (e.m !== lastM) {
       if (lastM) out += `</div>`;
@@ -454,7 +458,10 @@ function slideLong(){
   }));
 }
 addEventListener('resize', () => { if (st.view === 'month') slideLong(); });
+const setTopH = () => document.documentElement.style.setProperty('--toph', document.querySelector('.top').offsetHeight + 'px');
+addEventListener('resize', setTopH);
 function render(){
+  setTopH();
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===st.view));
   const cal = st.view==='agenda' || st.view==='month';
   document.getElementById('calTop').hidden = !cal;
@@ -487,7 +494,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.3 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.4 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -507,7 +514,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '1.3';
+const APP_VERSION = '1.4';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
