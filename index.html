@@ -135,6 +135,10 @@ tr.me td{font-weight:700;color:var(--red)}
 .kv a{text-decoration:underline;text-underline-offset:3px}
 .sep{color:var(--line);margin:0 6px}
 .note{font-size:14px;color:var(--sub);margin:6px 0 0}
+#splash{display:none}
+@media (display-mode:standalone){#splash{display:flex;position:fixed;inset:0;z-index:100;background:#7A1F35;color:#FFF4EC;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .35s}}
+#splash img{width:180px;height:180px;margin:-30px 0}#splash p{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.6}#splash span{font-size:14px;font-weight:400;opacity:.85}
+#splash.out{opacity:0;pointer-events:none}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
 .scrim.on{display:block}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:12px 12px 0 0;max-height:88vh;overflow:auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-width:640px;margin:auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
@@ -164,6 +168,7 @@ footer a{color:var(--sub);text-underline-offset:4px}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="icons/splash-512.png" alt=""><p>티밀리 - T1 경기/이벤트 일정관리<br><span>(비공식 팬메이드)</span></p></div>
 <header class="top">
   <div class="row1">
     <img class="logo" src="icons/icon-192.png" alt="" width="36" height="36">
@@ -547,7 +552,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.9 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 3.0 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -571,7 +576,9 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 const TABN = {agenda:'경기 일정', month:'캘린더', info:'팬 정보'};
 function countTab(){ const go = () => window.goatcounter?.count?.({path: 'tab/' + st.view, title: TABN[st.view] || st.view}); window.goatcounter?.count ? go() : addEventListener('load', go, {once:true}); }
 countTab();
-const APP_VERSION = '2.9';
+(function hideSplash(){ const sp = document.getElementById('splash'); if (!sp || getComputedStyle(sp).display === 'none') return sp?.remove();
+  setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, 900); })();
+const APP_VERSION = '3.0';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
