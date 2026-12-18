@@ -29,7 +29,9 @@ def get(endpoint, **params):
 def leagues():
     """Korean and international leagues (LCK, LCK Cup, First Stand, MSI, Worlds...)."""
     out = {}
-    for lg in get("getLeagues", hl="en-US")["leagues"]:  # English: region names are not translated
+    all_lgs = get("getLeagues", hl="en-US")["leagues"]  # English: region names are not translated
+    (ROOT / "tools" / "leagues.txt").write_text("\n".join(f"{l.get('id')}\t{l.get('slug')}\t{l.get('name')}\t{l.get('region')}" for l in all_lgs) + "\n", encoding="utf-8")
+    for lg in all_lgs:
         region = (lg.get("region") or "").upper()
         if region in ("KOREA", "INTERNATIONAL") or lg.get("slug", "").startswith("lck") or lg.get("slug") in INTL:
             out[lg["id"]] = lg
