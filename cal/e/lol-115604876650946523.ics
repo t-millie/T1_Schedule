@@ -4,7 +4,7 @@ PRODID:-//t1-milly//KO
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:lol-115604876650946523@t1-milly
-DTSTAMP:20261218T041524Z
+DTSTAMP:20261218T041707Z
 SUMMARY:T1 vs Dplus KIA (패 2:3)
 DTSTART:20260222T080000Z
 DTEND:20260222T130000Z
@@ -14,7 +14,7 @@ DESCRIPTION:T1 vs Dplus KIA (패 2:3)
 TRIGGER:-PT30M
 END:VALARM
 LOCATION:CHZZK 롤파크 (서울 종로구 그랑서울)
-DESCRIPTION:LCK 플레이오프\nBO5\n생중계: 치지직 https://chzzk.naver.com/search?query=LCK / SOOP https://www.sooplive.co.kr/search?szKeyword=LCK / LoL Esports https://lolesports.com/ko-KR/leagues/lck\n예매: NOL 티켓 (LCK) https://nol.yanolja.com/ticket/genre/sports/lck\n비공식 팬 제작 · 티밀리
+DESCRIPTION:LCK컵 플레이오프\nBO5\n생중계: 치지직 https://chzzk.naver.com/search?query=LCK / SOOP https://www.sooplive.co.kr/search?szKeyword=LCK / LoL Esports https://lolesports.com/ko-KR/leagues/lck\n예매: NOL 티켓 (LCK) https://nol.yanolja.com/ticket/genre/sports/lck\n비공식 팬 제작 · 티밀리
 URL:https://lolesports.com/ko-KR/leagues/lck
 END:VEVENT
 END:VCALENDAR
