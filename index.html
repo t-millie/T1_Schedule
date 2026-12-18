@@ -93,7 +93,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .mc.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.mc.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
 .mc.league{background:var(--red)}.mc.intl{background:var(--intl)}.mc.ticket{background:var(--tk)}.mc.goods,.mc.fan{background:var(--ev)}
 .mc.past{background:var(--soft);color:var(--sub)}
-.mc.fan:not(.span),.mc.goods:not(.span),.mc.ticket:not(.span){white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mc .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc.past.fan,.mc.past.goods{background:color-mix(in srgb,var(--ev) 14%,var(--bg));color:var(--ev)}.mc.past.ticket{background:color-mix(in srgb,var(--tk) 14%,var(--bg));color:var(--tk)}
 .mc.past .mtg.league{color:var(--red)}.mc.past .mtg.intl{color:var(--intl)}
 @media(min-width:700px){.wk{min-height:110px}.mc{font-size:12.5px}}
@@ -225,13 +225,13 @@ const EV = D.events.map(e => {
 const todayKey = keyOf(new Date());
 let st = Object.assign({view:'agenda', f:'all'}, store.get('t1cal', {}), {year:null, ym: todayKey.slice(0,7)});
 const saveSt = () => store.set('t1cal', {view:st.view, f:st.f});
-const vis = e => { const f = curF(); return (st.view === 'month' || isGame(e)) && (f === 'all' || e.ty === f || (f === 'event' && (e.ty === 'goods' || e.ty === 'fan'))); };
+const vis = e => { const f = curF(); return (st.view === 'month' || isGame(e)) && (f === 'all' || e.ty === f || (f === 'event' && ['goods','fan','ticket'].includes(e.ty))); };
 
 // Filters: only categories that actually have items.
 // 경기 일정 tab = matches (and tournament placeholders) only; 캘린더 = everything.
 const isGame = e => e.kind === 'match' || e.kind === 'event';
-const FILTERS = [['all','전체'],['league','리그'],['intl','국제전'],['ticket','티켓팅'],['event','이벤트']];
-const present = new Set(EV.map(e => e.ty === 'goods' || e.ty === 'fan' ? 'event' : e.ty));
+const FILTERS = [['all','전체'],['league','리그'],['intl','국제전'],['event','이벤트']];
+const present = new Set(EV.map(e => ['goods','fan','ticket'].includes(e.ty) ? 'event' : e.ty));
 const shownFilters = () => FILTERS.filter(([k]) => k === 'all' || (present.has(k) && (st.view === 'month' || ['league','intl'].includes(k))));
 const curF = () => shownFilters().some(([k]) => k === st.f) ? st.f : 'all';
 
@@ -305,7 +305,16 @@ function renderAgenda(){
   return out + `</div>`;
 }
 
-function mcLabel(e){
+function twoLines(t){
+  const w = String(t).split(' ');
+  if (w.length < 2) return esc(t);
+  let best = 1, score = 1e9;
+  for (let i=1;i<w.length;i++){ const m = Math.max(w.slice(0,i).join(' ').length, w.slice(i).join(' ').length); if (m < score) { score = m; best = i; } }
+  const parts = score > 4 && w.length > 2 ? w.slice(0,3) : [w.slice(0,best).join(' '), w.slice(best).join(' ')];
+  return parts.map(x => `<span class="ln">${esc(x)}</span>`).join('');
+}
+function mcLabel(e, one){
+  if (one && e.kind !== 'match') return twoLines(e.kind==='ticket' ? (e.short||'티켓') : (e.short||e.title));
   return `${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?(e.short||'티켓'):(e.short||e.title))}`;
 }
 function renderMonth(){
@@ -333,7 +342,7 @@ function renderMonth(){
     }
     const n = lanes.length;
     const cells = days.map(([d,k],i) => `<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}" style="grid-column:${i+1};grid-row:1 / span ${n+2}"><div class="n">${d.getUTCDate()}</div></div>`).join('');
-    const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}">${mcLabel(x.e)}</button>`).join('');
+    const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}">${mcLabel(x.e, x.b===x.a)}</button>`).join('');
     weeks.push(`<div class="wk" style="grid-template-rows:28px repeat(${n},auto) minmax(6px,1fr)">${cells}${bars}</div>`);
   }
   return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
@@ -448,7 +457,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 30 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 31 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -468,7 +477,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '30';
+const APP_VERSION = '31';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
