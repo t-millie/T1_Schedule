@@ -1,0 +1,30 @@
+name: T1 일정 자동 업데이트
+on:
+  schedule:
+    - cron: '23 21 * * *'   # 매일 06:23 (한국 시간)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/sync_lol.py', '.github/workflows/sync.yml']
+permissions:
+  contents: write
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/sync_lol.py
+      - run: python3 tools/build_ics.py
+      - name: 변경 사항 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule.json cal
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "자동 일정 업데이트 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git push
