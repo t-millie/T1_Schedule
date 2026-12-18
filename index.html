@@ -162,14 +162,6 @@ footer a{color:var(--sub)}
 
   <section id="infoView" hidden>
     <div class="sec">
-      <h2>구글 캘린더에 연동하기</h2>
-      <div class="box">
-        <p style="margin:0 0 8px;font-size:15px">구독하면 티밀리 일정이 내 캘린더에 자동으로 들어오고, 새 일정도 알아서 추가돼요. 꼭 챙길 티켓팅이나 경기는 일정을 눌러 "구글 캘린더에 추가"를 누르면 내 캘린더의 기본 알림(보통 30분 전)으로 알려줘요. 아이폰 캘린더로 구독하면 30분 전 알림이 함께 들어 있어요.</p>
-        <div class="links" id="calLinks"></div>
-        <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
-      </div>
-    </div>
-    <div class="sec">
       <h2 id="stTitle">LCK 순위</h2>
       <div class="box" id="standings"></div>
     </div>
@@ -184,7 +176,15 @@ footer a{color:var(--sub)}
         </ul>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 11 · <a href="guide.html">설치 가이드</a></p>
+    <div class="sec">
+      <h2>구글 캘린더에 연동하기</h2>
+      <div class="box">
+        <p style="margin:0 0 8px;font-size:15px">구독하면 티밀리 일정이 내 캘린더에 자동으로 들어오고, 새 일정도 알아서 추가돼요. 꼭 챙길 티켓팅이나 경기는 일정을 눌러 "구글 캘린더에 추가"를 누르면 내 캘린더의 기본 알림(보통 30분 전)으로 알려줘요. 아이폰 캘린더로 구독하면 30분 전 알림이 함께 들어 있어요.</p>
+        <div class="links" id="calLinks"></div>
+        <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 12 · <a href="guide.html">설치 가이드</a></p>
   </section>
 
   <footer>
@@ -441,7 +441,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '11';
+const APP_VERSION = '12';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
