@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:unicef-faker-package-2026@t1-milly
+DTSTAMP:20261218T081709Z
+SUMMARY:페이커 패키지 시즌2 후원자 이벤트 (유니세프)
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261226
+LOCATION:인스타그램 @unicef_kr
+DESCRIPTION:후원 후 게시물에 응원 댓글 · 시현하다 촬영권 추첨 10명 · 발표 12/29 DM\n비공식 팬 제작 · 티밀리
+URL:https://www.instagram.com/p/DhAVLimpj_C/
+END:VEVENT
+END:VCALENDAR

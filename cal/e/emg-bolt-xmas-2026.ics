@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:emg-bolt-xmas-2026@t1-milly
+DTSTAMP:20261218T081709Z
+SUMMARY:이스포츠매거진 x 볼트 T1 크리스마스 이벤트
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261226
+LOCATION:인스타그램 @esports_mag
+DESCRIPTION:팔로우 후 소장하고 싶은 선수 댓글 · 2026 볼트 어노다이즈 T1 1박스 추첨 1명\n비공식 팬 제작 · 티밀리
+URL:https://www.instagram.com/p/DhFRiGbGU5L/
+END:VEVENT
+END:VCALENDAR
