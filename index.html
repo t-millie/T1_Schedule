@@ -278,6 +278,12 @@ function tag(e){
     : /Esports World Cup|EWC/.test(t) ? 'EWC' : /KeSPA/.test(t) ? 'KeSPA컵' : /월드|Worlds|World Championship/.test(t) ? '월즈'
     : /First Stand|퍼스트/.test(t) ? '퍼스트' : '';
 }
+// Map links only for places with a verified road address (map → Naver). No address, no link.
+const VENUE_MAP = {'CHZZK 롤파크': '서울 종로구 종로 33'};
+function mapUrl(x){
+  const q = x.map || VENUE_MAP[(x.venue || '').split(' (')[0]];
+  return q ? 'https://map.naver.com/p/search/' + encodeURIComponent(q) : '';
+}
 const LOGO = {LCK:'lck', 'LCK컵':'lck', '선발전':'lck', MSI:'msi', '월즈':'worlds', '퍼스트':'first_stand'};
 function logoKey(e){
   if (e.kind === 'match') return LOGO[tag(e)] || '';
@@ -403,7 +409,7 @@ function openVenue(id, fromHistory){
   const a = l => l && l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>` : '';
   const rows = [];
   if (v.what) rows.push(['경기', esc(v.what)]);
-  if (v.address || v.map) rows.push(['위치', esc(v.address || '') + (v.map ? `${v.address ? ' · ' : ''}<a class="nw" href="https://map.naver.com/p/search/${encodeURIComponent(v.map)}" target="_blank" rel="noopener">지도</a>` : '')]);
+  if (v.address || mapUrl(v)) rows.push(['위치', esc(v.address || '') + (mapUrl(v) ? `${v.address ? ' · ' : ''}<a class="nw" href="${esc(mapUrl(v))}" target="_blank" rel="noopener">지도</a>` : '')]);
   if (v.transit) rows.push(['교통', esc(v.transit)]);
   if (v.tickets) rows.push(['예매', a(v.tickets)]);
   if (v.note) rows.push(['메모', esc(v.note)]);
@@ -456,7 +462,8 @@ function openSheet(id, fromHistory){
   if (e.bo) rows.push(['방식', esc(e.bo)]);
   if (e.kind === 'match') rows.push(['상대', esc(e.opp || '미정')]);
   if (e.kind === 'ticket' && (e.phase || e.price)) rows.push(['구분', esc([e.phase, e.price].filter(Boolean).join(' · '))]);
-  if (e.venue || e.place) rows.push(['장소', esc(e.venue || e.place) + (e.past ? '' : ` · <a href="https://map.naver.com/p/search/${encodeURIComponent((e.venue||e.place).split(' (')[0].split(' · ')[0])}" target="_blank" rel="noopener" class="nw">지도</a>`)]);
+  if (e.places) rows.push(['장소', e.places.map(p => mapUrl(p) && !e.past ? `<a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)).join(' · ')]);
+  else if (e.venue || e.place) { const u = e.past ? '' : mapUrl(e); rows.push(['장소', esc(e.venue || e.place) + (u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener" class="nw">지도</a>` : '')]); }
   if (!e.past && streams.length && !['ticket','goods'].includes(e.kind)) rows.push(['중계', streams.map(a).join(sep)]);
   if (!e.past && tickets) rows.push([e.kind === 'goods' ? '구매' : '예매', a(tickets) + (e.ticketNote ? ` · ${esc(e.ticketNote)}` : '')]);
   if (e.note) rows.push(['메모', esc(e.note)]);
@@ -539,7 +546,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.7 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.8 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -559,7 +566,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '2.7';
+const APP_VERSION = '2.8';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
