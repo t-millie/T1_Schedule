@@ -1,5 +1,5 @@
 // 티밀리 service worker: offline cache.
-const CACHE = 't1-app-v28';
+const CACHE = 't1-app-v29';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });

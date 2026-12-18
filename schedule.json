@@ -2431,6 +2431,30 @@
       "note": "스틸시리즈 구매자 대상 추첨 150명 · 응모 마감",
       "source": "https://www.instagram.com/steelserieskr/",
       "short": "스틸시리즈 팬미팅"
+    },
+    {
+      "id": "untara-fanmeet-ticket-2026",
+      "kind": "ticket",
+      "status": "confirmed",
+      "title": "운타라 생일 팬미팅 티켓팅",
+      "short": "운타라 티켓팅",
+      "start": "2026-12-16T20:00+09:00",
+      "tickets": {
+        "name": "NOL 티켓",
+        "url": "https://nol.interpark.com/ticket"
+      }
+    },
+    {
+      "id": "untara-fanmeet-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "운타라 생일 팬미팅",
+      "short": "운타라 팬미팅",
+      "start": "2026-12-30T20:00+09:00",
+      "tickets": {
+        "name": "NOL 티켓",
+        "url": "https://nol.interpark.com/ticket"
+      }
     }
   ],
   "standings": {
