@@ -2,16 +2,41 @@
   "updated": "2026-12-18T11:10:00+09:00",
   "links": {
     "lck_streams": [
-      {"name": "치지직", "url": "https://chzzk.naver.com/search?query=LCK"},
-      {"name": "SOOP", "url": "https://www.sooplive.co.kr/search?szKeyword=LCK"},
-      {"name": "LoL Esports", "url": "https://lolesports.com/ko-KR/leagues/lck"}
+      {
+        "name": "치지직",
+        "url": "https://chzzk.naver.com/search?query=LCK"
+      },
+      {
+        "name": "SOOP",
+        "url": "https://www.sooplive.co.kr/search?szKeyword=LCK"
+      },
+      {
+        "name": "LoL Esports",
+        "url": "https://lolesports.com/ko-KR/leagues/lck"
+      }
     ],
     "intl_streams": [
-      {"name": "치지직", "url": "https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0"},
-      {"name": "SOOP", "url": "https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports"},
-      {"name": "LoL Esports", "url": "https://lolesports.com/ko-KR"}
+      {
+        "name": "치지직",
+        "url": "https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0"
+      },
+      {
+        "name": "SOOP",
+        "url": "https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports"
+      },
+      {
+        "name": "LoL Esports",
+        "url": "https://lolesports.com/ko-KR"
+      }
     ],
-    "lck_tickets": {"name": "NOL 티켓 (LCK)", "url": "https://nol.yanolja.com/ticket/genre/sports/lck"}
+    "lck_tickets": {
+      "name": "NOL 티켓 (LCK)",
+      "url": "https://nol.yanolja.com/ticket/genre/sports/lck"
+    },
+    "t1_official": {
+      "name": "T1 공식 X",
+      "url": "https://x.com/T1LoL"
+    }
   },
   "events": [
     {
@@ -90,5 +115,11 @@
       "note": "한국 개최 월즈예요. T1 진출 시 경기 일정이 추가돼요.",
       "source": "https://lolnow.gg/lol-tournament-calendar/"
     }
-  ]
+  ],
+  "standings": {
+    "season": "2027 LCK컵",
+    "rows": [],
+    "note": "시즌이 시작되면 순위가 표시돼요.",
+    "source": "https://lolesports.com/ko-KR/leagues/lck"
+  }
 }
