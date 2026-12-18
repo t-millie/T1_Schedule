@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .tbaline{display:grid;gap:6px;margin-bottom:10px}
 .grid,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line)}
 .grid{border-top:1px solid var(--line)}
-.wk{min-height:86px;row-gap:2px}
+.wk{--lane:19px;row-gap:2px}
 .wd{font-size:12px;color:var(--sub);text-align:center;padding:6px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .wd:first-child{color:var(--red)}
 .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 2px}
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(prefers-reduced-motion:reduce){.mc.mv{text-overflow:ellipsis}.mc.mv .mq{animation:none}}
 .mc.past.fan,.mc.past.goods{background:color-mix(in srgb,var(--ev) 14%,var(--bg));color:var(--ev)}.mc.past.ticket{background:color-mix(in srgb,var(--tk) 14%,var(--bg));color:var(--tk)}
 .mc.past .mtg.league{color:var(--red)}.mc.past .mtg.intl{color:var(--intl)}
-@media(min-width:700px){.wk{min-height:110px}.mc{font-size:12.5px}}
+@media(min-width:700px){.wk{--lane:22px}.mc{font-size:12.5px}}
 @media(max-width:699px){.mc .mt{display:none}}
 .sec{margin:20px 0 40px}
 .sec h2{font-size:19px;font-weight:900;margin:0 0 10px}
@@ -356,10 +356,12 @@ function renderMonth(){
       list.forEach((x,i) => x.label = esc(words.slice(i*per, (i+1)*per).join(' ')));
     }
   }
-  for (const {days, evs, n} of wkData) {
-    const cells = days.map(([d,k],i) => `<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}" style="grid-column:${i+1};grid-row:1 / span ${n+2}"><div class="n">${d.getUTCDate()}</div></div>`).join('');
+  // Every week row gets the same height: enough lanes for the busiest week (at least 3).
+  const N = Math.max(3, ...wkData.map(w => w.n));
+  for (const {days, evs} of wkData) {
+    const cells = days.map(([d,k],i) => `<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}" style="grid-column:${i+1};grid-row:1 / span ${N+2}"><div class="n">${d.getUTCDate()}</div></div>`).join('');
     const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}"><span class="mq">${x.label || mcLabel(x.e)}</span></button>`).join('');
-    weeks.push(`<div class="wk" style="grid-template-rows:28px repeat(${n},auto) minmax(6px,1fr)">${cells}${bars}</div>`);
+    weeks.push(`<div class="wk" style="grid-template-rows:28px repeat(${N},var(--lane)) 6px">${cells}${bars}</div>`);
   }
   return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
     ${tba.length ? `<div class="tbaline">${tba.map(chip).join('')}</div>` : ''}
@@ -483,7 +485,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.1 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.2 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -503,7 +505,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
