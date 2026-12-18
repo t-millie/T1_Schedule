@@ -214,7 +214,7 @@ footer a{color:var(--sub)}
         <div class="links" id="calLinks"></div>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 7</p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 8</p>
   </section>
 
   <footer>
@@ -277,7 +277,7 @@ const hasPush = () => { try { return !!localStorage.getItem('t1push'); } catch(e
 async function syncPush(){
   try {
     pushErr = S.on ? '알림 등록 준비 중…' : ''; if (st.view === 'settings') renderSettings();
-    pushMod ??= await import('./push.js?v=7');
+    pushMod ??= await import('./push.js?v=8');
     if (S.on) { await pushMod.savePush(S, msg => { pushErr = '알림 등록 중… ' + msg; if (st.view === 'settings') renderSettings(); }); pushErr = ''; }
     else await pushMod.removePush();
   } catch (e) { pushErr = '알림 등록 실패: ' + (e?.code || e?.message || e); console.warn('push', e); }
@@ -551,7 +551,22 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 })();
 </script>
 <script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const APP_VERSION = '8';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
+// Auto-update: if a newer version is published, refresh once to load it.
+async function checkUpdate() {
+  try {
+    const v = (await (await fetch('version.txt', {cache: 'no-store'})).text()).trim();
+    if (v && v !== APP_VERSION && sessionStorage.getItem('t1upd') !== v) {
+      sessionStorage.setItem('t1upd', v);
+      const reg = await navigator.serviceWorker?.getRegistration();
+      await reg?.update();
+      location.reload();
+    }
+  } catch (e) {}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
 let deferred;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.getElementById('installBtn').hidden = false; });
 document.getElementById('installBtn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; document.getElementById('installBtn').hidden = true; });
