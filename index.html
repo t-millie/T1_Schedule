@@ -155,7 +155,7 @@ tr.me td{font-weight:700;color:var(--red)}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 footer{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
 footer p{margin:4px 0}
-footer a{color:var(--sub)}
+footer a{color:var(--sub);text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -197,7 +197,9 @@ footer a{color:var(--sub)}
   </section>
 
   <footer>
-    <p>비공식 팬 제작 · T1, 라이엇 게임즈와 무관 · 한국 시간 기준</p>
+    <p>비공식 팬 제작 <a href="https://www.instagram.com/millie._.kim/" target="_blank" rel="noopener">@millie._.kim</a></p>
+    <p>문의 <a href="mailto:millie.kim.0106@gmail.com">millie.kim.0106@gmail.com</a></p>
+    <p>T1, 라이엇 게임즈와 무관 · 한국 시간 기준</p>
     <p id="src"></p>
   </footer>
 </div>
@@ -524,7 +526,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.1 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.2 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -544,7 +546,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.2';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
