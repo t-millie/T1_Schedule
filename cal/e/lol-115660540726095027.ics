@@ -4,13 +4,13 @@ PRODID:-//t1-milly//KO
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:lol-115660540726095027@t1-milly
-DTSTAMP:20261218T051123Z
-SUMMARY:T1 vs Dplus KIA (패 0:1)
+DTSTAMP:20261218T051644Z
+SUMMARY:T1 vs DK (패 0:1)
 DTSTART:20261024T230000Z
 DTEND:20261025T003000Z
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:T1 vs Dplus KIA (패 0:1)
+DESCRIPTION:T1 vs DK (패 0:1)
 TRIGGER:-PT30M
 END:VALARM
 DESCRIPTION:월드 챔피언십 스위스\nBO1\n생중계: 치지직 https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0 / SOOP https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports / LoL Esports https://lolesports.com/ko-KR\n비공식 팬 제작 · 티밀리

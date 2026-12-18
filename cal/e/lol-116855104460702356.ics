@@ -4,13 +4,13 @@ PRODID:-//t1-milly//KO
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:lol-116855104460702356@t1-milly
-DTSTAMP:20261218T051123Z
-SUMMARY:T1 vs Hanwha Life Esports (승 2:0)
+DTSTAMP:20261218T051644Z
+SUMMARY:T1 vs HLE (승 2:0)
 DTSTART:20260717T110000Z
 DTEND:20260717T140000Z
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:T1 vs Hanwha Life Esports (승 2:0)
+DESCRIPTION:T1 vs HLE (승 2:0)
 TRIGGER:-PT30M
 END:VALARM
 DESCRIPTION:Esports World Cup 8강\nBO3\n생중계: 치지직 https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0 / SOOP https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports / LoL Esports https://lolesports.com/ko-KR\n비공식 팬 제작 · 티밀리

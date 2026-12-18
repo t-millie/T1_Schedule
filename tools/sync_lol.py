@@ -88,6 +88,7 @@ def to_item(ev, league_info):
         "tour": " ".join(x for x in [("LCK컵" if slug == "lck" and start.month <= 3 else lg.get("name")), ev.get("blockName")] if x),
         "start": start.isoformat(timespec="minutes"),
         "opp": opp.get("name") if opp.get("code") != "TBD" else "미정",
+        "oppCode": opp.get("code") if opp.get("code") not in (None, "", "TBD") else None,
         "bo": f"BO{strat['count']}" if strat.get("type") == "bestOf" and strat.get("count") else None,
         "streams": "intl_streams" if intl else "lck_streams",
         "source": f"https://lolesports.com/ko-KR/leagues/{slug}" if slug else "https://lolesports.com/ko-KR",

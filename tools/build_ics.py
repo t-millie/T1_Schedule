@@ -11,7 +11,7 @@ D = json.loads((ROOT / "schedule.json").read_text(encoding="utf-8"))
 
 def title(e):
     if e.get("kind") == "match":
-        t = f"T1 vs {e.get('opp') or '미정'}"
+        t = f"T1 vs {e.get('oppCode') or e.get('opp') or '미정'}"
         r = e.get("result")
         return t + (f" ({'승' if r.get('win') else '패'} {r.get('score','')})" if r else "")
     if e.get("kind") == "ticket":

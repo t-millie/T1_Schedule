@@ -213,8 +213,10 @@ let D;
 try { D = await (await fetch('schedule.json', {cache:'no-cache'})).json(); }
 catch (e) { document.getElementById('view').innerHTML = '<p class="empty">일정을 불러오지 못했습니다.</p>'; return; }
 
-const SHORT = {'Gen.G Esports':'GEN','Gen.G':'GEN','KIWOOM DRX':'DRX','kt Rolster':'KT','Hanwha Life Esports':'HLE','한화생명e스포츠':'HLE','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','NONGSHIM RED FORCE':'NS','DN SOOPers':'DNS','HANJIN BRION':'BRO','BILIBILI GAMING':'BLG'};
+const SHORT = {'Gen.G Esports':'GEN','Gen.G':'GEN','KIWOOM DRX':'KRX','kt Rolster':'KT','Hanwha Life Esports':'HLE','한화생명e스포츠':'HLE','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','NONGSHIM RED FORCE':'NS','DN SOOPers':'DNS','HANJIN BRION':'BRO','BILIBILI GAMING':'BLG'};
 const abbr = n => SHORT[n] || String(n||'?').replace(/[^A-Za-z0-9가-힣]/g,'').slice(0,3).toUpperCase();
+// Team tag for lists and titles (BLG, KRX ...); full name stays in the detail sheet.
+const oppTag = e => !e.opp || e.opp === '미정' ? '미정' : (e.oppCode || abbr(e.opp));
 const typeOf = e => ['ticket','goods','fan','bday'].includes(e.kind) ? e.kind : (e.cat || 'league');
 const TNAME = {league:'리그', intl:'국제전', ticket:'티켓팅', goods:'굿즈', fan:'팬 이벤트', bday:'선수 생일'};
 const res = v => typeof v === 'string' ? D.links?.[v] : v;
@@ -246,7 +248,7 @@ const present = new Set(EV.map(e => ['goods','fan','ticket','bday'].includes(e.t
 const shownFilters = () => FILTERS.filter(([k]) => k === 'all' || (present.has(k) && (st.view === 'month' || ['league','intl'].includes(k))));
 const curF = () => shownFilters().some(([k]) => k === st.f) ? st.f : 'all';
 
-const evTitle = e => e.kind === 'match' ? `T1 vs ${e.opp || '미정'}` : e.kind === 'ticket' ? (e.title || `${e.tour || ''} 티켓 오픈`) : e.title;
+const evTitle = e => e.kind === 'match' ? `T1 vs ${oppTag(e)}` : e.kind === 'ticket' ? (e.title || `${e.tour || ''} 티켓 오픈`) : e.title;
 function evSub(e){
   if (e.kind === 'event') return e.status === 'tba' ? esc(e.venue || '') : esc(e.when || '');
   return [e.s && !e.allDay ? timeOf(e.s) : '', e.bo, e.kind === 'ticket' ? e.phase : '', e.kind === 'match' ? e.tour : (e.place || e.tour)].filter(Boolean).map(esc).join(' · ');
@@ -269,7 +271,7 @@ function chip(e){
 }
 function doneRow(e){
   const dd = new Date(e.k + 'T12:00:00+09:00'), r = e.result;
-  return `<button class="done ${e.ty}" data-id="${esc(e.id)}"><span>${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}</span><span class="tg ${e.ty}">${tag(e)}</span><span class="o">${e.kind==='match'?esc(e.opp):esc(evTitle(e))}</span>${r?`<span class="sc"><span class="num">${esc(r.score)}</span><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span></span>'}</button>`;
+  return `<button class="done ${e.ty}" data-id="${esc(e.id)}"><span>${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}</span><span class="tg ${e.ty}">${tag(e)}</span><span class="o">${e.kind==='match'?esc(oppTag(e)):esc(evTitle(e))}</span>${r?`<span class="sc"><span class="num">${esc(r.score)}</span><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span></span>'}</button>`;
 }
 const left = ms => { const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4); return d>0 ? `${d}일 ${h}시간` : h>0 ? `${h}시간 ${m}분` : `${m}분`; };
 
@@ -279,7 +281,7 @@ function renderNext(){
   if (n) {
     const diff = n.s.getTime() - now;
     box.dataset.id = n.id;
-    box.innerHTML = `<span class="lab">다음 경기 · ${esc(n.tour||'')}</span><span class="vs">T1 vs ${esc(n.opp||'미정')}</span>
+    box.innerHTML = `<span class="lab">다음 경기 · ${esc(n.tour||'')}</span><span class="vs">T1 vs ${esc(oppTag(n))}</span>
       <span class="meta">${esc(mdOf(n.s))} ${esc(timeOf(n.s))} · ${esc(n.bo||'')} · <span class="cd">${diff <= 0 ? '경기 중' : left(diff) + ' 남음'}</span></span>`;
   } else {
     const t = EV.find(e => e.kind==='event' && e.m >= todayKey.slice(0,7));
@@ -317,7 +319,7 @@ function renderAgenda(){
 }
 
 function mcLabel(e, one){
-  return `${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?(e.short||'티켓'):(e.short||e.title))}`;
+  return `${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?oppTag(e)+(e.result?' '+e.result.score:''):e.kind==='ticket'?(e.short||'티켓'):(e.short||e.title))}`;
 }
 function renderMonth(){
   const [y, m] = st.ym.split('-').map(Number);
@@ -388,7 +390,7 @@ function renderInfo(){
 function scoreboard(e){
   const [a,b] = String(e.result.score).split(/[:：]/).map(x=>x.trim());
   const w = e.result.win;
-  return `<div class="sb"><span class="tm ${w?'win':'lose'}">T1</span><span class="n ${w?'win':'lose'}">${esc(a)}</span><span class="c">:</span><span class="n ${w?'lose':'win'}">${esc(b)}</span><span class="tm ${w?'lose':'win'}">${esc(e.opp||'')}</span></div>
+  return `<div class="sb"><span class="tm ${w?'win':'lose'}">T1</span><span class="n ${w?'win':'lose'}">${esc(a)}</span><span class="c">:</span><span class="n ${w?'lose':'win'}">${esc(b)}</span><span class="tm ${w?'lose':'win'}">${esc(oppTag(e))}</span></div>
     <p class="res-t"><b class="wl ${w?'w':'l'}">${w?'승리':'패배'}</b></p>`;
 }
 let openId = null;
@@ -485,7 +487,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.2 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.3 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -505,7 +507,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

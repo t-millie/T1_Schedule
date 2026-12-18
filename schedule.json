@@ -124,7 +124,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-113780832498215568",
@@ -143,7 +144,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-113780832470559366",
@@ -162,7 +164,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113780832484780683",
@@ -181,7 +184,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113780832429533820",
@@ -200,7 +204,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113939330671349609",
@@ -219,7 +224,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113480952128331400",
@@ -238,7 +244,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503303285252981",
@@ -257,7 +264,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-113503303285187429",
@@ -276,7 +284,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113503303285187437",
@@ -295,7 +304,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113503303285187381",
@@ -314,7 +324,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503303285252977",
@@ -333,7 +344,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113503303285187417",
@@ -352,7 +364,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-113503303285187433",
@@ -371,7 +384,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-113503303285187425",
@@ -390,7 +404,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "BRO"
     },
     {
       "id": "lol-113503303285187421",
@@ -409,7 +424,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DNS"
     },
     {
       "id": "lol-113503303285384225",
@@ -428,7 +444,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113503303285384233",
@@ -447,7 +464,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-113503303285384221",
@@ -466,7 +484,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-113503303285384213",
@@ -485,7 +504,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "BRO"
     },
     {
       "id": "lol-113503303285384217",
@@ -504,7 +524,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113503303285384205",
@@ -523,7 +544,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-113503303285384209",
@@ -542,7 +564,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DNS"
     },
     {
       "id": "lol-113503303285384169",
@@ -561,7 +584,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503303285384229",
@@ -580,7 +604,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113503303285449903",
@@ -599,7 +624,8 @@
       "result": {
         "win": true,
         "score": "3:1"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113503303285449909",
@@ -618,7 +644,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113470922758215205",
@@ -635,7 +662,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "CFO"
     },
     {
       "id": "lol-113470922758215223",
@@ -652,7 +680,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "BLG"
     },
     {
       "id": "lol-113470922758215241",
@@ -669,7 +698,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113470922758215265",
@@ -686,7 +716,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "AL"
     },
     {
       "id": "lol-113470922758215271",
@@ -703,7 +734,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113503500599535250",
@@ -722,7 +754,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113503500599535274",
@@ -741,7 +774,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113503500599535278",
@@ -760,7 +794,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113503500599535262",
@@ -779,7 +814,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503500599535290",
@@ -798,7 +834,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113503500599535314",
@@ -817,7 +854,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113503500599535318",
@@ -836,7 +874,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113503500599535302",
@@ -855,7 +894,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503500599535354",
@@ -874,7 +914,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-113503500599535358",
@@ -893,7 +934,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-113503500599535342",
@@ -912,7 +954,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503500599535330",
@@ -931,7 +974,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113503500599535516",
@@ -950,7 +994,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-113503500599535528",
@@ -969,7 +1014,8 @@
       "result": {
         "win": false,
         "score": "0:3"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-113503500599535552",
@@ -988,7 +1034,8 @@
       "result": {
         "win": true,
         "score": "3:1"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-113503500599535558",
@@ -1007,7 +1054,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113475493522079909",
@@ -1024,7 +1072,8 @@
       "result": {
         "win": true,
         "score": "3:1"
-      }
+      },
+      "oppCode": "IG"
     },
     {
       "id": "lol-113475798006664578",
@@ -1041,7 +1090,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "FLY"
     },
     {
       "id": "lol-113475798006664590",
@@ -1058,7 +1108,8 @@
       "result": {
         "win": false,
         "score": "0:1"
-      }
+      },
+      "oppCode": "CFO"
     },
     {
       "id": "lol-113475798006664612",
@@ -1075,7 +1126,8 @@
       "result": {
         "win": false,
         "score": "0:1"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-113475798006664646",
@@ -1092,7 +1144,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "100"
     },
     {
       "id": "lol-113475798006664658",
@@ -1109,7 +1162,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "MKOI"
     },
     {
       "id": "lol-113475871523985211",
@@ -1126,7 +1180,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "AL"
     },
     {
       "id": "lol-113475871523985235",
@@ -1143,7 +1198,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "TES"
     },
     {
       "id": "lol-113475871524050783",
@@ -1160,7 +1216,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-115848315857267093",
@@ -1179,7 +1236,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115848315958585771",
@@ -1198,7 +1256,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-115848315902486943",
@@ -1217,7 +1276,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-115848315926276517",
@@ -1236,7 +1296,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-115855145849761916",
@@ -1255,7 +1316,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115604876650946493",
@@ -1274,7 +1336,8 @@
       "result": {
         "win": false,
         "score": "1:3"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-115604876650946523",
@@ -1293,7 +1356,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115548128962840651",
@@ -1312,7 +1376,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-115548128962578451",
@@ -1331,7 +1396,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115548128962840643",
@@ -1350,7 +1416,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-115548128962840635",
@@ -1369,7 +1436,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DNS"
     },
     {
       "id": "lol-115548128962840647",
@@ -1388,7 +1456,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115548128962840659",
@@ -1407,7 +1476,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-115548128962840639",
@@ -1426,7 +1496,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "BRO"
     },
     {
       "id": "lol-115548128962840631",
@@ -1445,7 +1516,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-115548128962840655",
@@ -1464,7 +1536,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-115548128962906311",
@@ -1483,7 +1556,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115548128962971887",
@@ -1502,7 +1576,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DNS"
     },
     {
       "id": "lol-115548128962971899",
@@ -1521,7 +1596,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115548128962971907",
@@ -1540,7 +1616,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-115548128962971895",
@@ -1559,7 +1636,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-115548128962971911",
@@ -1578,7 +1656,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-115548128962971891",
@@ -1597,7 +1676,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "BRO"
     },
     {
       "id": "lol-115548128962971903",
@@ -1616,7 +1696,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-115548128962971883",
@@ -1635,7 +1716,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-115548128963037575",
@@ -1654,7 +1736,8 @@
       "result": {
         "win": false,
         "score": "1:3"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115548128963037587",
@@ -1673,7 +1756,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-115570934355614497",
@@ -1690,7 +1774,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "TL"
     },
     {
       "id": "lol-115570934355614509",
@@ -1707,7 +1792,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "KC"
     },
     {
       "id": "lol-115570969745329263",
@@ -1724,7 +1810,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "TL"
     },
     {
       "id": "lol-115570934355614527",
@@ -1741,7 +1828,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "BLG"
     },
     {
       "id": "lol-115570934355614563",
@@ -1758,7 +1846,8 @@
       "result": {
         "win": true,
         "score": "3:0"
-      }
+      },
+      "oppCode": "FUR"
     },
     {
       "id": "lol-115570934355614581",
@@ -1775,7 +1864,8 @@
       "result": {
         "win": false,
         "score": "1:3"
-      }
+      },
+      "oppCode": "G2"
     },
     {
       "id": "lol-116855104460702330",
@@ -1792,7 +1882,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "GAM"
     },
     {
       "id": "lol-116855104460702332",
@@ -1809,7 +1900,8 @@
       "result": {
         "win": false,
         "score": "0:1"
-      }
+      },
+      "oppCode": "BLG"
     },
     {
       "id": "lol-116855104460702338",
@@ -1826,7 +1918,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "GAM"
     },
     {
       "id": "lol-116855104460702356",
@@ -1843,7 +1936,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-116855104460702372",
@@ -1860,7 +1954,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "KC"
     },
     {
       "id": "lol-116855104460702386",
@@ -1877,7 +1972,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-116929405190125791",
@@ -1896,7 +1992,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-116929405286660334",
@@ -1915,7 +2012,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "KRX"
     },
     {
       "id": "lol-116929405094115536",
@@ -1934,7 +2032,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-116929405398989053",
@@ -1953,7 +2052,8 @@
       "result": {
         "win": false,
         "score": "0:1"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-116929405012523201",
@@ -1972,7 +2072,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "DNS"
     },
     {
       "id": "lol-115548147900553461",
@@ -1991,7 +2092,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-115548147900553457",
@@ -2010,7 +2112,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-116929376557102156",
@@ -2029,7 +2132,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "NS"
     },
     {
       "id": "lol-116929376557102172",
@@ -2048,7 +2152,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115548147900553465",
@@ -2067,7 +2172,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115548147900487905",
@@ -2086,7 +2192,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115548147900619041",
@@ -2105,7 +2212,8 @@
       "result": {
         "win": false,
         "score": "1:2"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115548147900619033",
@@ -2124,7 +2232,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "GEN"
     },
     {
       "id": "lol-116929376557102202",
@@ -2143,7 +2252,8 @@
       "result": {
         "win": false,
         "score": "1:3"
-      }
+      },
+      "oppCode": "DNS"
     },
     {
       "id": "lol-115548147900619037",
@@ -2162,7 +2272,8 @@
       "result": {
         "win": true,
         "score": "2:1"
-      }
+      },
+      "oppCode": "KT"
     },
     {
       "id": "lol-115548147900553481",
@@ -2181,7 +2292,8 @@
       "result": {
         "win": false,
         "score": "0:2"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-117030752644841589",
@@ -2200,7 +2312,8 @@
       "result": {
         "win": true,
         "score": "3:2"
-      }
+      },
+      "oppCode": "BFX"
     },
     {
       "id": "lol-117030752644841607",
@@ -2219,7 +2332,8 @@
       "result": {
         "win": false,
         "score": "2:3"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-117030752644841631",
@@ -2238,7 +2352,8 @@
       "result": {
         "win": true,
         "score": "3:1"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-117030752644841637",
@@ -2257,7 +2372,8 @@
       "result": {
         "win": false,
         "score": "1:3"
-      }
+      },
+      "oppCode": "HLE"
     },
     {
       "id": "lol-115660540726095015",
@@ -2274,7 +2390,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "LOS"
     },
     {
       "id": "lol-115660540726095027",
@@ -2291,7 +2408,8 @@
       "result": {
         "win": false,
         "score": "0:1"
-      }
+      },
+      "oppCode": "DK"
     },
     {
       "id": "lol-115660540726095049",
@@ -2308,7 +2426,8 @@
       "result": {
         "win": true,
         "score": "1:0"
-      }
+      },
+      "oppCode": "CFO"
     },
     {
       "id": "lol-115660540726095061",
@@ -2325,7 +2444,8 @@
       "result": {
         "win": true,
         "score": "2:0"
-      }
+      },
+      "oppCode": "MKOI"
     },
     {
       "id": "lol-115660540726095103",
@@ -2342,7 +2462,8 @@
       "result": {
         "win": true,
         "score": "3:1"
-      }
+      },
+      "oppCode": "KC"
     },
     {
       "id": "lol-115660540726095121",
@@ -2359,7 +2480,8 @@
       "result": {
         "win": false,
         "score": "1:3"
-      }
+      },
+      "oppCode": "BLG"
     },
     {
       "id": "t1-announce-2027",
