@@ -171,6 +171,7 @@ footer a{color:var(--sub);text-underline-offset:4px}
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img src="icons/splash-512.png" alt=""><p>티밀리 - T1 경기/이벤트 일정관리<br><span>(비공식 팬메이드)</span></p></div>
+<script>try{if(sessionStorage.getItem('t1splash'))document.getElementById('splash').remove();else sessionStorage.setItem('t1splash','1')}catch(e){}</script>
 <header class="top">
   <div class="row1">
     <img class="logo" src="icons/icon-192.png" alt="" width="36" height="36">
@@ -554,7 +555,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 3.1 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 3.2 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -580,7 +581,7 @@ function countTab(){ const go = () => window.goatcounter?.count?.({path: 'tab/' 
 countTab();
 (function hideSplash(){ const sp = document.getElementById('splash'); if (!sp || getComputedStyle(sp).display === 'none') return sp?.remove();
   setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, 900); })();
-const APP_VERSION = '3.1';
+const APP_VERSION = '3.2';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
