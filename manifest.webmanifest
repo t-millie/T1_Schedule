@@ -1,4 +1,5 @@
 {
+  "id": "/T1_Schedule/",
   "name": "티밀리 · T1 경기 일정 (비공식)",
   "short_name": "티밀리",
   "description": "T1 리그 오브 레전드 경기 일정, 중계·티켓 링크. 비공식 팬 제작.",
@@ -25,5 +26,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "orientation": "portrait"
 }
