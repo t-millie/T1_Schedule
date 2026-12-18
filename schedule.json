@@ -92,8 +92,7 @@
       "when": "6~7월 예상",
       "venue": "스페인 발렌시아 Feria de Valencia",
       "streams": "intl_streams",
-      "source": "https://lolnow.gg/lol-tournament-calendar/",
-      "gmap": "Feria Valencia"
+      "source": "https://lolnow.gg/lol-tournament-calendar/"
     },
     {
       "id": "worlds-2027",
@@ -146,8 +145,7 @@
       "source": "https://helloondo.com/event/t1-saga-osaka-2026/",
       "short": "오사카 팬미팅",
       "link": "https://helloondo.com/event/t1-saga-osaka-2026/",
-      "linkName": "행사 페이지",
-      "gmap": "INTEX Osaka"
+      "linkName": "행사 페이지"
     },
     {
       "id": "ably-yearend-2026",
@@ -2722,8 +2720,7 @@
       "id": "valencia",
       "name": "스페인 발렌시아 Feria Valencia",
       "what": "MSI 2027",
-      "note": "날짜·예매처 미발표",
-      "gmap": "Feria Valencia"
+      "note": "날짜·예매처 미발표"
     }
   ]
 }
