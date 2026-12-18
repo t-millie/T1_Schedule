@@ -6,6 +6,7 @@
 <meta name="description" content="T1 리그 오브 레전드 경기 일정 (비공식 팬 제작)">
 <meta name="theme-color" content="#e2012d">
 <link rel="manifest" href="manifest.webmanifest">
+<script data-goatcounter="https://t-millie.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -528,7 +529,7 @@ document.addEventListener('click', ev => {
   const t = ev.target.closest('button'); if (!t) return;
   if (t.dataset.id) return openSheet(t.dataset.id);
   if (t.dataset.f) { st.f = t.dataset.f; saveSt(); return render(); }
-  if (t.dataset.tab) { if (t.dataset.tab !== st.view) { st.view = t.dataset.tab; history.pushState({view: st.view}, ''); saveSt(); render(); } return scrollTo({top:0}); }
+  if (t.dataset.tab) { if (t.dataset.tab !== st.view) { st.view = t.dataset.tab; history.pushState({view: st.view}, ''); saveSt(); render(); countTab(); } return scrollTo({top:0}); }
   switch (t.id) {
     case 'todayBtn': st.ym = todayKey.slice(0,7); st.year = null; render(); scrollTo({top:0,behavior:'smooth'}); break;
     case 'prevM': case 'nextM': { let [y,m] = st.ym.split('-').map(Number); m += t.id==='nextM'?1:-1; if(m<1){m=12;y--} if(m>12){m=1;y++} st.ym=`${y}-${pad(m)}`; render(); break; }
@@ -546,7 +547,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.8 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.9 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -566,7 +567,11 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '2.8';
+// 방문 통계: GoatCounter (쿠키·개인정보 수집 없음). 탭마다 한 번씩 셉니다.
+const TABN = {agenda:'경기 일정', month:'캘린더', info:'팬 정보'};
+function countTab(){ const go = () => window.goatcounter?.count?.({path: 'tab/' + st.view, title: TABN[st.view] || st.view}); window.goatcounter?.count ? go() : addEventListener('load', go, {once:true}); }
+countTab();
+const APP_VERSION = '2.9';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
