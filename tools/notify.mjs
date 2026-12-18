@@ -11,6 +11,17 @@ if (!sa.project_id) { console.log('FIREBASE_SERVICE_ACCOUNT secret not set; skip
 initializeApp({ credential: cert(sa) });
 const db = getFirestore(), fcm = getMessaging();
 
+if (process.env.TEST === '1') {
+  const subs = (await db.collection('subs').where('on', '==', true).get()).docs;
+  let ok = 0;
+  for (const s of subs) {
+    try { await fcm.send({ token: s.data().token, data: { title: '티밀리 테스트 알림', body: '앱을 닫아도 알림이 잘 와요!', id: 'test', tag: 'test' } }); ok++; }
+    catch (err) { console.log('test failed', s.id.slice(0, 8), err?.errorInfo?.code || err?.code); }
+  }
+  console.log(`test sent to ${ok}/${subs.length} devices`);
+  process.exit(0);
+}
+
 const D = JSON.parse(readFileSync(new URL('../schedule.json', import.meta.url), 'utf8'));
 const now = Date.now();
 const EARLY = 5 * 60e3; // cron runs every ~10 min, so allow sending up to 5 min early
