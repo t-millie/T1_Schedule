@@ -399,7 +399,9 @@ function openSheet(id, fromHistory){
     const u = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(e)) + '&dates=' + f(e.s) + '/' + f(end) + '&location=' + encodeURIComponent(e.venue||e.place||'') + '&details=' + encodeURIComponent([e.tour, e.bo].filter(Boolean).join(' · '));
     acts += `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">구글 캘린더에 추가</a><a class="btn" href="cal/e/${encodeURIComponent(e.id)}.ics">애플 캘린더에 추가</a>`;
   }
-  if (e.source) acts += `<a class="btn" href="${esc(e.source)}" target="_blank" rel="noopener">출처</a>`;
+  const evLink = e.link || (['fan','goods'].includes(e.kind) ? e.source : '');
+  if (evLink) acts = `<a class="btn pri" href="${esc(evLink)}" target="_blank" rel="noopener">${esc(e.linkName || '이벤트 페이지')}</a>` + acts;
+  else if (e.source) acts += `<a class="btn" href="${esc(e.source)}" target="_blank" rel="noopener">출처</a>`;
   const sh = document.getElementById('sheet');
   sh.innerHTML = `<div class="grab"></div>
     <div class="shd"><h3 id="shTitle">${esc(evTitle(e))}</h3><button class="x" id="closeSh" aria-label="닫기">✕</button></div>
@@ -446,7 +448,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 29 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 30 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -466,7 +468,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '29';
+const APP_VERSION = '30';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

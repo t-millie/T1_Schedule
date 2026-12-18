@@ -2379,7 +2379,9 @@
       "place": "T1 BASE CAMP 강남",
       "note": "SOOP T1 채널 생중계",
       "source": "https://www.invenglobal.com/articles/29107/2027-t1-announcement-to-be-streamed-live-online-on-soop",
-      "short": "T1 출정식"
+      "short": "T1 출정식",
+      "link": "https://www.sooplive.co.kr/station/t1esports",
+      "linkName": "SOOP T1 채널"
     },
     {
       "id": "t1-saga-osaka-2026",
@@ -2392,7 +2394,9 @@
       "place": "일본 인텍스 오사카",
       "note": "SOOP 단독 생중계",
       "source": "https://helloondo.com/event/t1-saga-osaka-2026/",
-      "short": "오사카 팬미팅"
+      "short": "오사카 팬미팅",
+      "link": "https://helloondo.com/event/t1-saga-osaka-2026/",
+      "linkName": "행사 페이지"
     },
     {
       "id": "ably-yearend-2026",
@@ -2405,7 +2409,9 @@
       "place": "인스타그램 @ably_official",
       "note": "퀴즈 정답 댓글 · T1 사인 유니폼 추첨 · 발표 12/21 DM",
       "source": "https://www.instagram.com/ably_official/",
-      "short": "에이블리 이벤트"
+      "short": "에이블리 이벤트",
+      "link": "https://www.instagram.com/ably_official/",
+      "linkName": "에이블리 인스타그램"
     },
     {
       "id": "ably-oner-bday-2026",
@@ -2418,7 +2424,9 @@
       "place": "CGV 강남 외벽 전광판 (서울 강남구 강남대로 438)",
       "note": "6~24시 랜덤 상영 · 인증샷·댓글 이벤트",
       "source": "https://www.instagram.com/ably_official/",
-      "short": "오너 생일 이벤트"
+      "short": "오너 생일 이벤트",
+      "link": "https://www.instagram.com/ably_official/",
+      "linkName": "에이블리 인스타그램"
     },
     {
       "id": "steelseries-fanmeet-2026",
@@ -2430,7 +2438,9 @@
       "place": "슈피겐홀 B2 (서울 강남구 봉은사로 446)",
       "note": "스틸시리즈 구매자 대상 추첨 150명 · 응모 마감",
       "source": "https://www.instagram.com/steelserieskr/",
-      "short": "스틸시리즈 팬미팅"
+      "short": "스틸시리즈 팬미팅",
+      "link": "https://www.instagram.com/steelserieskr/",
+      "linkName": "스틸시리즈 인스타그램"
     },
     {
       "id": "untara-fanmeet-ticket-2026",
@@ -2442,7 +2452,9 @@
       "tickets": {
         "name": "NOL 티켓",
         "url": "https://nol.interpark.com/ticket"
-      }
+      },
+      "link": "https://nol.interpark.com/ticket",
+      "linkName": "NOL 티켓"
     },
     {
       "id": "untara-fanmeet-2026",
@@ -2454,7 +2466,9 @@
       "tickets": {
         "name": "NOL 티켓",
         "url": "https://nol.interpark.com/ticket"
-      }
+      },
+      "link": "https://nol.interpark.com/ticket",
+      "linkName": "NOL 티켓"
     }
   ],
   "standings": {
