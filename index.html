@@ -52,7 +52,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--intl);outline-offse
 .chip[aria-pressed=true]{background:var(--soft);border-color:transparent;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .d-league{background:var(--red)}.d-intl{background:var(--intl)}.d-ticket{background:var(--tk)}.d-goods,.d-fan{background:var(--ev)}
-.years{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.years{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-weight:700}
+.years select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;min-width:120px}
+.years select:focus-visible{outline:3px solid var(--intl);outline-offset:2px}
 .ysum{margin:10px 0 0;font-size:15px;color:var(--sub)}.ysum b{color:var(--red)}
 .past{margin:8px 0 0;font-size:14px;color:var(--sub);text-decoration:underline;min-height:40px}
 .mhead{font-size:18px;font-weight:900;margin:22px 0 8px;padding:0 0 6px;border-bottom:2px solid var(--line)}
@@ -186,7 +188,7 @@ footer a{color:var(--sub)}
         <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 18 · <a href="guide.html">설치 가이드</a></p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 19 · <a href="guide.html">설치 가이드</a></p>
   </section>
 
   <footer>
@@ -286,13 +288,13 @@ function renderNext(){
 }
 
 function renderAgenda(){
-  const years = [...new Set(EV.map(e => e.m.slice(0,4)))].sort();
+  const years = [...new Set(EV.map(e => e.m.slice(0,4)))].sort().reverse();  // newest first
   if (!st.year || !years.includes(st.year)) {
     const curM = todayKey.slice(0,7);
     const up = EV.find(e => e.s ? (e.ek||e.k) >= todayKey : e.m >= curM);
     st.year = up ? up.m.slice(0,4) : todayKey.slice(0,4);
   }
-  const yearBar = `<div class="years" role="tablist" aria-label="연도">${years.map(y => `<button class="chip" data-year="${y}" aria-pressed="${y===st.year}">${y}년</button>`).join('')}</div>`;
+  const yearBar = `<div class="years"><label for="yearSel">연도</label><select id="yearSel">${years.map(y => `<option value="${y}" ${y===st.year?'selected':''}>${y}년</option>`).join('')}</select></div>`;
   const list = EV.filter(vis).filter(e => e.m.slice(0,4) === st.year);
   if (!list.length) return yearBar + `<p class="empty">${st.year}년에 표시할 일정이 없어요.</p>`;
   const done = list.filter(e => e.result).length, wins = list.filter(e => e.result?.win).length;
@@ -432,6 +434,9 @@ document.addEventListener('click', async ev => {
     case 'goInfo': hideSheet(); st.view='info'; history.replaceState({view:'info'}, ''); saveSt(); render(); scrollTo({top:0}); break;
   }
 });
+document.addEventListener('change', ev => {
+  if (ev.target.id === 'yearSel' && ev.target.value !== st.year) { st.year = ev.target.value; history.pushState({view: st.view, year: st.year}, ''); render(); }
+});
 document.getElementById('scrim').addEventListener('click', closeSheet);
 addEventListener('keydown', e => {
   if (e.key==='Escape') closeSheet();
@@ -460,7 +465,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '18';
+const APP_VERSION = '19';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
