@@ -1,46 +1,2932 @@
-// 티밀리 push registration: stores this device's FCM token + alarm settings in Firestore.
-// The notifier (tools/notify.mjs, run by GitHub Actions) reads them and sends alerts.
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getMessaging, getToken, deleteToken, isSupported } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js';
-import { getFirestore, doc, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+var lm=Object.defineProperty;var hm=(n,e,t)=>e in n?lm(n,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):n[e]=t;var V=(n,e,t)=>hm(n,typeof e!="symbol"?e+"":e,t);var Wh=()=>{};var Xh=function(n){let e=[],t=0;for(let r=0;r<n.length;r++){let s=n.charCodeAt(r);s<128?e[t++]=s:s<2048?(e[t++]=s>>6|192,e[t++]=s&63|128):(s&64512)===55296&&r+1<n.length&&(n.charCodeAt(r+1)&64512)===56320?(s=65536+((s&1023)<<10)+(n.charCodeAt(++r)&1023),e[t++]=s>>18|240,e[t++]=s>>12&63|128,e[t++]=s>>6&63|128,e[t++]=s&63|128):(e[t++]=s>>12|224,e[t++]=s>>6&63|128,e[t++]=s&63|128)}return e},fm=function(n){let e=[],t=0,r=0;for(;t<n.length;){let s=n[t++];if(s<128)e[r++]=String.fromCharCode(s);else if(s>191&&s<224){let i=n[t++];e[r++]=String.fromCharCode((s&31)<<6|i&63)}else if(s>239&&s<365){let i=n[t++],a=n[t++],u=n[t++],c=((s&7)<<18|(i&63)<<12|(a&63)<<6|u&63)-65536;e[r++]=String.fromCharCode(55296+(c>>10)),e[r++]=String.fromCharCode(56320+(c&1023))}else{let i=n[t++],a=n[t++];e[r++]=String.fromCharCode((s&15)<<12|(i&63)<<6|a&63)}}return e.join("")},Zh={byteToCharMap_:null,charToByteMap_:null,byteToCharMapWebSafe_:null,charToByteMapWebSafe_:null,ENCODED_VALS_BASE:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",get ENCODED_VALS(){return this.ENCODED_VALS_BASE+"+/="},get ENCODED_VALS_WEBSAFE(){return this.ENCODED_VALS_BASE+"-_."},HAS_NATIVE_SUPPORT:typeof atob=="function",encodeByteArray(n,e){if(!Array.isArray(n))throw Error("encodeByteArray takes an array as a parameter");this.init_();let t=e?this.byteToCharMapWebSafe_:this.byteToCharMap_,r=[];for(let s=0;s<n.length;s+=3){let i=n[s],a=s+1<n.length,u=a?n[s+1]:0,c=s+2<n.length,l=c?n[s+2]:0,f=i>>2,C=(i&3)<<4|u>>4,A=(u&15)<<2|l>>6,R=l&63;c||(R=64,a||(A=64)),r.push(t[f],t[C],t[A],t[R])}return r.join("")},encodeString(n,e){return this.HAS_NATIVE_SUPPORT&&!e?btoa(n):this.encodeByteArray(Xh(n),e)},decodeString(n,e){return this.HAS_NATIVE_SUPPORT&&!e?atob(n):fm(this.decodeStringToByteArray(n,e))},decodeStringToByteArray(n,e){this.init_();let t=e?this.charToByteMapWebSafe_:this.charToByteMap_,r=[];for(let s=0;s<n.length;){let i=t[n.charAt(s++)],u=s<n.length?t[n.charAt(s)]:0;++s;let l=s<n.length?t[n.charAt(s)]:64;++s;let C=s<n.length?t[n.charAt(s)]:64;if(++s,i==null||u==null||l==null||C==null)throw new Wa;let A=i<<2|u>>4;if(r.push(A),l!==64){let R=u<<4&240|l>>2;if(r.push(R),C!==64){let _=l<<6&192|C;r.push(_)}}}return r},init_(){if(!this.byteToCharMap_){this.byteToCharMap_={},this.charToByteMap_={},this.byteToCharMapWebSafe_={},this.charToByteMapWebSafe_={};for(let n=0;n<this.ENCODED_VALS.length;n++)this.byteToCharMap_[n]=this.ENCODED_VALS.charAt(n),this.charToByteMap_[this.byteToCharMap_[n]]=n,this.byteToCharMapWebSafe_[n]=this.ENCODED_VALS_WEBSAFE.charAt(n),this.charToByteMapWebSafe_[this.byteToCharMapWebSafe_[n]]=n,n>=this.ENCODED_VALS_BASE.length&&(this.charToByteMap_[this.ENCODED_VALS_WEBSAFE.charAt(n)]=n,this.charToByteMapWebSafe_[this.ENCODED_VALS.charAt(n)]=n)}}},Wa=class extends Error{constructor(){super(...arguments),this.name="DecodeBase64StringError"}},dm=function(n){let e=Xh(n);return Zh.encodeByteArray(e,!0)},As=function(n){return dm(n).replace(/\./g,"")},ef=function(n){try{return Zh.decodeString(n,!0)}catch(e){console.error("base64Decode failed: ",e)}return null};function tf(){if(typeof self<"u")return self;if(typeof window<"u")return window;if(typeof global<"u")return global;throw new Error("Unable to locate global object.")}var Cm=()=>tf().__FIREBASE_DEFAULTS__,pm=()=>{if(typeof process>"u"||typeof process.env>"u")return;let n=process.env.__FIREBASE_DEFAULTS__;if(n)return JSON.parse(n)},gm=()=>{if(typeof document>"u")return;let n;try{n=document.cookie.match(/__FIREBASE_DEFAULTS__=([^;]+)/)}catch{return}let e=n&&ef(n[1]);return e&&JSON.parse(e)},Ya=()=>{try{return Wh()||Cm()||pm()||gm()}catch(n){console.info(`Unable to get __FIREBASE_DEFAULTS__ due to: ${n}`);return}},mm=n=>Ya()?.emulatorHosts?.[n],nf=n=>{let e=mm(n);if(!e)return;let t=e.lastIndexOf(":");if(t<=0||t+1===e.length)throw new Error(`Invalid host ${e} with no separate hostname and port!`);let r=parseInt(e.substring(t+1),10);return e[0]==="["?[e.substring(1,t-1),r]:[e.substring(0,t),r]},Xa=()=>Ya()?.config;var Yi=class{constructor(){this.reject=()=>{},this.resolve=()=>{},this.promise=new Promise((e,t)=>{this.resolve=e,this.reject=t})}wrapCallback(e){return(t,r)=>{t?this.reject(t):this.resolve(r),typeof e=="function"&&(this.promise.catch(()=>{}),e.length===1?e(t):e(t,r))}}};function rf(n,e){if(n.uid)throw new Error('The "uid" field is no longer supported by mockUserToken. Please use "sub" instead for Firebase Auth User ID.');let t={alg:"none",type:"JWT"},r=e||"demo-project",s=n.iat||0,i=n.sub||n.user_id;if(!i)throw new Error("mockUserToken must contain 'sub' or 'user_id' field!");let a={iss:`https://securetoken.google.com/${r}`,aud:r,iat:s,exp:s+3600,auth_time:s,sub:i,user_id:i,firebase:{sign_in_provider:"custom",identities:{}},...n};return[As(JSON.stringify(t)),As(JSON.stringify(a)),""].join(".")}function sf(){return typeof navigator<"u"&&typeof navigator.userAgent=="string"?navigator.userAgent:""}function Em(){let n=Ya()?.forceEnvironment;if(n==="node")return!0;if(n==="browser")return!1;try{return Object.prototype.toString.call(global.process)==="[object process]"}catch{return!1}}function of(){return!Em()&&!!navigator.userAgent&&navigator.userAgent.includes("Safari")&&!navigator.userAgent.includes("Chrome")}function vs(){try{return typeof indexedDB=="object"}catch{return!1}}function Xi(){return new Promise((n,e)=>{try{let t=!0,r="validate-browser-context-for-indexeddb-analytics-module",s=self.indexedDB.open(r);s.onsuccess=()=>{s.result.close(),t||self.indexedDB.deleteDatabase(r),n(!0)},s.onupgradeneeded=()=>{t=!1},s.onerror=()=>{e(s.error?.message||"")}}catch(t){e(t)}})}function af(){return!(typeof navigator>"u"||!navigator.cookieEnabled)}var _m="FirebaseError",wt=class n extends Error{constructor(e,t,r){super(t),this.code=e,this.customData=r,this.name=_m,Object.setPrototypeOf(this,n.prototype),Error.captureStackTrace&&Error.captureStackTrace(this,qt.prototype.create)}},qt=class{constructor(e,t,r){this.service=e,this.serviceName=t,this.errors=r}create(e,...t){let r=t[0]||{},s=`${this.service}/${e}`,i=this.errors[e],a=i?Dm(i,r):"Error",u=`${this.serviceName}: ${a} (${s}).`;return new wt(s,u,r)}};function Dm(n,e){try{let t=0,r="";for(;t<n.length;){let s=n.indexOf("{$",t);if(s===-1){r+=n.substring(t);break}let i=n.indexOf("}",s+2);if(i===-1){r+=n.substring(t);break}let a=n.substring(s+2,i),u=e[a];r+=n.substring(t,s)+(u!=null?String(u):`<${a}?>`),t=i+1}return r}catch{return n}}function Pn(n,e){if(n===e)return!0;let t=Object.keys(n),r=Object.keys(e);for(let s of t){if(!r.includes(s))return!1;let i=n[s],a=e[s];if(Yh(i)&&Yh(a)){if(!Pn(i,a))return!1}else if(i!==a)return!1}for(let s of r)if(!t.includes(s))return!1;return!0}function Yh(n){return n!==null&&typeof n=="object"}var Jw=4*60*60*1e3;function Pt(n){return n&&n._delegate?n._delegate:n}function Za(n){try{return(n.startsWith("http://")||n.startsWith("https://")?new URL(n).hostname:n).endsWith(".cloudworkstations.dev")}catch{return!1}}async function uf(n){return(await fetch(n,{credentials:"include"})).ok}var tt=class{constructor(e,t,r){this.name=e,this.instanceFactory=t,this.type=r,this.multipleInstances=!1,this.serviceProps={},this.instantiationMode="LAZY",this.onInstanceCreated=null}setInstantiationMode(e){return this.instantiationMode=e,this}setMultipleInstances(e){return this.multipleInstances=e,this}setServiceProps(e){return this.serviceProps=e,this}setInstanceCreatedCallback(e){return this.onInstanceCreated=e,this}};var Fn="[DEFAULT]";var eu=class{constructor(e,t){this.name=e,this.container=t,this.component=null,this.instances=new Map,this.instancesDeferred=new Map,this.instancesOptions=new Map,this.onInitCallbacks=new Map}get(e){let t=this.normalizeInstanceIdentifier(e);if(!this.instancesDeferred.has(t)){let r=new Yi;if(this.instancesDeferred.set(t,r),this.isInitialized(t)||this.shouldAutoInitialize())try{let s=this.getOrInitializeService({instanceIdentifier:t});s&&r.resolve(s)}catch{}}return this.instancesDeferred.get(t).promise}getImmediate(e){let t=this.normalizeInstanceIdentifier(e?.identifier),r=e?.optional??!1;if(this.isInitialized(t)||this.shouldAutoInitialize())try{return this.getOrInitializeService({instanceIdentifier:t})}catch(s){if(r)return null;throw s}else{if(r)return null;throw Error(`Service ${this.name} is not available`)}}getComponent(){return this.component}setComponent(e){if(e.name!==this.name)throw Error(`Mismatching Component ${e.name} for Provider ${this.name}.`);if(this.component)throw Error(`Component for ${this.name} has already been provided`);if(this.component=e,!!this.shouldAutoInitialize()){if(wm(e))try{this.getOrInitializeService({instanceIdentifier:Fn})}catch{}for(let[t,r]of this.instancesDeferred.entries()){let s=this.normalizeInstanceIdentifier(t);try{let i=this.getOrInitializeService({instanceIdentifier:s});r.resolve(i)}catch{}}}}clearInstance(e=Fn){this.instancesDeferred.delete(e),this.instancesOptions.delete(e),this.instances.delete(e)}async delete(){let e=Array.from(this.instances.values());await Promise.all([...e.filter(t=>"INTERNAL"in t).map(t=>t.INTERNAL.delete()),...e.filter(t=>"_delete"in t).map(t=>t._delete())])}isComponentSet(){return this.component!=null}isInitialized(e=Fn){return this.instances.has(e)}getOptions(e=Fn){return this.instancesOptions.get(e)||{}}initialize(e={}){let{options:t={}}=e,r=this.normalizeInstanceIdentifier(e.instanceIdentifier);if(this.isInitialized(r))throw Error(`${this.name}(${r}) has already been initialized`);if(!this.isComponentSet())throw Error(`Component ${this.name} has not been registered yet`);let s=this.getOrInitializeService({instanceIdentifier:r,options:t});for(let[i,a]of this.instancesDeferred.entries()){let u=this.normalizeInstanceIdentifier(i);r===u&&a.resolve(s)}return s}onInit(e,t){let r=this.normalizeInstanceIdentifier(t),s=this.onInitCallbacks.get(r)??new Set;s.add(e),this.onInitCallbacks.set(r,s);let i=this.instances.get(r);return i&&e(i,r),()=>{s.delete(e)}}invokeOnInitCallbacks(e,t){let r=this.onInitCallbacks.get(t);if(r)for(let s of r)try{s(e,t)}catch{}}getOrInitializeService({instanceIdentifier:e,options:t={}}){let r=this.instances.get(e);if(!r&&this.component&&(r=this.component.instanceFactory(this.container,{instanceIdentifier:ym(e),options:t}),this.instances.set(e,r),this.instancesOptions.set(e,t),this.invokeOnInitCallbacks(r,e),this.component.onInstanceCreated))try{this.component.onInstanceCreated(this.container,e,r)}catch{}return r||null}normalizeInstanceIdentifier(e=Fn){return this.component?this.component.multipleInstances?e:Fn:e}shouldAutoInitialize(){return!!this.component&&this.component.instantiationMode!=="EXPLICIT"}};function ym(n){return n===Fn?void 0:n}function wm(n){return n.instantiationMode==="EAGER"}var Zi=class{constructor(e){this.name=e,this.providers=new Map}addComponent(e){let t=this.getProvider(e.name);if(t.isComponentSet())throw new Error(`Component ${e.name} has already been registered with ${this.name}`);t.setComponent(e)}addOrOverwriteComponent(e){this.getProvider(e.name).isComponentSet()&&this.providers.delete(e.name),this.addComponent(e)}getProvider(e){if(this.providers.has(e))return this.providers.get(e);let t=new eu(e,this);return this.providers.set(e,t),t}getProviders(){return Array.from(this.providers.values())}};var Im=[],oe;(function(n){n[n.DEBUG=0]="DEBUG",n[n.VERBOSE=1]="VERBOSE",n[n.INFO=2]="INFO",n[n.WARN=3]="WARN",n[n.ERROR=4]="ERROR",n[n.SILENT=5]="SILENT"})(oe||(oe={}));var Tm={debug:oe.DEBUG,verbose:oe.VERBOSE,info:oe.INFO,warn:oe.WARN,error:oe.ERROR,silent:oe.SILENT},bm=oe.INFO,Am={[oe.DEBUG]:"log",[oe.VERBOSE]:"log",[oe.INFO]:"info",[oe.WARN]:"warn",[oe.ERROR]:"error"},vm=(n,e,...t)=>{if(e<n.logLevel)return;let r=new Date().toISOString(),s=Am[e];if(s)console[s](`[${r}]  ${n.name}:`,...t);else throw new Error(`Attempted to log a message with an invalid logType (value: ${e})`)},Er=class{constructor(e){this.name=e,this._logLevel=bm,this._logHandler=vm,this._userLogHandler=null,Im.push(this)}get logLevel(){return this._logLevel}set logLevel(e){if(!(e in oe))throw new TypeError(`Invalid value "${e}" assigned to \`logLevel\``);this._logLevel=e}setLogLevel(e){this._logLevel=typeof e=="string"?Tm[e]:e}get logHandler(){return this._logHandler}set logHandler(e){if(typeof e!="function")throw new TypeError("Value assigned to `logHandler` must be a function");this._logHandler=e}get userLogHandler(){return this._userLogHandler}set userLogHandler(e){this._userLogHandler=e}debug(...e){this._userLogHandler&&this._userLogHandler(this,oe.DEBUG,...e),this._logHandler(this,oe.DEBUG,...e)}log(...e){this._userLogHandler&&this._userLogHandler(this,oe.VERBOSE,...e),this._logHandler(this,oe.VERBOSE,...e)}info(...e){this._userLogHandler&&this._userLogHandler(this,oe.INFO,...e),this._logHandler(this,oe.INFO,...e)}warn(...e){this._userLogHandler&&this._userLogHandler(this,oe.WARN,...e),this._logHandler(this,oe.WARN,...e)}error(...e){this._userLogHandler&&this._userLogHandler(this,oe.ERROR,...e),this._logHandler(this,oe.ERROR,...e)}};var Sm=(n,e)=>e.some(t=>n instanceof t),cf,Bf;function Rm(){return cf||(cf=[IDBDatabase,IDBObjectStore,IDBIndex,IDBCursor,IDBTransaction])}function Nm(){return Bf||(Bf=[IDBCursor.prototype.advance,IDBCursor.prototype.continue,IDBCursor.prototype.continuePrimaryKey])}var lf=new WeakMap,nu=new WeakMap,hf=new WeakMap,tu=new WeakMap,su=new WeakMap;function xm(n){let e=new Promise((t,r)=>{let s=()=>{n.removeEventListener("success",i),n.removeEventListener("error",a)},i=()=>{t(It(n.result)),s()},a=()=>{r(n.error),s()};n.addEventListener("success",i),n.addEventListener("error",a)});return e.then(t=>{t instanceof IDBCursor&&lf.set(t,n)}).catch(()=>{}),su.set(e,n),e}function Om(n){if(nu.has(n))return;let e=new Promise((t,r)=>{let s=()=>{n.removeEventListener("complete",i),n.removeEventListener("error",a),n.removeEventListener("abort",a)},i=()=>{t(),s()},a=()=>{r(n.error||new DOMException("AbortError","AbortError")),s()};n.addEventListener("complete",i),n.addEventListener("error",a),n.addEventListener("abort",a)});nu.set(n,e)}var ru={get(n,e,t){if(n instanceof IDBTransaction){if(e==="done")return nu.get(n);if(e==="objectStoreNames")return n.objectStoreNames||hf.get(n);if(e==="store")return t.objectStoreNames[1]?void 0:t.objectStore(t.objectStoreNames[0])}return It(n[e])},set(n,e,t){return n[e]=t,!0},has(n,e){return n instanceof IDBTransaction&&(e==="done"||e==="store")?!0:e in n}};function ff(n){ru=n(ru)}function Pm(n){return n===IDBDatabase.prototype.transaction&&!("objectStoreNames"in IDBTransaction.prototype)?function(e,...t){let r=n.call(eo(this),e,...t);return hf.set(r,e.sort?e.sort():[e]),It(r)}:Nm().includes(n)?function(...e){return n.apply(eo(this),e),It(lf.get(this))}:function(...e){return It(n.apply(eo(this),e))}}function Fm(n){return typeof n=="function"?Pm(n):(n instanceof IDBTransaction&&Om(n),Sm(n,Rm())?new Proxy(n,ru):n)}function It(n){if(n instanceof IDBRequest)return xm(n);if(tu.has(n))return tu.get(n);let e=Fm(n);return e!==n&&(tu.set(n,e),su.set(e,n)),e}var eo=n=>su.get(n);function Ln(n,e,{blocked:t,upgrade:r,blocking:s,terminated:i}={}){let a=indexedDB.open(n,e),u=It(a);return r&&a.addEventListener("upgradeneeded",c=>{r(It(a.result),c.oldVersion,c.newVersion,It(a.transaction),c)}),t&&a.addEventListener("blocked",c=>t(c.oldVersion,c.newVersion,c)),u.then(c=>{i&&c.addEventListener("close",()=>i()),s&&c.addEventListener("versionchange",l=>s(l.oldVersion,l.newVersion,l))}).catch(()=>{}),u}function Ss(n,{blocked:e}={}){let t=indexedDB.deleteDatabase(n);return e&&t.addEventListener("blocked",r=>e(r.oldVersion,r)),It(t).then(()=>{})}var Lm=["get","getKey","getAll","getAllKeys","count"],Vm=["put","add","delete","clear"],iu=new Map;function df(n,e){if(!(n instanceof IDBDatabase&&!(e in n)&&typeof e=="string"))return;if(iu.get(e))return iu.get(e);let t=e.replace(/FromIndex$/,""),r=e!==t,s=Vm.includes(t);if(!(t in(r?IDBIndex:IDBObjectStore).prototype)||!(s||Lm.includes(t)))return;let i=async function(a,...u){let c=this.transaction(a,s?"readwrite":"readonly"),l=c.store;return r&&(l=l.index(u.shift())),(await Promise.all([l[t](...u),s&&c.done]))[0]};return iu.set(e,i),i}ff(n=>({...n,get:(e,t,r)=>df(e,t)||n.get(e,t,r),has:(e,t)=>!!df(e,t)||n.has(e,t)}));var au=class{constructor(e){this.container=e}getPlatformInfoString(){return this.container.getProviders().map(t=>{if(km(t)){let r=t.getImmediate();return`${r.library}/${r.version}`}else return null}).filter(t=>t).join(" ")}};function km(n){return n.getComponent()?.type==="VERSION"}var uu="@firebase/app",Cf="0.16.7";var Jt=new Er("@firebase/app"),Mm="@firebase/app-compat",Gm="@firebase/analytics-compat",Hm="@firebase/analytics",Um="@firebase/app-check-compat",qm="@firebase/app-check",jm="@firebase/auth",Jm="@firebase/auth-compat",Km="@firebase/crashlytics",zm="@firebase/database",Qm="@firebase/data-connect",$m="@firebase/database-compat",Wm="@firebase/functions",Ym="@firebase/functions-compat",Xm="@firebase/installations",Zm="@firebase/installations-compat",eE="@firebase/messaging",tE="@firebase/messaging-compat",nE="@firebase/performance",rE="@firebase/performance-compat",sE="@firebase/remote-config",iE="@firebase/remote-config-compat",oE="@firebase/storage",aE="@firebase/storage-compat",uE="@firebase/firestore",cE="@firebase/ai",BE="@firebase/firestore-compat",lE="firebase",hE="13.4.0";var cu="[DEFAULT]",fE={[uu]:"fire-core",[Mm]:"fire-core-compat",[Hm]:"fire-analytics",[Gm]:"fire-analytics-compat",[qm]:"fire-app-check",[Um]:"fire-app-check-compat",[jm]:"fire-auth",[Jm]:"fire-auth-compat",[Km]:"fire-cls",[zm]:"fire-rtdb",[Qm]:"fire-data-connect",[$m]:"fire-rtdb-compat",[Wm]:"fire-fn",[Ym]:"fire-fn-compat",[Xm]:"fire-iid",[Zm]:"fire-iid-compat",[eE]:"fire-fcm",[tE]:"fire-fcm-compat",[nE]:"fire-perf",[rE]:"fire-perf-compat",[sE]:"fire-rc",[iE]:"fire-rc-compat",[oE]:"fire-gcs",[aE]:"fire-gcs-compat",[uE]:"fire-fst",[BE]:"fire-fst-compat",[cE]:"fire-vertex","fire-js":"fire-js",[lE]:"fire-js-all"};var to=new Map,dE=new Map,Bu=new Map;function pf(n,e){try{n.container.addComponent(e)}catch(t){Jt.debug(`Component ${e.name} failed to register with FirebaseApp ${n.name}`,t)}}function Tt(n){let e=n.name;if(Bu.has(e))return Jt.debug(`There were multiple attempts to register component ${e}.`),!1;Bu.set(e,n);for(let t of to.values())pf(t,n);for(let t of dE.values())pf(t,n);return!0}function Vn(n,e){let t=n.container.getProvider("heartbeat").getImmediate({optional:!0});return t&&t.triggerHeartbeat(),n.container.getProvider(e)}function _f(n){return n==null?!1:n.settings!==void 0}var CE={"no-app":"No Firebase App '{$appName}' has been created - call initializeApp() first","bad-app-name":"Illegal App name: '{$appName}'","duplicate-app":"Firebase App named '{$appName}' already exists with different {$mismatchedParam}. Existing: '{$oldValue}'. New: '{$newValue}'.","app-deleted":"Firebase App named '{$appName}' already deleted","server-app-deleted":"Firebase Server App has been deleted","no-options":"Need to provide options, when not being deployed to hosting via source.","invalid-app-argument":"firebase.{$appName}() takes either no argument or a Firebase App instance.","invalid-log-argument":"First argument to `onLog` must be null or a function.","idb-open":"Error thrown when opening IndexedDB. Original error: {$originalErrorMessage}.","idb-get":"Error thrown when reading from IndexedDB. Original error: {$originalErrorMessage}.","idb-set":"Error thrown when writing to IndexedDB. Original error: {$originalErrorMessage}.","idb-delete":"Error thrown when deleting from IndexedDB. Original error: {$originalErrorMessage}.","finalization-registry-not-supported":"FirebaseServerApp deleteOnDeref field defined but the JS runtime does not support FinalizationRegistry.","invalid-server-app-environment":"FirebaseServerApp is not for use in browser environments."},jt=new qt("app","Firebase",CE);var lu=class{constructor(e,t,r){this._isDeleted=!1,this._options={...e},this._config={...t},this._name=t.name,this._automaticDataCollectionEnabled=t.automaticDataCollectionEnabled,this._container=r,this.container.addComponent(new tt("app",()=>this,"PUBLIC"))}get automaticDataCollectionEnabled(){return this.checkDestroyed(),this._automaticDataCollectionEnabled}set automaticDataCollectionEnabled(e){this.checkDestroyed(),this._automaticDataCollectionEnabled=e}get name(){return this.checkDestroyed(),this._name}get options(){return this.checkDestroyed(),this._options}get config(){return this.checkDestroyed(),this._config}get container(){return this._container}get isDeleted(){return this._isDeleted}set isDeleted(e){this._isDeleted=e}checkDestroyed(){if(this.isDeleted)throw jt.create("app-deleted",{appName:this._name})}};var Df=hE;function du(n,e={}){let t=n;typeof e!="object"&&(e={name:e});let r={name:cu,automaticDataCollectionEnabled:!0,...e},s=r.name;if(typeof s!="string"||!s)throw jt.create("bad-app-name",{appName:String(s)});if(t||(t=Xa()),!t)throw jt.create("no-options");let i=to.get(s);if(i)if(Pn(t,i.options)){if(Pn(r,i.config))return i;throw jt.create("duplicate-app",{appName:s,mismatchedParam:"config",oldValue:JSON.stringify(i.config),newValue:JSON.stringify(r)})}else throw jt.create("duplicate-app",{appName:s,mismatchedParam:"options",oldValue:JSON.stringify(i.options),newValue:JSON.stringify(t)});let a=new Zi(s);for(let c of Bu.values())a.addComponent(c);let u=new lu(t,r,a);return to.set(s,u),u}function Ns(n=cu){let e=to.get(n);if(!e&&n===cu&&Xa())return du();if(!e)throw jt.create("no-app",{appName:n});return e}function ot(n,e,t){let r=fE[n]??n;t&&(r+=`-${t}`);let s=r.match(/\s|\//),i=e.match(/\s|\//);if(s||i){let a=[`Unable to register library "${r}" with version "${e}":`];s&&a.push(`library name "${r}" contains illegal characters (whitespace or "/")`),s&&i&&a.push("and"),i&&a.push(`version name "${e}" contains illegal characters (whitespace or "/")`),Jt.warn(a.join(" "));return}Tt(new tt(`${r}-version`,()=>({library:r,version:e}),"VERSION"))}var pE="firebase-heartbeat-database",gE=1,Rs="firebase-heartbeat-store",ou=null;function yf(){return ou||(ou=Ln(pE,gE,{upgrade:(n,e)=>{switch(e){case 0:try{n.createObjectStore(Rs)}catch(t){console.warn(t)}}}}).catch(n=>{throw jt.create("idb-open",{originalErrorMessage:n.message})})),ou}async function mE(n){try{let t=(await yf()).transaction(Rs),r=await t.objectStore(Rs).get(wf(n));return await t.done,r}catch(e){if(e instanceof wt)Jt.warn(e.message);else{let t=jt.create("idb-get",{originalErrorMessage:e?.message});Jt.warn(t.message)}}}async function gf(n,e){try{let r=(await yf()).transaction(Rs,"readwrite");await r.objectStore(Rs).put(e,wf(n)),await r.done}catch(t){if(t instanceof wt)Jt.warn(t.message);else{let r=jt.create("idb-set",{originalErrorMessage:t?.message});Jt.warn(r.message)}}}function wf(n){return`${n.name}!${n.options.appId}`}var EE=1024,_E=30,hu=class{constructor(e){this.container=e,this._heartbeatsCache=null;let t=this.container.getProvider("app").getImmediate();this._storage=new fu(t),this._heartbeatsCachePromise=this._storage.read().then(r=>(this._heartbeatsCache=r,r))}async triggerHeartbeat(){try{let t=this.container.getProvider("platform-logger").getImmediate().getPlatformInfoString(),r=mf();if(this._heartbeatsCache?.heartbeats==null&&(this._heartbeatsCache=await this._heartbeatsCachePromise,this._heartbeatsCache?.heartbeats==null)||this._heartbeatsCache.lastSentHeartbeatDate===r||this._heartbeatsCache.heartbeats.some(s=>s.date===r))return;if(this._heartbeatsCache.heartbeats.push({date:r,agent:t}),this._heartbeatsCache.heartbeats.length>_E){let s=yE(this._heartbeatsCache.heartbeats);this._heartbeatsCache.heartbeats.splice(s,1)}return this._storage.overwrite(this._heartbeatsCache)}catch(e){Jt.warn(e)}}async getHeartbeatsHeader(){try{if(this._heartbeatsCache===null&&await this._heartbeatsCachePromise,this._heartbeatsCache?.heartbeats==null||this._heartbeatsCache.heartbeats.length===0)return"";let e=mf(),{heartbeatsToSend:t,unsentEntries:r}=DE(this._heartbeatsCache.heartbeats),s=As(JSON.stringify({version:2,heartbeats:t}));return this._heartbeatsCache.lastSentHeartbeatDate=e,r.length>0?(this._heartbeatsCache.heartbeats=r,await this._storage.overwrite(this._heartbeatsCache)):(this._heartbeatsCache.heartbeats=[],this._storage.overwrite(this._heartbeatsCache)),s}catch(e){return Jt.warn(e),""}}};function mf(){return new Date().toISOString().substring(0,10)}function DE(n,e=EE){let t=[],r=n.slice();for(let s of n){let i=t.find(a=>a.agent===s.agent);if(i){if(i.dates.push(s.date),Ef(t)>e){i.dates.pop();break}}else if(t.push({agent:s.agent,dates:[s.date]}),Ef(t)>e){t.pop();break}r=r.slice(1)}return{heartbeatsToSend:t,unsentEntries:r}}var fu=class{constructor(e){this.app=e,this._canUseIndexedDBPromise=this.runIndexedDBEnvironmentCheck()}async runIndexedDBEnvironmentCheck(){return vs()?Xi().then(()=>!0).catch(()=>!1):!1}async read(){if(await this._canUseIndexedDBPromise){let t=await mE(this.app);return t?.heartbeats?t:{heartbeats:[]}}else return{heartbeats:[]}}async overwrite(e){if(await this._canUseIndexedDBPromise){let r=await this.read();return gf(this.app,{lastSentHeartbeatDate:e.lastSentHeartbeatDate??r.lastSentHeartbeatDate,heartbeats:e.heartbeats})}else return}async add(e){if(await this._canUseIndexedDBPromise){let r=await this.read();return gf(this.app,{lastSentHeartbeatDate:e.lastSentHeartbeatDate??r.lastSentHeartbeatDate,heartbeats:[...r.heartbeats,...e.heartbeats]})}else return}};function Ef(n){return As(JSON.stringify({version:2,heartbeats:n})).length}function yE(n){if(n.length===0)return-1;let e=0,t=n[0].date;for(let r=1;r<n.length;r++)n[r].date<t&&(t=n[r].date,e=r);return e}function wE(n){Tt(new tt("platform-logger",e=>new au(e),"PRIVATE")),Tt(new tt("heartbeat",e=>new hu(e),"PRIVATE")),ot(uu,Cf,n),ot(uu,Cf,"esm2020"),ot("fire-js","")}wE("");var IE="firebase",TE="13.4.0";ot(IE,TE,"app");var bf="@firebase/installations",mu="0.6.24";var Af=1e4,vf=`w:${mu}`,Sf="FIS_v2",bE="https://firebaseinstallations.googleapis.com/v1",AE=60*60*1e3,vE="installations",SE="Installations";var RE={"missing-app-config-values":'Missing App configuration value: "{$valueName}"',"not-registered":"Firebase Installation is not registered.","installation-not-found":"Firebase Installation not found.","request-failed":'{$requestName} request failed with error "{$serverCode} {$serverStatus}: {$serverMessage}"',"app-offline":"Could not process request. Application offline.","delete-pending-registration":"Can't delete installation while there is a pending registration request."},Mn=new qt(vE,SE,RE);function Rf(n){return n instanceof wt&&n.code.includes("request-failed")}function Nf({projectId:n}){return`${bE}/projects/${n}/installations`}function xf(n){return{token:n.token,requestStatus:2,expiresIn:xE(n.expiresIn),creationTime:Date.now()}}async function Of(n,e){let r=(await e.json()).error;return Mn.create("request-failed",{requestName:n,serverCode:r.code,serverMessage:r.message,serverStatus:r.status})}function Pf({apiKey:n}){return new Headers({"Content-Type":"application/json",Accept:"application/json","x-goog-api-key":n})}function NE(n,{refreshToken:e}){let t=Pf(n);return t.append("Authorization",OE(e)),t}async function Ff(n){let e=await n();return e.status>=500&&e.status<600?n():e}function xE(n){return Number(n.replace("s","000"))}function OE(n){return`${Sf} ${n}`}async function PE({appConfig:n,heartbeatServiceProvider:e},{fid:t}){let r=Nf(n),s=Pf(n),i=e.getImmediate({optional:!0});if(i){let l=await i.getHeartbeatsHeader();l&&s.append("x-firebase-client",l)}let a={fid:t,authVersion:Sf,appId:n.appId,sdkVersion:vf},u={method:"POST",headers:s,body:JSON.stringify(a)},c=await Ff(()=>fetch(r,u));if(c.ok){let l=await c.json();return{fid:l.fid||t,registrationStatus:2,refreshToken:l.refreshToken,authToken:xf(l.authToken)}}else throw await Of("Create Installation",c)}function Lf(n){return new Promise(e=>{setTimeout(e,n)})}function FE(n){return btoa(String.fromCharCode(...n)).replace(/\+/g,"-").replace(/\//g,"_")}var LE=/^[cdef][\w-]{21}$/,gu="";function VE(){try{let n=new Uint8Array(17);(self.crypto||self.msCrypto).getRandomValues(n),n[0]=112+n[0]%16;let t=kE(n);return LE.test(t)?t:gu}catch{return gu}}function kE(n){return FE(n).substr(0,22)}function Dr(n){return`${n.appName}!${n.appId}`}var _r=new Map;function Vf(n,e){let t=Dr(n);kf(t,e),HE(t,e)}function ME(n,e){Mf();let t=Dr(n),r=_r.get(t);r||(r=new Set,_r.set(t,r)),r.add(e)}function GE(n,e){let t=Dr(n),r=_r.get(t);r&&(r.delete(e),r.size===0&&_r.delete(t),Gf())}function kf(n,e){let t=_r.get(n);if(t)for(let r of t)r(e)}function HE(n,e){let t=Mf();t&&t.postMessage({key:n,fid:e}),Gf()}var kn=null;function Mf(){return!kn&&"BroadcastChannel"in self&&(kn=new BroadcastChannel("[Firebase] FID Change"),kn.onmessage=n=>{kf(n.data.key,n.data.fid)}),kn}function Gf(){_r.size===0&&kn&&(kn.close(),kn=null)}var UE="firebase-installations-database",qE=1,Gn="firebase-installations-store",Cu=null;function Eu(){return Cu||(Cu=Ln(UE,qE,{upgrade:(n,e)=>{switch(e){case 0:n.createObjectStore(Gn)}}})),Cu}async function no(n,e){let t=Dr(n),s=(await Eu()).transaction(Gn,"readwrite"),i=s.objectStore(Gn),a=await i.get(t);return await i.put(e,t),await s.done,(!a||a.fid!==e.fid)&&Vf(n,e.fid),e}async function Hf(n){let e=Dr(n),r=(await Eu()).transaction(Gn,"readwrite");await r.objectStore(Gn).delete(e),await r.done}async function ro(n,e){let t=Dr(n),s=(await Eu()).transaction(Gn,"readwrite"),i=s.objectStore(Gn),a=await i.get(t),u=e(a);return u===void 0?await i.delete(t):await i.put(u,t),await s.done,u&&(!a||a.fid!==u.fid)&&Vf(n,u.fid),u}async function _u(n){let e,t=await ro(n.appConfig,r=>{let s=jE(r),i=JE(n,s);return e=i.registrationPromise,i.installationEntry});return t.fid===gu?{installationEntry:await e}:{installationEntry:t,registrationPromise:e}}function jE(n){let e=n||{fid:VE(),registrationStatus:0};return Uf(e)}function JE(n,e){if(e.registrationStatus===0){if(!navigator.onLine){let s=Promise.reject(Mn.create("app-offline"));return{installationEntry:e,registrationPromise:s}}let t={fid:e.fid,registrationStatus:1,registrationTime:Date.now()},r=KE(n,t);return{installationEntry:t,registrationPromise:r}}else return e.registrationStatus===1?{installationEntry:e,registrationPromise:zE(n)}:{installationEntry:e}}async function KE(n,e){try{let t=await PE(n,e);return no(n.appConfig,t)}catch(t){throw Rf(t)&&t.customData.serverCode===409?await Hf(n.appConfig):await no(n.appConfig,{fid:e.fid,registrationStatus:0}),t}}async function zE(n){let e=await If(n.appConfig);for(;e.registrationStatus===1;)await Lf(100),e=await If(n.appConfig);if(e.registrationStatus===0){let{installationEntry:t,registrationPromise:r}=await _u(n);return r||t}return e}function If(n){return ro(n,e=>{if(!e)throw Mn.create("installation-not-found");return Uf(e)})}function Uf(n){return QE(n)?{fid:n.fid,registrationStatus:0}:n}function QE(n){return n.registrationStatus===1&&n.registrationTime+Af<Date.now()}async function $E({appConfig:n,heartbeatServiceProvider:e},t){let r=WE(n,t),s=NE(n,t),i=e.getImmediate({optional:!0});if(i){let l=await i.getHeartbeatsHeader();l&&s.append("x-firebase-client",l)}let a={installation:{sdkVersion:vf,appId:n.appId}},u={method:"POST",headers:s,body:JSON.stringify(a)},c=await Ff(()=>fetch(r,u));if(c.ok){let l=await c.json();return xf(l)}else throw await Of("Generate Auth Token",c)}function WE(n,{fid:e}){return`${Nf(n)}/${e}/authTokens:generate`}async function Du(n,e=!1){let t,r=await ro(n.appConfig,i=>{if(!qf(i))throw Mn.create("not-registered");let a=i.authToken;if(!e&&ZE(a))return i;if(a.requestStatus===1)return t=YE(n,e),i;{if(!navigator.onLine)throw Mn.create("app-offline");let u=t_(i);return t=XE(n,u),u}});return t?await t:r.authToken}async function YE(n,e){let t=await Tf(n.appConfig);for(;t.authToken.requestStatus===1;)await Lf(100),t=await Tf(n.appConfig);let r=t.authToken;return r.requestStatus===0?Du(n,e):r}function Tf(n){return ro(n,e=>{if(!qf(e))throw Mn.create("not-registered");let t=e.authToken;return n_(t)?{...e,authToken:{requestStatus:0}}:e})}async function XE(n,e){try{let t=await $E(n,e),r={...e,authToken:t};return await no(n.appConfig,r),t}catch(t){if(Rf(t)&&(t.customData.serverCode===401||t.customData.serverCode===404))await Hf(n.appConfig);else{let r={...e,authToken:{requestStatus:0}};await no(n.appConfig,r)}throw t}}function qf(n){return n!==void 0&&n.registrationStatus===2}function ZE(n){return n.requestStatus===2&&!e_(n)}function e_(n){let e=Date.now();return e<n.creationTime||n.creationTime+n.expiresIn<e+AE}function t_(n){let e={requestStatus:1,requestTime:Date.now()};return{...n,authToken:e}}function n_(n){return n.requestStatus===1&&n.requestTime+Af<Date.now()}async function r_(n){let e=n,{installationEntry:t,registrationPromise:r}=await _u(e);return r?r.catch(console.error):Du(e).catch(console.error),t.fid}async function s_(n,e=!1){let t=n;return await i_(t),(await Du(t,e)).token}async function i_(n){let{registrationPromise:e}=await _u(n);e&&await e}function jf(n,e){let{appConfig:t}=n;return ME(t,e),()=>{GE(t,e)}}function o_(n){if(!n||!n.options)throw pu("App Configuration");if(!n.name)throw pu("App Name");let e=["projectId","apiKey","appId"];for(let t of e)if(!n.options[t])throw pu(t);return{appName:n.name,projectId:n.options.projectId,apiKey:n.options.apiKey,appId:n.options.appId}}function pu(n){return Mn.create("missing-app-config-values",{valueName:n})}var Jf="installations",a_="installations-internal",u_=n=>{let e=n.getProvider("app").getImmediate(),t=o_(e),r=Vn(e,"heartbeat");return{app:e,appConfig:t,heartbeatServiceProvider:r,_delete:()=>Promise.resolve()}},c_=n=>{let e=n.getProvider("app").getImmediate(),t=Vn(e,Jf).getImmediate();return{getId:()=>r_(t),getToken:s=>s_(t,s)}};function B_(){Tt(new tt(Jf,u_,"PUBLIC")),Tt(new tt(a_,c_,"PRIVATE"))}B_();ot(bf,mu);ot(bf,mu,"esm2020");var l_="/firebase-messaging-sw.js",h_="/firebase-cloud-messaging-push-scope",sd="BDOU99-h67HcA6JeFXHbSNMu7e2yNNu3RzoMj8TM4W88jITfq7ZmPvIM1Iv-4_l2LxQcYwhqby2xGpWwzjfAnG4",f_="https://fcmregistrations.googleapis.com/v1",id="google.c.a.c_id",d_="google.c.a.c_l",C_="google.c.a.ts",p_="google.c.a.e",Kf=1e4,zf;(function(n){n[n.DATA_MESSAGE=1]="DATA_MESSAGE",n[n.DISPLAY_NOTIFICATION=3]="DISPLAY_NOTIFICATION"})(zf||(zf={}));var yr;(function(n){n.PUSH_RECEIVED="push-received",n.NOTIFICATION_CLICKED="notification-clicked",n.FID_REGISTERED="fid-registered"})(yr||(yr={}));function bt(n){let e=new Uint8Array(n);return btoa(String.fromCharCode(...e)).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_")}function od(n){let e="=".repeat((4-n.length%4)%4),t=(n+e).replace(/\-/g,"+").replace(/_/g,"/"),r=atob(t),s=new Uint8Array(r.length);for(let i=0;i<r.length;++i)s[i]=r.charCodeAt(i);return s}var yu="fcm_token_details_db",g_=5,Qf="fcm_token_object_Store";async function m_(n){if("databases"in indexedDB&&!(await indexedDB.databases()).map(i=>i.name).includes(yu))return null;let e=null;return(await Ln(yu,g_,{upgrade:async(r,s,i,a)=>{if(s<2||!r.objectStoreNames.contains(Qf))return;let u=a.objectStore(Qf),c=await u.index("fcmSenderId").get(n);if(await u.clear(),!!c){if(s===2){let l=c;if(!l.auth||!l.p256dh||!l.endpoint)return;e={token:l.fcmToken,createTime:l.createTime??Date.now(),subscriptionOptions:{auth:l.auth,p256dh:l.p256dh,endpoint:l.endpoint,swScope:l.swScope,vapidKey:typeof l.vapidKey=="string"?l.vapidKey:bt(l.vapidKey)}}}else if(s===3){let l=c;e={token:l.fcmToken,createTime:l.createTime,subscriptionOptions:{auth:bt(l.auth),p256dh:bt(l.p256dh),endpoint:l.endpoint,swScope:l.swScope,vapidKey:bt(l.vapidKey)}}}else if(s===4){let l=c;e={token:l.fcmToken,createTime:l.createTime,subscriptionOptions:{auth:bt(l.auth),p256dh:bt(l.p256dh),endpoint:l.endpoint,swScope:l.swScope,vapidKey:bt(l.vapidKey)}}}}}})).close(),await Ss(yu),await Ss("fcm_vapid_details_db"),await Ss("undefined"),E_(e)?e:null}function E_(n){if(!n||!n.subscriptionOptions)return!1;let{subscriptionOptions:e}=n;return typeof n.createTime=="number"&&n.createTime>0&&typeof n.token=="string"&&n.token.length>0&&typeof e.auth=="string"&&e.auth.length>0&&typeof e.p256dh=="string"&&e.p256dh.length>0&&typeof e.endpoint=="string"&&e.endpoint.length>0&&typeof e.swScope=="string"&&e.swScope.length>0&&typeof e.vapidKey=="string"&&e.vapidKey.length>0}var __={"missing-app-config-values":'Missing App configuration value: "{$valueName}"',"only-available-in-window":"This method is available in a Window context.","only-available-in-sw":"This method is available in a service worker context.","permission-default":"The notification permission was not granted and dismissed instead.","permission-blocked":"The notification permission was not granted and blocked instead.","unsupported-browser":"This browser doesn't support the API's required to use the Firebase SDK.","indexed-db-unsupported":"This browser doesn't support indexedDb.open() (ex. Safari iFrame, Firefox Private Browsing, etc)","failed-service-worker-registration":"We are unable to register the default service worker. {$browserErrorMessage}","token-subscribe-failed":"A problem occurred while subscribing the user to FCM: {$errorInfo}","token-subscribe-no-token":"FCM returned no token when subscribing the user to push.","fid-registration-failed":"A problem occurred while creating an FCM registration via FID: {$errorInfo}","fid-unregister-failed":"A problem occurred while unregistering the FCM registration via FID: {$errorInfo}","fid-registration-idb-schema-unavailable":"Unable to read or persist FID registration metadata because the messaging IndexedDB schema is unavailable (for example, the database could not be upgraded to the latest version).","token-unsubscribe-failed":"A problem occurred while unsubscribing the user from FCM: {$errorInfo}","token-update-failed":"A problem occurred while updating the user from FCM: {$errorInfo}","token-update-no-token":"FCM returned no token when updating the user to push.","use-sw-after-get-token":"The useServiceWorker() method may only be called once and must be called before calling getToken() to ensure your service worker is used.","invalid-sw-registration":"The input to useServiceWorker() must be a ServiceWorkerRegistration.","invalid-bg-handler":"The input to setBackgroundMessageHandler() must be a function.","invalid-vapid-key":"The public VAPID key must be a string.","use-vapid-key-after-get-token":"The usePublicVapidKey() method may only be called once and must be called before calling getToken() to ensure your VAPID key is used.","invalid-on-registered-handler":"No onRegistered callback handler was provided or registered. Implement onRegistered() before register()."},le=new qt("messaging","Messaging",__);var $f="firebase-messaging-database",Wf=2,Kt="firebase-messaging-store",At="firebase-messaging-fid-registration-store",D_={openDB:Ln,deleteDB:Ss},Yf=D_,xs=null;function y_(n,e,t){switch(e){case 0:if(n.createObjectStore(Kt),t===1)break;case 1:t===2&&n.createObjectStore(At)}}function Xf(n){return{upgrade:(e,t)=>{y_(e,t,n)},blocked:()=>{},blocking:(e,t,r)=>{xs=null,r.target?.close()},terminated:()=>{xs=null}}}function wr(){return xs||(xs=Yf.openDB($f,Wf,Xf(2)).catch(()=>Yf.openDB($f,Wf-1,Xf(1)))),xs}function ad(n,e){return n.objectStoreNames.contains(e)}function bu(n){if(!ad(n,At))throw le.create("fid-registration-idb-schema-unavailable")}async function ud(n){let e=Ir(n),r=await(await wr()).transaction(Kt).objectStore(Kt).get(e);if(r)return r;{let s=await m_(n.appConfig.senderId);if(s)return await Au(n,s),s}}async function Au(n,e){let t=Ir(n),r=await wr(),s=[Kt],i=ad(r,At);i&&s.push(At);let a=r.transaction(s,"readwrite");return await a.objectStore(Kt).put(e,t),i&&await a.objectStore(At).delete(t),await a.done,e}async function w_(n){let e=Ir(n),r=(await wr()).transaction(Kt,"readwrite");await r.objectStore(Kt).delete(e),await r.done}async function vu(n){let e=Ir(n),t=await wr();return bu(t),await t.transaction(At).objectStore(At).get(e)}async function I_(n,e){let t=Ir(n),r=await wr();bu(r);let s=r.transaction([Kt,At],"readwrite");return await s.objectStore(At).put(e,t),await s.objectStore(Kt).delete(t),await s.done,e}async function T_(n){let e=Ir(n),t=await wr();bu(t);let r=t.transaction(At,"readwrite");await r.objectStore(At).delete(e),await r.done}function Ir({appConfig:n}){return n.appId}var Zf="@firebase/messaging",Iu="0.13.3";var b_=3,A_=1e3;async function v_(n,e){let t=await Ps(n),r=Su(e,n.appConfig.appName,!1),s={method:"POST",headers:t,body:JSON.stringify(r)},i;try{i=await(await fetch(Os(n.appConfig),s)).json()}catch(a){throw le.create("token-subscribe-failed",{errorInfo:a?.toString()})}if(i.error){let a=i.error.message;throw le.create("token-subscribe-failed",{errorInfo:a})}if(!i.token)throw le.create("token-subscribe-no-token");return i.token}async function S_(n,e){let t=await Ps(n),r=Su(e,n.appConfig.appName,!0),s={method:"POST",headers:t,body:JSON.stringify(r)},i;try{i=await P_(()=>fetch(Os(n.appConfig),s),b_,A_)}catch(c){throw le.create("fid-registration-failed",{errorInfo:c?.toString()})}if(i.ok)return{responseFid:await N_(i)};let a;try{a=await i.json()}catch{throw le.create("fid-registration-failed",{errorInfo:i.statusText})}let u=a.error?.message??i.statusText;throw le.create("fid-registration-failed",{errorInfo:u})}async function R_(n,e){let r={method:"DELETE",headers:await Ps(n)},s;try{s=await fetch(`${Os(n.appConfig)}/${e}`,r)}catch(i){throw le.create("fid-unregister-failed",{errorInfo:i?.toString()})}if(!s.ok)try{throw(await s.json()).error?.message??s.statusText}catch(i){throw le.create("fid-unregister-failed",{errorInfo:typeof i=="string"&&i||s.statusText||i?.toString()})}}async function N_(n){let e=await n.text();if(!e.trim())throw le.create("fid-registration-failed",{errorInfo:"CreateRegistration succeeded but response body is empty"});let t;try{t=JSON.parse(e)}catch{throw le.create("fid-registration-failed",{errorInfo:"CreateRegistration succeeded but response body is not valid JSON"})}let r=t.name;if(typeof r!="string"||r.length===0)throw le.create("fid-registration-failed",{errorInfo:"CreateRegistration succeeded but response did not include a non-empty name"});return x_(r)}var ed="/registrations/";function x_(n){let e=n.indexOf(ed);if(e!==-1){let t=n.slice(e+ed.length);if(t.length>0)return t}throw le.create("fid-registration-failed",{errorInfo:"CreateRegistration succeeded but response name is not a valid registration resource name"})}async function O_(n,e){let t=await Ps(n),r=Su(e.subscriptionOptions,n.appConfig.appName,!1),s={method:"PATCH",headers:t,body:JSON.stringify(r)},i;try{i=await(await fetch(`${Os(n.appConfig)}/${e.token}`,s)).json()}catch(a){throw le.create("token-update-failed",{errorInfo:a?.toString()})}if(i.error){let a=i.error.message;throw le.create("token-update-failed",{errorInfo:a})}if(!i.token)throw le.create("token-update-no-token");return i.token}async function cd(n,e){let r={method:"DELETE",headers:await Ps(n)};try{let i=await(await fetch(`${Os(n.appConfig)}/${e}`,r)).json();if(i.error){let a=i.error.message;throw le.create("token-unsubscribe-failed",{errorInfo:a})}}catch(s){throw le.create("token-unsubscribe-failed",{errorInfo:s?.toString()})}}async function P_(n,e,t){let r;for(let s=0;s<e;s++)try{return await n()}catch(i){if(r=i,s<e-1){let a=t*Math.pow(2,s);await new Promise(u=>setTimeout(u,a))}}throw r}function Os({projectId:n}){return`${f_}/projects/${n}/registrations`}async function Ps({appConfig:n,installations:e}){let t=await e.getToken();return new Headers({"Content-Type":"application/json",Accept:"application/json","x-goog-api-key":n.apiKey,"x-goog-firebase-installations-auth":`FIS ${t}`})}function F_(n,e){try{if(/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(n))return new URL(n).host}catch{}try{if(typeof self<"u"&&self.location?.href)return new URL(n,self.location.origin).host}catch{}return typeof self<"u"&&self.location?.host?self.location.host:e}function Su({p256dh:n,auth:e,endpoint:t,vapidKey:r,swScope:s},i,a){let u={web:{origin:F_(s,i),endpoint:t,auth:e,p256dh:n}};return a&&(u.fcm_sdk_version=Iu),r!==sd&&(u.web.applicationPubKey=r),u}var L_=7*24*60*60*1e3;async function V_(n){let e=await U_(n.swRegistration,n.vapidKey),t={vapidKey:n.vapidKey,swScope:n.swRegistration.scope,endpoint:e.endpoint,auth:bt(e.getKey("auth")),p256dh:bt(e.getKey("p256dh"))},r=await ud(n.firebaseDependencies);if(r){if(q_(r.subscriptionOptions,t))return Date.now()>=r.createTime+L_?H_(n,{token:r.token,createTime:Date.now(),subscriptionOptions:t}):r.token;try{await cd(n.firebaseDependencies,r.token)}catch(s){console.warn(s)}return td(n.firebaseDependencies,t)}else return td(n.firebaseDependencies,t)}async function k_(n,e){await cd(n.firebaseDependencies,e.token),await w_(n.firebaseDependencies),await Bd(n.firebaseDependencies)}async function M_(n){let t=(await vu(n.firebaseDependencies).catch(()=>{}))?.fid;t&&await R_(n.firebaseDependencies,t),await Bd(n.firebaseDependencies),t&&J_(n,t)}async function G_(n){let e=await ud(n.firebaseDependencies);e?await k_(n,e):await M_(n);let t=await n.swRegistration.pushManager.getSubscription();return t?t.unsubscribe():!0}async function H_(n,e){try{let t=await O_(n.firebaseDependencies,e),r={...e,token:t,createTime:Date.now()};return await Au(n.firebaseDependencies,r),t}catch(t){throw t}}async function td(n,e){let r={token:await v_(n,e),createTime:Date.now(),subscriptionOptions:e};return await Au(n,r),r.token}async function U_(n,e){let t=await n.pushManager.getSubscription();return t||n.pushManager.subscribe({userVisibleOnly:!0,applicationServerKey:od(e)})}function q_(n,e){let t=e.vapidKey===n.vapidKey,r=e.endpoint===n.endpoint,s=e.auth===n.auth,i=e.p256dh===n.p256dh;return t&&r&&s&&i}async function Bd(n){try{await T_(n)}catch{}}function j_(n,e){let t=n.onRegisteredHandler;t&&(typeof t=="function"?t(e):t.next(e))}function J_(n,e){let t=n.onUnregisteredHandler;t&&(typeof t=="function"?t(e):t.next(e))}async function ld(n){try{n.swRegistration=await navigator.serviceWorker.register(l_,{scope:h_}),n.swRegistration.update().catch(()=>{}),await K_(n.swRegistration)}catch(e){throw le.create("failed-service-worker-registration",{browserErrorMessage:e?.message})}}async function K_(n){return new Promise((e,t)=>{let r=setTimeout(()=>t(new Error(`Service worker not registered after ${Kf} ms`)),Kf),s=n.installing||n.waiting;n.active?(clearTimeout(r),e()):s?s.onstatechange=i=>{i.target?.state==="activated"&&(s.onstatechange=null,clearTimeout(r),e())}:(clearTimeout(r),t(new Error("No incoming service worker found.")))})}async function hd(n,e){if(!e&&!n.swRegistration&&await ld(n),!(!e&&n.swRegistration)){if(!(e instanceof ServiceWorkerRegistration))throw le.create("invalid-sw-registration");n.swRegistration=e}}async function fd(n,e){e?n.vapidKey=e:n.vapidKey||(n.vapidKey=sd)}var nd=3;async function z_(n,e){let t=await Q_(n.swRegistration,n.vapidKey),r={vapidKey:n.vapidKey,swScope:n.swRegistration.scope,endpoint:t.endpoint,auth:bt(t.getKey("auth")),p256dh:bt(t.getKey("p256dh"))},s=n.firebaseDependencies.installations;for(let i=0;i<nd;i++){let{responseFid:a}=await S_(n.firebaseDependencies,r);if(a===e)return;i<nd-1&&await s.getToken(!0)}throw le.create("fid-registration-failed",{errorInfo:"CreateRegistration response FID does not match Firebase Installation ID"})}async function Q_(n,e){let t=await n.pushManager.getSubscription();return t||n.pushManager.subscribe({userVisibleOnly:!0,applicationServerKey:od(e)})}var $_=7*24*60*60*1e3;async function dd(n,e){if(!navigator)throw le.create("only-available-in-window");if(Notification.permission==="default"&&await Notification.requestPermission(),Notification.permission!=="granted")throw le.create("permission-blocked");if(!n.onRegisteredHandler)throw le.create("invalid-on-registered-handler");await fd(n,e?.vapidKey),await hd(n,e?.serviceWorkerRegistration);let t=n._registerNotifyChain.catch(()=>{});return n._registerNotifyChain=t.then(async()=>{let r=await n.firebaseDependencies.installations.getId(),s=await vu(n.firebaseDependencies),i=Date.now();if((!s||s.fid!==r||i>=s.lastRegisterTime+$_)&&(await z_(n,r),await I_(n.firebaseDependencies,{fid:r,lastRegisterTime:i,vapidKey:n.vapidKey})),!n.onRegisteredHandler)throw le.create("invalid-on-registered-handler");j_(n,r)}),n._registerNotifyChain}function W_(n,e){return jf(e,()=>{(async()=>!n.onRegisteredHandler||!await vu(n.firebaseDependencies)||await dd(n).catch(()=>{}))()})}function rd(n){let e={from:n.from,collapseKey:n.collapse_key,messageId:n.fcmMessageId};return Y_(e,n),X_(e,n),Z_(e,n),e}function Y_(n,e){if(!e.notification)return;n.notification={};let t=e.notification.title;t&&(n.notification.title=t);let r=e.notification.body;r&&(n.notification.body=r);let s=e.notification.image;s&&(n.notification.image=s);let i=e.notification.icon;i&&(n.notification.icon=i)}function X_(n,e){e.data&&(n.data=e.data)}function Z_(n,e){if(!e.fcmOptions&&!e.notification?.click_action)return;n.fcmOptions={};let t=e.fcmOptions?.link??e.notification?.click_action;t&&(n.fcmOptions.link=t);let r=e.fcmOptions?.analytics_label;r&&(n.fcmOptions.analyticsLabel=r)}function eD(n){return typeof n=="object"&&!!n&&id in n}function tD(n){if(!n||!n.options)throw wu("App Configuration Object");if(!n.name)throw wu("App Name");let e=["projectId","apiKey","appId","messagingSenderId"],{options:t}=n;for(let r of e)if(!t[r])throw wu(r);return{appName:n.name,projectId:t.projectId,apiKey:t.apiKey,appId:t.appId,senderId:t.messagingSenderId}}function wu(n){return le.create("missing-app-config-values",{valueName:n})}var Tu=class{constructor(e,t,r){this.deliveryMetricsExportedToBigQueryEnabled=!1,this.onBackgroundMessageHandler=null,this.onMessageHandler=null,this.onRegisteredHandler=null,this.onUnregisteredHandler=null,this._registerNotifyChain=Promise.resolve(),this._fidChangeUnsubscribe=null,this.logEvents=[],this.logQueue={state:"stopped"};let s=tD(e);this.firebaseDependencies={app:e,appConfig:s,installations:t,analyticsProvider:r}}_delete(){return this._fidChangeUnsubscribe&&(this._fidChangeUnsubscribe(),this._fidChangeUnsubscribe=null),this.logQueue.state==="scheduled"&&clearTimeout(this.logQueue.timerId),this.logQueue={state:"stopped"},Promise.resolve()}};async function Cd(n,e){if(!navigator)throw le.create("only-available-in-window");if(Notification.permission==="default"&&await Notification.requestPermission(),Notification.permission!=="granted")throw le.create("permission-blocked");return await fd(n,e?.vapidKey),await hd(n,e?.serviceWorkerRegistration),V_(n)}async function nD(n,e,t){let r=rD(e);(await n.firebaseDependencies.analyticsProvider.get()).logEvent(r,{message_id:t[id],message_name:t[d_],message_time:t[C_],message_device_time:Math.floor(Date.now()/1e3)})}function rD(n){switch(n){case yr.NOTIFICATION_CLICKED:return"notification_open";case yr.PUSH_RECEIVED:return"notification_foreground";default:throw new Error}}async function sD(n,e){let t=e.data;if(!t.isFirebaseMessaging)return;if(n.onMessageHandler&&t.messageType===yr.PUSH_RECEIVED&&(typeof n.onMessageHandler=="function"?n.onMessageHandler(rd(t)):n.onMessageHandler.next(rd(t))),n.onRegisteredHandler&&t.messageType===yr.FID_REGISTERED){let s=t.fid;typeof n.onRegisteredHandler=="function"?n.onRegisteredHandler(s):n.onRegisteredHandler.next(s)}let r=t.data;eD(r)&&r[p_]==="1"&&await nD(n,t.messageType,r)}var iD=n=>{let e=new Tu(n.getProvider("app").getImmediate(),n.getProvider("installations-internal").getImmediate(),n.getProvider("analytics-internal"));return navigator.serviceWorker.addEventListener("message",t=>sD(e,t)),e._fidChangeUnsubscribe=W_(e,n.getProvider("installations").getImmediate()),e},oD=n=>{let e=n.getProvider("messaging").getImmediate();return{getToken:r=>Cd(e,r),register:r=>dd(e,r)}};function aD(){Tt(new tt("messaging",iD,"PUBLIC")),Tt(new tt("messaging-internal",oD,"PRIVATE")),ot(Zf,Iu),ot(Zf,Iu,"esm2020")}async function Ru(){try{await Xi()}catch{return!1}return typeof window<"u"&&vs()&&af()&&"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window&&"fetch"in window&&ServiceWorkerRegistration.prototype.hasOwnProperty("showNotification")&&PushSubscription.prototype.hasOwnProperty("getKey")}async function uD(n){if(!navigator)throw le.create("only-available-in-window");return n.swRegistration||await ld(n),G_(n)}function Nu(n=Ns()){return Ru().then(e=>{if(!e)throw le.create("unsupported-browser")},e=>{throw le.create("indexed-db-unsupported")}),Vn(Pt(n),"messaging").getImmediate()}async function pd(n,e){return n=Pt(n),Cd(n,e)}function gd(n){return n=Pt(n),uD(n)}aD();var md=typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:{},Ed={};var so,_d;(function(){var n;function e(I,m){function D(){}D.prototype=m.prototype,I.F=m.prototype,I.prototype=new D,I.prototype.constructor=I,I.D=function(b,w,S){for(var E=Array(arguments.length-2),it=2;it<arguments.length;it++)E[it-2]=arguments[it];return m.prototype[w].apply(b,E)}}function t(){this.blockSize=-1}function r(){this.blockSize=-1,this.blockSize=64,this.g=Array(4),this.C=Array(this.blockSize),this.o=this.h=0,this.u()}e(r,t),r.prototype.u=function(){this.g[0]=1732584193,this.g[1]=4023233417,this.g[2]=2562383102,this.g[3]=271733878,this.o=this.h=0};function s(I,m,D){D||(D=0);let b=Array(16);if(typeof m=="string")for(var w=0;w<16;++w)b[w]=m.charCodeAt(D++)|m.charCodeAt(D++)<<8|m.charCodeAt(D++)<<16|m.charCodeAt(D++)<<24;else for(w=0;w<16;++w)b[w]=m[D++]|m[D++]<<8|m[D++]<<16|m[D++]<<24;m=I.g[0],D=I.g[1],w=I.g[2];let S=I.g[3],E;E=m+(S^D&(w^S))+b[0]+3614090360&4294967295,m=D+(E<<7&4294967295|E>>>25),E=S+(w^m&(D^w))+b[1]+3905402710&4294967295,S=m+(E<<12&4294967295|E>>>20),E=w+(D^S&(m^D))+b[2]+606105819&4294967295,w=S+(E<<17&4294967295|E>>>15),E=D+(m^w&(S^m))+b[3]+3250441966&4294967295,D=w+(E<<22&4294967295|E>>>10),E=m+(S^D&(w^S))+b[4]+4118548399&4294967295,m=D+(E<<7&4294967295|E>>>25),E=S+(w^m&(D^w))+b[5]+1200080426&4294967295,S=m+(E<<12&4294967295|E>>>20),E=w+(D^S&(m^D))+b[6]+2821735955&4294967295,w=S+(E<<17&4294967295|E>>>15),E=D+(m^w&(S^m))+b[7]+4249261313&4294967295,D=w+(E<<22&4294967295|E>>>10),E=m+(S^D&(w^S))+b[8]+1770035416&4294967295,m=D+(E<<7&4294967295|E>>>25),E=S+(w^m&(D^w))+b[9]+2336552879&4294967295,S=m+(E<<12&4294967295|E>>>20),E=w+(D^S&(m^D))+b[10]+4294925233&4294967295,w=S+(E<<17&4294967295|E>>>15),E=D+(m^w&(S^m))+b[11]+2304563134&4294967295,D=w+(E<<22&4294967295|E>>>10),E=m+(S^D&(w^S))+b[12]+1804603682&4294967295,m=D+(E<<7&4294967295|E>>>25),E=S+(w^m&(D^w))+b[13]+4254626195&4294967295,S=m+(E<<12&4294967295|E>>>20),E=w+(D^S&(m^D))+b[14]+2792965006&4294967295,w=S+(E<<17&4294967295|E>>>15),E=D+(m^w&(S^m))+b[15]+1236535329&4294967295,D=w+(E<<22&4294967295|E>>>10),E=m+(w^S&(D^w))+b[1]+4129170786&4294967295,m=D+(E<<5&4294967295|E>>>27),E=S+(D^w&(m^D))+b[6]+3225465664&4294967295,S=m+(E<<9&4294967295|E>>>23),E=w+(m^D&(S^m))+b[11]+643717713&4294967295,w=S+(E<<14&4294967295|E>>>18),E=D+(S^m&(w^S))+b[0]+3921069994&4294967295,D=w+(E<<20&4294967295|E>>>12),E=m+(w^S&(D^w))+b[5]+3593408605&4294967295,m=D+(E<<5&4294967295|E>>>27),E=S+(D^w&(m^D))+b[10]+38016083&4294967295,S=m+(E<<9&4294967295|E>>>23),E=w+(m^D&(S^m))+b[15]+3634488961&4294967295,w=S+(E<<14&4294967295|E>>>18),E=D+(S^m&(w^S))+b[4]+3889429448&4294967295,D=w+(E<<20&4294967295|E>>>12),E=m+(w^S&(D^w))+b[9]+568446438&4294967295,m=D+(E<<5&4294967295|E>>>27),E=S+(D^w&(m^D))+b[14]+3275163606&4294967295,S=m+(E<<9&4294967295|E>>>23),E=w+(m^D&(S^m))+b[3]+4107603335&4294967295,w=S+(E<<14&4294967295|E>>>18),E=D+(S^m&(w^S))+b[8]+1163531501&4294967295,D=w+(E<<20&4294967295|E>>>12),E=m+(w^S&(D^w))+b[13]+2850285829&4294967295,m=D+(E<<5&4294967295|E>>>27),E=S+(D^w&(m^D))+b[2]+4243563512&4294967295,S=m+(E<<9&4294967295|E>>>23),E=w+(m^D&(S^m))+b[7]+1735328473&4294967295,w=S+(E<<14&4294967295|E>>>18),E=D+(S^m&(w^S))+b[12]+2368359562&4294967295,D=w+(E<<20&4294967295|E>>>12),E=m+(D^w^S)+b[5]+4294588738&4294967295,m=D+(E<<4&4294967295|E>>>28),E=S+(m^D^w)+b[8]+2272392833&4294967295,S=m+(E<<11&4294967295|E>>>21),E=w+(S^m^D)+b[11]+1839030562&4294967295,w=S+(E<<16&4294967295|E>>>16),E=D+(w^S^m)+b[14]+4259657740&4294967295,D=w+(E<<23&4294967295|E>>>9),E=m+(D^w^S)+b[1]+2763975236&4294967295,m=D+(E<<4&4294967295|E>>>28),E=S+(m^D^w)+b[4]+1272893353&4294967295,S=m+(E<<11&4294967295|E>>>21),E=w+(S^m^D)+b[7]+4139469664&4294967295,w=S+(E<<16&4294967295|E>>>16),E=D+(w^S^m)+b[10]+3200236656&4294967295,D=w+(E<<23&4294967295|E>>>9),E=m+(D^w^S)+b[13]+681279174&4294967295,m=D+(E<<4&4294967295|E>>>28),E=S+(m^D^w)+b[0]+3936430074&4294967295,S=m+(E<<11&4294967295|E>>>21),E=w+(S^m^D)+b[3]+3572445317&4294967295,w=S+(E<<16&4294967295|E>>>16),E=D+(w^S^m)+b[6]+76029189&4294967295,D=w+(E<<23&4294967295|E>>>9),E=m+(D^w^S)+b[9]+3654602809&4294967295,m=D+(E<<4&4294967295|E>>>28),E=S+(m^D^w)+b[12]+3873151461&4294967295,S=m+(E<<11&4294967295|E>>>21),E=w+(S^m^D)+b[15]+530742520&4294967295,w=S+(E<<16&4294967295|E>>>16),E=D+(w^S^m)+b[2]+3299628645&4294967295,D=w+(E<<23&4294967295|E>>>9),E=m+(w^(D|~S))+b[0]+4096336452&4294967295,m=D+(E<<6&4294967295|E>>>26),E=S+(D^(m|~w))+b[7]+1126891415&4294967295,S=m+(E<<10&4294967295|E>>>22),E=w+(m^(S|~D))+b[14]+2878612391&4294967295,w=S+(E<<15&4294967295|E>>>17),E=D+(S^(w|~m))+b[5]+4237533241&4294967295,D=w+(E<<21&4294967295|E>>>11),E=m+(w^(D|~S))+b[12]+1700485571&4294967295,m=D+(E<<6&4294967295|E>>>26),E=S+(D^(m|~w))+b[3]+2399980690&4294967295,S=m+(E<<10&4294967295|E>>>22),E=w+(m^(S|~D))+b[10]+4293915773&4294967295,w=S+(E<<15&4294967295|E>>>17),E=D+(S^(w|~m))+b[1]+2240044497&4294967295,D=w+(E<<21&4294967295|E>>>11),E=m+(w^(D|~S))+b[8]+1873313359&4294967295,m=D+(E<<6&4294967295|E>>>26),E=S+(D^(m|~w))+b[15]+4264355552&4294967295,S=m+(E<<10&4294967295|E>>>22),E=w+(m^(S|~D))+b[6]+2734768916&4294967295,w=S+(E<<15&4294967295|E>>>17),E=D+(S^(w|~m))+b[13]+1309151649&4294967295,D=w+(E<<21&4294967295|E>>>11),E=m+(w^(D|~S))+b[4]+4149444226&4294967295,m=D+(E<<6&4294967295|E>>>26),E=S+(D^(m|~w))+b[11]+3174756917&4294967295,S=m+(E<<10&4294967295|E>>>22),E=w+(m^(S|~D))+b[2]+718787259&4294967295,w=S+(E<<15&4294967295|E>>>17),E=D+(S^(w|~m))+b[9]+3951481745&4294967295,I.g[0]=I.g[0]+m&4294967295,I.g[1]=I.g[1]+(w+(E<<21&4294967295|E>>>11))&4294967295,I.g[2]=I.g[2]+w&4294967295,I.g[3]=I.g[3]+S&4294967295}r.prototype.v=function(I,m){m===void 0&&(m=I.length);let D=m-this.blockSize,b=this.C,w=this.h,S=0;for(;S<m;){if(w==0)for(;S<=D;)s(this,I,S),S+=this.blockSize;if(typeof I=="string"){for(;S<m;)if(b[w++]=I.charCodeAt(S++),w==this.blockSize){s(this,b),w=0;break}}else for(;S<m;)if(b[w++]=I[S++],w==this.blockSize){s(this,b),w=0;break}}this.h=w,this.o+=m},r.prototype.A=function(){var I=Array((this.h<56?this.blockSize:this.blockSize*2)-this.h);I[0]=128;for(var m=1;m<I.length-8;++m)I[m]=0;m=this.o*8;for(var D=I.length-8;D<I.length;++D)I[D]=m&255,m/=256;for(this.v(I),I=Array(16),m=0,D=0;D<4;++D)for(let b=0;b<32;b+=8)I[m++]=this.g[D]>>>b&255;return I};function i(I,m){var D=u;return Object.prototype.hasOwnProperty.call(D,I)?D[I]:D[I]=m(I)}function a(I,m){this.h=m;let D=[],b=!0;for(let w=I.length-1;w>=0;w--){let S=I[w]|0;b&&S==m||(D[w]=S,b=!1)}this.g=D}var u={};function c(I){return-128<=I&&I<128?i(I,function(m){return new a([m|0],m<0?-1:0)}):new a([I|0],I<0?-1:0)}function l(I){if(isNaN(I)||!isFinite(I))return C;if(I<0)return G(l(-I));let m=[],D=1;for(let b=0;I>=D;b++)m[b]=I/D|0,D*=4294967296;return new a(m,0)}function f(I,m){if(I.length==0)throw Error("number format error: empty string");if(m=m||10,m<2||36<m)throw Error("radix out of range: "+m);if(I.charAt(0)=="-")return G(f(I.substring(1),m));if(I.indexOf("-")>=0)throw Error('number format error: interior "-" character');let D=l(Math.pow(m,8)),b=C;for(let S=0;S<I.length;S+=8){var w=Math.min(8,I.length-S);let E=parseInt(I.substring(S,S+w),m);w<8?(w=l(Math.pow(m,w)),b=b.j(w).add(l(E))):(b=b.j(D),b=b.add(l(E)))}return b}var C=c(0),A=c(1),R=c(16777216);n=a.prototype,n.m=function(){if(L(this))return-G(this).m();let I=0,m=1;for(let D=0;D<this.g.length;D++){let b=this.i(D);I+=(b>=0?b:4294967296+b)*m,m*=4294967296}return I},n.toString=function(I){if(I=I||10,I<2||36<I)throw Error("radix out of range: "+I);if(_(this))return"0";if(L(this))return"-"+G(this).toString(I);let m=l(Math.pow(I,6));var D=this;let b="";for(;;){let w=ne(D,m).g;D=z(D,w.j(m));let S=((D.g.length>0?D.g[0]:D.h)>>>0).toString(I);if(D=w,_(D))return S+b;for(;S.length<6;)S="0"+S;b=S+b}},n.i=function(I){return I<0?0:I<this.g.length?this.g[I]:this.h};function _(I){if(I.h!=0)return!1;for(let m=0;m<I.g.length;m++)if(I.g[m]!=0)return!1;return!0}function L(I){return I.h==-1}n.l=function(I){return I=z(this,I),L(I)?-1:_(I)?0:1};function G(I){let m=I.g.length,D=[];for(let b=0;b<m;b++)D[b]=~I.g[b];return new a(D,~I.h).add(A)}n.abs=function(){return L(this)?G(this):this},n.add=function(I){let m=Math.max(this.g.length,I.g.length),D=[],b=0;for(let w=0;w<=m;w++){let S=b+(this.i(w)&65535)+(I.i(w)&65535),E=(S>>>16)+(this.i(w)>>>16)+(I.i(w)>>>16);b=E>>>16,S&=65535,E&=65535,D[w]=E<<16|S}return new a(D,D[D.length-1]&-2147483648?-1:0)};function z(I,m){return I.add(G(m))}n.j=function(I){if(_(this)||_(I))return C;if(L(this))return L(I)?G(this).j(G(I)):G(G(this).j(I));if(L(I))return G(this.j(G(I)));if(this.l(R)<0&&I.l(R)<0)return l(this.m()*I.m());let m=this.g.length+I.g.length,D=[];for(var b=0;b<2*m;b++)D[b]=0;for(b=0;b<this.g.length;b++)for(let w=0;w<I.g.length;w++){let S=this.i(b)>>>16,E=this.i(b)&65535,it=I.i(w)>>>16,vn=I.i(w)&65535;D[2*b+2*w]+=E*vn,W(D,2*b+2*w),D[2*b+2*w+1]+=S*vn,W(D,2*b+2*w+1),D[2*b+2*w+1]+=E*it,W(D,2*b+2*w+1),D[2*b+2*w+2]+=S*it,W(D,2*b+2*w+2)}for(I=0;I<m;I++)D[I]=D[2*I+1]<<16|D[2*I];for(I=m;I<2*m;I++)D[I]=0;return new a(D,0)};function W(I,m){for(;(I[m]&65535)!=I[m];)I[m+1]+=I[m]>>>16,I[m]&=65535,m++}function $(I,m){this.g=I,this.h=m}function ne(I,m){if(_(m))throw Error("division by zero");if(_(I))return new $(C,C);if(L(I))return m=ne(G(I),m),new $(G(m.g),G(m.h));if(L(m))return m=ne(I,G(m)),new $(G(m.g),m.h);if(I.g.length>30){if(L(I)||L(m))throw Error("slowDivide_ only works with positive integers.");for(var D=A,b=m;b.l(I)<=0;)D=Ne(D),b=Ne(b);var w=_e(D,1),S=_e(b,1);for(b=_e(b,2),D=_e(D,2);!_(b);){var E=S.add(b);E.l(I)<=0&&(w=w.add(D),S=E),b=_e(b,1),D=_e(D,1)}return m=z(I,w.j(m)),new $(w,m)}for(w=C;I.l(m)>=0;){for(D=Math.max(1,Math.floor(I.m()/m.m())),b=Math.ceil(Math.log(D)/Math.LN2),b=b<=48?1:Math.pow(2,b-48),S=l(D),E=S.j(m);L(E)||E.l(I)>0;)D-=b,S=l(D),E=S.j(m);_(S)&&(S=A),w=w.add(S),I=z(I,E)}return new $(w,I)}n.B=function(I){return ne(this,I).h},n.and=function(I){let m=Math.max(this.g.length,I.g.length),D=[];for(let b=0;b<m;b++)D[b]=this.i(b)&I.i(b);return new a(D,this.h&I.h)},n.or=function(I){let m=Math.max(this.g.length,I.g.length),D=[];for(let b=0;b<m;b++)D[b]=this.i(b)|I.i(b);return new a(D,this.h|I.h)},n.xor=function(I){let m=Math.max(this.g.length,I.g.length),D=[];for(let b=0;b<m;b++)D[b]=this.i(b)^I.i(b);return new a(D,this.h^I.h)};function Ne(I){let m=I.g.length+1,D=[];for(let b=0;b<m;b++)D[b]=I.i(b)<<1|I.i(b-1)>>>31;return new a(D,I.h)}function _e(I,m){let D=m>>5;m%=32;let b=I.g.length-D,w=[];for(let S=0;S<b;S++)w[S]=m>0?I.i(S+D)>>>m|I.i(S+D+1)<<32-m:I.i(S+D);return new a(w,I.h)}r.prototype.digest=r.prototype.A,r.prototype.reset=r.prototype.u,r.prototype.update=r.prototype.v,_d=Ed.Md5=r,a.prototype.add=a.prototype.add,a.prototype.multiply=a.prototype.j,a.prototype.modulo=a.prototype.B,a.prototype.compare=a.prototype.l,a.prototype.toNumber=a.prototype.m,a.prototype.toString=a.prototype.toString,a.prototype.getBits=a.prototype.i,a.fromNumber=l,a.fromString=f,so=Ed.Integer=a}).apply(typeof md<"u"?md:typeof self<"u"?self:typeof window<"u"?window:{});function Me(n,e,t,r){if(t==="a"&&!r)throw new TypeError("Private accessor was defined without a getter");if(typeof e=="function"?n!==e||!r:!e.has(n))throw new TypeError("Cannot read private member from an object whose class did not declare it");return t==="m"?r:t==="a"?r.call(n):r?r.value:e.get(n)}var io=typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:{},zt={};var xu,cD,Tr,Ou,Fs,oo,Pu,Fu,Lu;(function(){var n,e=Object.defineProperty;function t(o){o=[typeof globalThis=="object"&&globalThis,o,typeof window=="object"&&window,typeof self=="object"&&self,typeof io=="object"&&io];for(var B=0;B<o.length;++B){var h=o[B];if(h&&h.Math==Math)return h}throw Error("Cannot find global object")}var r=t(this);function s(o,B){if(B)e:{var h=r;o=o.split(".");for(var d=0;d<o.length-1;d++){var v=o[d];if(!(v in h))break e;h=h[v]}o=o[o.length-1],d=h[o],B=B(d),B!=d&&B!=null&&e(h,o,{configurable:!0,writable:!0,value:B})}}s("Symbol.dispose",function(o){return o||Symbol("Symbol.dispose")}),s("Array.prototype.values",function(o){return o||function(){return this[Symbol.iterator]()}}),s("Object.entries",function(o){return o||function(B){var h=[],d;for(d in B)Object.prototype.hasOwnProperty.call(B,d)&&h.push([d,B[d]]);return h}});var i=i||{},a=this||self;function u(o){var B=typeof o;return B=="object"&&o!=null||B=="function"}function c(o,B,h){return o.call.apply(o.bind,arguments)}function l(o,B,h){return l=c,l.apply(null,arguments)}function f(o,B){var h=Array.prototype.slice.call(arguments,1);return function(){var d=h.slice();return d.push.apply(d,arguments),o.apply(this,d)}}function C(o,B){function h(){}h.prototype=B.prototype,o.Z=B.prototype,o.prototype=new h,o.prototype.constructor=o,o.Ob=function(d,v,N){for(var j=Array(arguments.length-2),re=2;re<arguments.length;re++)j[re-2]=arguments[re];return B.prototype[v].apply(d,j)}}var A=typeof AsyncContext<"u"&&typeof AsyncContext.Snapshot=="function"?o=>o&&AsyncContext.Snapshot.wrap(o):o=>o;function R(o){let B=o.length;if(B>0){let h=Array(B);for(let d=0;d<B;d++)h[d]=o[d];return h}return[]}function _(o,B){for(let d=1;d<arguments.length;d++){let v=arguments[d];var h=typeof v;if(h=h!="object"?h:v?Array.isArray(v)?"array":h:"null",h=="array"||h=="object"&&typeof v.length=="number"){h=o.length||0;let N=v.length||0;o.length=h+N;for(let j=0;j<N;j++)o[h+j]=v[j]}else o.push(v)}}class L{constructor(B,h){this.i=B,this.j=h,this.h=0,this.g=null}get(){let B;return this.h>0?(this.h--,B=this.g,this.g=B.next,B.next=null):B=this.i(),B}}function G(o){a.setTimeout(()=>{throw o},0)}function z(){var o=I;let B=null;return o.g&&(B=o.g,o.g=o.g.next,o.g||(o.h=null),B.next=null),B}class W{constructor(){this.h=this.g=null}add(B,h){let d=$.get();d.set(B,h),this.h?this.h.next=d:this.g=d,this.h=d}}var $=new L(()=>new ne,o=>o.reset());class ne{constructor(){this.next=this.g=this.h=null}set(B,h){this.h=B,this.g=h,this.next=null}reset(){this.next=this.g=this.h=null}}let Ne,_e=!1,I=new W,m=()=>{let o=Promise.resolve(void 0);Ne=()=>{o.then(D)}};function D(){for(var o;o=z();){try{o.h.call(o.g)}catch(h){G(h)}var B=$;B.j(o),B.h<100&&(B.h++,o.next=B.g,B.g=o)}_e=!1}function b(){this.u=this.u,this.C=this.C}b.prototype.u=!1,b.prototype.dispose=function(){this.u||(this.u=!0,this.N())},b.prototype[Symbol.dispose]=function(){this.dispose()},b.prototype.N=function(){if(this.C)for(;this.C.length;)this.C.shift()()};function w(o,B){this.type=o,this.g=this.target=B,this.defaultPrevented=!1}w.prototype.h=function(){this.defaultPrevented=!0};var S=function(){if(!a.addEventListener||!Object.defineProperty)return!1;var o=!1,B=Object.defineProperty({},"passive",{get:function(){o=!0}});try{let h=()=>{};a.addEventListener("test",h,B),a.removeEventListener("test",h,B)}catch{}return o}();function E(o){return/^[\s\xa0]*$/.test(o)}function it(o,B){w.call(this,o?o.type:""),this.relatedTarget=this.g=this.target=null,this.button=this.screenY=this.screenX=this.clientY=this.clientX=0,this.key="",this.metaKey=this.shiftKey=this.altKey=this.ctrlKey=!1,this.state=null,this.pointerId=0,this.pointerType="",this.i=null,o&&this.init(o,B)}C(it,w),it.prototype.init=function(o,B){let h=this.type=o.type,d=o.changedTouches&&o.changedTouches.length?o.changedTouches[0]:null;this.target=o.target||o.srcElement,this.g=B,B=o.relatedTarget,B||(h=="mouseover"?B=o.fromElement:h=="mouseout"&&(B=o.toElement)),this.relatedTarget=B,d?(this.clientX=d.clientX!==void 0?d.clientX:d.pageX,this.clientY=d.clientY!==void 0?d.clientY:d.pageY,this.screenX=d.screenX||0,this.screenY=d.screenY||0):(this.clientX=o.clientX!==void 0?o.clientX:o.pageX,this.clientY=o.clientY!==void 0?o.clientY:o.pageY,this.screenX=o.screenX||0,this.screenY=o.screenY||0),this.button=o.button,this.key=o.key||"",this.ctrlKey=o.ctrlKey,this.altKey=o.altKey,this.shiftKey=o.shiftKey,this.metaKey=o.metaKey,this.pointerId=o.pointerId||0,this.pointerType=o.pointerType,this.state=o.state,this.i=o,o.defaultPrevented&&it.Z.h.call(this)},it.prototype.h=function(){it.Z.h.call(this);let o=this.i;o.preventDefault?o.preventDefault():o.returnValue=!1};var vn="closure_listenable_"+(Math.random()*1e6|0),Og=0;function Pg(o,B,h,d,v){this.listener=o,this.proxy=null,this.src=B,this.type=h,this.capture=!!d,this.ha=v,this.key=++Og,this.da=this.fa=!1}function Fi(o){o.da=!0,o.listener=null,o.proxy=null,o.src=null,o.ha=null}function Li(o,B,h){for(let d in o)B.call(h,o[d],d,o)}function Fg(o,B){for(let h in o)B.call(void 0,o[h],h,o)}function $l(o){let B={};for(let h in o)B[h]=o[h];return B}let Wl="constructor hasOwnProperty isPrototypeOf propertyIsEnumerable toLocaleString toString valueOf".split(" ");function Yl(o,B){let h,d;for(let v=1;v<arguments.length;v++){d=arguments[v];for(h in d)o[h]=d[h];for(let N=0;N<Wl.length;N++)h=Wl[N],Object.prototype.hasOwnProperty.call(d,h)&&(o[h]=d[h])}}function Vi(o){this.src=o,this.g={},this.h=0}Vi.prototype.add=function(o,B,h,d,v){let N=o.toString();o=this.g[N],o||(o=this.g[N]=[],this.h++);let j=va(o,B,d,v);return j>-1?(B=o[j],h||(B.fa=!1)):(B=new Pg(B,this.src,N,!!d,v),B.fa=h,o.push(B)),B};function Aa(o,B){let h=B.type;if(h in o.g){var d=o.g[h],v=Array.prototype.indexOf.call(d,B,void 0),N;(N=v>=0)&&Array.prototype.splice.call(d,v,1),N&&(Fi(B),o.g[h].length==0&&(delete o.g[h],o.h--))}}function va(o,B,h,d){for(let v=0;v<o.length;++v){let N=o[v];if(!N.da&&N.listener==B&&N.capture==!!h&&N.ha==d)return v}return-1}var Sa="closure_lm_"+(Math.random()*1e6|0),Ra={};function Xl(o,B,h,d,v){if(Array.isArray(B)){for(let N=0;N<B.length;N++)Xl(o,B[N],h,d,v);return null}return h=th(h),o&&o[vn]?o.J(B,h,u(d)?!!d.capture:!1,v):Lg(o,B,h,!1,d,v)}function Lg(o,B,h,d,v,N){if(!B)throw Error("Invalid event type");let j=u(v)?!!v.capture:!!v,re=xa(o);if(re||(o[Sa]=re=new Vi(o)),h=re.add(B,h,d,j,N),h.proxy)return h;if(d=Vg(),h.proxy=d,d.src=o,d.listener=h,o.addEventListener)S||(v=j),v===void 0&&(v=!1),o.addEventListener(B.toString(),d,v);else if(o.attachEvent)o.attachEvent(eh(B.toString()),d);else if(o.addListener&&o.removeListener)o.addListener(d);else throw Error("addEventListener and attachEvent are unavailable.");return h}function Vg(){function o(h){return B.call(o.src,o.listener,h)}let B=kg;return o}function Zl(o,B,h,d,v){if(Array.isArray(B))for(var N=0;N<B.length;N++)Zl(o,B[N],h,d,v);else d=u(d)?!!d.capture:!!d,h=th(h),o&&o[vn]?(o=o.i,N=String(B).toString(),N in o.g&&(B=o.g[N],h=va(B,h,d,v),h>-1&&(Fi(B[h]),Array.prototype.splice.call(B,h,1),B.length==0&&(delete o.g[N],o.h--)))):o&&(o=xa(o))&&(B=o.g[B.toString()],o=-1,B&&(o=va(B,h,d,v)),(h=o>-1?B[o]:null)&&Na(h))}function Na(o){if(typeof o!="number"&&o&&!o.da){var B=o.src;if(B&&B[vn])Aa(B.i,o);else{var h=o.type,d=o.proxy;B.removeEventListener?B.removeEventListener(h,d,o.capture):B.detachEvent?B.detachEvent(eh(h),d):B.addListener&&B.removeListener&&B.removeListener(d),(h=xa(B))?(Aa(h,o),h.h==0&&(h.src=null,B[Sa]=null)):Fi(o)}}}function eh(o){return o in Ra?Ra[o]:Ra[o]="on"+o}function kg(o,B){if(o.da)o=!0;else{B=new it(B,this);let h=o.listener,d=o.ha||o.src;o.fa&&Na(o),o=h.call(d,B)}return o}function xa(o){return o=o[Sa],o instanceof Vi?o:null}var Oa="__closure_events_fn_"+(Math.random()*1e9>>>0);function th(o){return typeof o=="function"?o:(o[Oa]||(o[Oa]=function(B){return o.handleEvent(B)}),o[Oa])}function ze(){b.call(this),this.i=new Vi(this),this.M=this,this.G=null}C(ze,b),ze.prototype[vn]=!0,ze.prototype.removeEventListener=function(o,B,h,d){Zl(this,o,B,h,d)};function Ze(o,B){var h,d=o.G;if(d)for(h=[];d;d=d.G)h.push(d);if(o=o.M,d=B.type||B,typeof B=="string")B=new w(B,o);else if(B instanceof w)B.target=B.target||o;else{var v=B;B=new w(d,o),Yl(B,v)}v=!0;let N,j;if(h)for(j=h.length-1;j>=0;j--)N=B.g=h[j],v=ki(N,d,!0,B)&&v;if(N=B.g=o,v=ki(N,d,!0,B)&&v,v=ki(N,d,!1,B)&&v,h)for(j=0;j<h.length;j++)N=B.g=h[j],v=ki(N,d,!1,B)&&v}ze.prototype.N=function(){if(ze.Z.N.call(this),this.i){var o=this.i;for(let B in o.g){let h=o.g[B];for(let d=0;d<h.length;d++)Fi(h[d]);delete o.g[B],o.h--}}this.G=null},ze.prototype.J=function(o,B,h,d){return this.i.add(String(o),B,!1,h,d)},ze.prototype.K=function(o,B,h,d){return this.i.add(String(o),B,!0,h,d)};function ki(o,B,h,d){if(B=o.i.g[String(B)],!B)return!0;B=B.concat();let v=!0;for(let N=0;N<B.length;++N){let j=B[N];if(j&&!j.da&&j.capture==h){let re=j.listener,Fe=j.ha||j.src;j.fa&&Aa(o.i,j),v=re.call(Fe,d)!==!1&&v}}return v&&!d.defaultPrevented}function Mg(o,B){if(typeof o!="function")if(o&&typeof o.handleEvent=="function")o=l(o.handleEvent,o);else throw Error("Invalid listener argument");return Number(B)>2147483647?-1:a.setTimeout(o,B||0)}function nh(o){o.g=Mg(()=>{o.g=null,o.i&&(o.i=!1,nh(o))},o.l);let B=o.h;o.h=null,o.m.apply(null,B)}class Gg extends b{constructor(B,h){super(),this.m=B,this.l=h,this.h=null,this.i=!1,this.g=null}j(B){this.h=arguments,this.g?this.i=!0:nh(this)}N(){super.N(),this.g&&(a.clearTimeout(this.g),this.g=null,this.i=!1,this.h=null)}}function ls(o){b.call(this),this.h=o,this.g={}}C(ls,b);var rh=[];function sh(o){Li(o.g,function(B,h){this.g.hasOwnProperty(h)&&Na(B)},o),o.g={}}ls.prototype.N=function(){ls.Z.N.call(this),sh(this)},ls.prototype.handleEvent=function(){throw Error("EventHandler.handleEvent not implemented")};var Pa=a.JSON.stringify,Hg=a.JSON.parse,Ug=class{stringify(o){return a.JSON.stringify(o,void 0)}parse(o){return a.JSON.parse(o,void 0)}};function ih(){}function oh(){}var hs={OPEN:"a",hb:"b",ERROR:"c",tb:"d"};function Fa(){w.call(this,"d")}C(Fa,w);function La(){w.call(this,"c")}C(La,w);var Sn={},ah=null;function Mi(){return ah=ah||new ze}Sn.Ia="serverreachability";function uh(o){w.call(this,Sn.Ia,o)}C(uh,w);function fs(o){let B=Mi();Ze(B,new uh(B))}Sn.STAT_EVENT="statevent";function ch(o,B){w.call(this,Sn.STAT_EVENT,o),this.stat=B}C(ch,w);function et(o){let B=Mi();Ze(B,new ch(B,o))}Sn.Ja="timingevent";function Bh(o,B){w.call(this,Sn.Ja,o),this.size=B}C(Bh,w);function ds(o,B){if(typeof o!="function")throw Error("Fn must not be null and must be a function");return a.setTimeout(function(){o()},B)}function Cs(){this.g=!0}Cs.prototype.ua=function(){this.g=!1};function qg(o,B,h,d,v,N){o.info(function(){if(o.g)if(N){var j="",re=N.split("&");for(let ge=0;ge<re.length;ge++){var Fe=re[ge].split("=");if(Fe.length>1){let ke=Fe[0];Fe=Fe[1];let Ot=ke.split("_");j=Ot.length>=2&&Ot[1]=="type"?j+(ke+"="+Fe+"&"):j+(ke+"=redacted&")}}}else j=null;else j=N;return"XMLHTTP REQ ("+d+") [attempt "+v+"]: "+B+`
+`+h+`
+`+j})}function jg(o,B,h,d,v,N,j){o.info(function(){return"XMLHTTP RESP ("+d+") [ attempt "+v+"]: "+B+`
+`+h+`
+`+N+" "+j})}function pr(o,B,h,d){o.info(function(){return"XMLHTTP TEXT ("+B+"): "+Kg(o,h)+(d?" "+d:"")})}function Jg(o,B){o.info(function(){return"TIMEOUT: "+B})}Cs.prototype.info=function(){};function Kg(o,B){if(!o.g)return B;if(!B)return null;try{let N=JSON.parse(B);if(N){for(o=0;o<N.length;o++)if(Array.isArray(N[o])){var h=N[o];if(!(h.length<2)){var d=h[1];if(Array.isArray(d)&&!(d.length<1)){var v=d[0];if(v!="noop"&&v!="stop"&&v!="close")for(let j=1;j<d.length;j++)d[j]=""}}}}return Pa(N)}catch{return B}}var Gi={NO_ERROR:0,cb:1,qb:2,pb:3,kb:4,ob:5,rb:6,Ga:7,TIMEOUT:8,ub:9},lh={ib:"complete",Fb:"success",ERROR:"error",Ga:"abort",xb:"ready",yb:"readystatechange",TIMEOUT:"timeout",sb:"incrementaldata",wb:"progress",lb:"downloadprogress",Nb:"uploadprogress"},hh;function Va(){}C(Va,ih),Va.prototype.g=function(){return new XMLHttpRequest},hh=new Va;function ps(o){return encodeURIComponent(String(o))}function zg(o){var B=1;o=o.split(":");let h=[];for(;B>0&&o.length;)h.push(o.shift()),B--;return o.length&&h.push(o.join(":")),h}function nn(o,B,h,d){this.j=o,this.i=B,this.l=h,this.S=d||1,this.V=new ls(this),this.H=45e3,this.J=null,this.o=!1,this.u=this.B=this.A=this.M=this.F=this.T=this.D=null,this.G=[],this.g=null,this.C=0,this.m=this.v=null,this.X=-1,this.K=!1,this.P=0,this.O=null,this.W=this.L=this.U=this.R=!1,this.h=new fh}function fh(){this.i=null,this.g="",this.h=!1}var dh={},ka={};function Ma(o,B,h){o.M=1,o.A=Ui(xt(B)),o.u=h,o.R=!0,Ch(o,null)}function Ch(o,B){o.F=Date.now(),Hi(o),o.B=xt(o.A);var h=o.B,d=o.S;Array.isArray(d)||(d=[String(d)]),vh(h.i,"t",d),o.C=0,h=o.j.L,o.h=new fh,o.g=Kh(o.j,h?B:null,!o.u),o.P>0&&(o.O=new Gg(l(o.Y,o,o.g),o.P)),B=o.V,h=o.g,d=o.ba;var v="readystatechange";Array.isArray(v)||(v&&(rh[0]=v.toString()),v=rh);for(let N=0;N<v.length;N++){let j=Xl(h,v[N],d||B.handleEvent,!1,B.h||B);if(!j)break;B.g[j.key]=j}B=o.J?$l(o.J):{},o.u?(o.v||(o.v="POST"),B["Content-Type"]="application/x-www-form-urlencoded",o.g.ea(o.B,o.v,o.u,B)):(o.v="GET",o.g.ea(o.B,o.v,null,B)),fs(),qg(o.i,o.v,o.B,o.l,o.S,o.u)}nn.prototype.ba=function(o){o=o.target;let B=this.O;B&&on(o)==3?B.j():this.Y(o)},nn.prototype.Y=function(o){try{if(o==this.g)e:{let re=on(this.g),Fe=this.g.ya(),ge=this.g.ca();if(!(re<3)&&(re!=3||this.g&&(this.h.h||this.g.la()||Fh(this.g)))){this.K||re!=4||Fe==7||(Fe==8||ge<=0?fs(3):fs(2)),Ga(this);var B=this.g.ca();this.X=B;var h=Qg(this);if(this.o=B==200,jg(this.i,this.v,this.B,this.l,this.S,re,B),this.o){if(this.U&&!this.L){t:{if(this.g){var d,v=this.g;if((d=v.g?v.g.getResponseHeader("X-HTTP-Initial-Response"):null)&&!E(d)){var N=d;break t}}N=null}if(o=N)pr(this.i,this.l,o,"Initial handshake response via X-HTTP-Initial-Response"),this.L=!0,Ha(this,o);else{this.o=!1,this.m=3,et(12),Rn(this),gs(this);break e}}if(this.R){o=!0;let ke;for(;!this.K&&this.C<h.length;)if(ke=$g(this,h),ke==ka){re==4&&(this.m=4,et(14),o=!1),pr(this.i,this.l,null,"[Incomplete Response]");break}else if(ke==dh){this.m=4,et(15),pr(this.i,this.l,h,"[Invalid Chunk]"),o=!1;break}else pr(this.i,this.l,ke,null),Ha(this,ke);if(ph(this)&&this.C!=0&&(this.h.g=this.h.g.slice(this.C),this.C=0),re!=4||h.length!=0||this.h.h||(this.m=1,et(16),o=!1),this.o=this.o&&o,!o)pr(this.i,this.l,h,"[Invalid Chunked Response]"),Rn(this),gs(this);else if(h.length>0&&!this.W){this.W=!0;var j=this.j;j.g==this&&j.aa&&!j.P&&(j.j.info("Great, no buffering proxy detected. Bytes received: "+h.length),Qa(j),j.P=!0,et(11))}}else pr(this.i,this.l,h,null),Ha(this,h);re==4&&Rn(this),this.o&&!this.K&&(re==4?Uh(this.j,this):(this.o=!1,Hi(this)))}else cm(this.g),B==400&&h.indexOf("Unknown SID")>0?(this.m=3,et(12)):(this.m=0,et(13)),Rn(this),gs(this)}}}catch{}finally{}};function Qg(o){if(!ph(o))return o.g.la();let B=Fh(o.g);if(B==="")return"";let h="",d=B.length,v=on(o.g)==4;if(!o.h.i){if(typeof TextDecoder>"u")return Rn(o),gs(o),"";o.h.i=new a.TextDecoder}for(let N=0;N<d;N++)o.h.h=!0,h+=o.h.i.decode(B[N],{stream:!(v&&N==d-1)});return B.length=0,o.h.g+=h,o.C=0,o.h.g}function ph(o){return o.g?o.v=="GET"&&o.M!=2&&o.j.Aa:!1}function $g(o,B){var h=o.C,d=B.indexOf(`
+`,h);return d==-1?ka:(h=Number(B.substring(h,d)),isNaN(h)?dh:(d+=1,d+h>B.length?ka:(B=B.slice(d,d+h),o.C=d+h,B)))}nn.prototype.cancel=function(){this.K=!0,Rn(this)};function Hi(o){o.T=Date.now()+o.H,gh(o,o.H)}function gh(o,B){if(o.D!=null)throw Error("WatchDog timer not null");o.D=ds(l(o.aa,o),B)}function Ga(o){o.D&&(a.clearTimeout(o.D),o.D=null)}nn.prototype.aa=function(){this.D=null;let o=Date.now();o-this.T>=0?(Jg(this.i,this.B),this.M!=2&&(fs(),et(17)),Rn(this),this.m=2,gs(this)):gh(this,this.T-o)};function gs(o){o.j.I==0||o.K||Uh(o.j,o)}function Rn(o){Ga(o);var B=o.O;B&&typeof B.dispose=="function"&&B.dispose(),o.O=null,sh(o.V),o.g&&(B=o.g,o.g=null,B.abort(),B.dispose())}function Ha(o,B){try{var h=o.j;if(h.I!=0&&(h.g==o||Ua(h.h,o))){if(!o.L&&Ua(h.h,o)&&h.I==3){try{var d=h.Ba.g.parse(B)}catch{d=null}if(Array.isArray(d)&&d.length==3){var v=d;if(v[0]==0){e:if(!h.v){if(h.g)if(h.g.F+3e3<o.F)Qi(h),Ki(h);else break e;za(h),et(18)}}else h.xa=v[1],0<h.xa-h.K&&v[2]<37500&&h.F&&h.A==0&&!h.C&&(h.C=ds(l(h.Va,h),6e3));_h(h.h)<=1&&h.ta&&(h.ta=void 0)}else xn(h,11)}else if((o.L||h.g==o)&&Qi(h),!E(B))for(v=h.Ba.g.parse(B),B=0;B<v.length;B++){let ge=v[B],ke=ge[0];if(!(ke<=h.K))if(h.K=ke,ge=ge[1],h.I==2)if(ge[0]=="c"){h.M=ge[1],h.ba=ge[2];let Ot=ge[3];Ot!=null&&(h.ka=Ot,h.j.info("VER="+h.ka));let On=ge[4];On!=null&&(h.za=On,h.j.info("SVER="+h.za));let an=ge[5];an!=null&&typeof an=="number"&&an>0&&(d=1.5*an,h.O=d,h.j.info("backChannelRequestTimeoutMs_="+d)),d=h;let un=o.g;if(un){let Wi=un.g?un.g.getResponseHeader("X-Client-Wire-Protocol"):null;if(Wi){var N=d.h;N.g||Wi.indexOf("spdy")==-1&&Wi.indexOf("quic")==-1&&Wi.indexOf("h2")==-1||(N.j=N.l,N.g=new Set,N.h&&(qa(N,N.h),N.h=null))}if(d.G){let $a=un.g?un.g.getResponseHeader("X-HTTP-Session-Id"):null;$a&&(d.wa=$a,ye(d.J,d.G,$a))}}h.I=3,h.l&&h.l.ra(),h.aa&&(h.T=Date.now()-o.F,h.j.info("Handshake RTT: "+h.T+"ms")),d=h;var j=o;if(d.na=Jh(d,d.L?d.ba:null,d.W),j.L){Dh(d.h,j);var re=j,Fe=d.O;Fe&&(re.H=Fe),re.D&&(Ga(re),Hi(re)),d.g=j}else Gh(d);h.i.length>0&&zi(h)}else ge[0]!="stop"&&ge[0]!="close"||xn(h,7);else h.I==3&&(ge[0]=="stop"||ge[0]=="close"?ge[0]=="stop"?xn(h,7):Ka(h):ge[0]!="noop"&&h.l&&h.l.qa(ge),h.A=0)}}fs(4)}catch{}}var Wg=class{constructor(o,B){this.g=o,this.map=B}};function mh(o){this.l=o||10,a.PerformanceNavigationTiming?(o=a.performance.getEntriesByType("navigation"),o=o.length>0&&(o[0].nextHopProtocol=="hq"||o[0].nextHopProtocol=="h2")):o=!!(a.chrome&&a.chrome.loadTimes&&a.chrome.loadTimes()&&a.chrome.loadTimes().wasFetchedViaSpdy),this.j=o?this.l:1,this.g=null,this.j>1&&(this.g=new Set),this.h=null,this.i=[]}function Eh(o){return o.h?!0:o.g?o.g.size>=o.j:!1}function _h(o){return o.h?1:o.g?o.g.size:0}function Ua(o,B){return o.h?o.h==B:o.g?o.g.has(B):!1}function qa(o,B){o.g?o.g.add(B):o.h=B}function Dh(o,B){o.h&&o.h==B?o.h=null:o.g&&o.g.has(B)&&o.g.delete(B)}mh.prototype.cancel=function(){if(this.i=yh(this),this.h)this.h.cancel(),this.h=null;else if(this.g&&this.g.size!==0){for(let o of this.g.values())o.cancel();this.g.clear()}};function yh(o){if(o.h!=null)return o.i.concat(o.h.G);if(o.g!=null&&o.g.size!==0){let B=o.i;for(let h of o.g.values())B=B.concat(h.G);return B}return R(o.i)}var wh=RegExp("^(?:([^:/?#.]+):)?(?://(?:([^\\\\/?#]*)@)?([^\\\\/?#]*?)(?::([0-9]+))?(?=[\\\\/?#]|$))?([^?#]+)?(?:\\?([^#]*))?(?:#([\\s\\S]*))?$");function Yg(o,B){if(o){o=o.split("&");for(let h=0;h<o.length;h++){let d=o[h].indexOf("="),v,N=null;d>=0?(v=o[h].substring(0,d),N=o[h].substring(d+1)):v=o[h],B(v,N?decodeURIComponent(N.replace(/\+/g," ")):"")}}}function rn(o){this.g=this.o=this.j="",this.u=null,this.m=this.h="",this.l=!1;let B;o instanceof rn?(this.l=o.l,ms(this,o.j),this.o=o.o,this.g=o.g,Es(this,o.u),this.h=o.h,ja(this,Sh(o.i)),this.m=o.m):o&&(B=String(o).match(wh))?(this.l=!1,ms(this,B[1]||"",!0),this.o=_s(B[2]||""),this.g=_s(B[3]||"",!0),Es(this,B[4]),this.h=_s(B[5]||"",!0),ja(this,B[6]||"",!0),this.m=_s(B[7]||"")):(this.l=!1,this.i=new ys(null,this.l))}rn.prototype.toString=function(){let o=[];var B=this.j;B&&o.push(Ds(B,Ih,!0),":");var h=this.g;return(h||B=="file")&&(o.push("//"),(B=this.o)&&o.push(Ds(B,Ih,!0),"@"),o.push(ps(h).replace(/%25([0-9a-fA-F]{2})/g,"%$1")),h=this.u,h!=null&&o.push(":",String(h))),(h=this.h)&&(this.g&&h.charAt(0)!="/"&&o.push("/"),o.push(Ds(h,h.charAt(0)=="/"?em:Zg,!0))),(h=this.i.toString())&&o.push("?",h),(h=this.m)&&o.push("#",Ds(h,nm)),o.join("")},rn.prototype.resolve=function(o){let B=xt(this),h=!!o.j;h?ms(B,o.j):h=!!o.o,h?B.o=o.o:h=!!o.g,h?B.g=o.g:h=o.u!=null;var d=o.h;if(h)Es(B,o.u);else if(h=!!o.h){if(d.charAt(0)!="/")if(this.g&&!this.h)d="/"+d;else{var v=B.h.lastIndexOf("/");v!=-1&&(d=B.h.slice(0,v+1)+d)}if(v=d,v==".."||v==".")d="";else if(v.indexOf("./")!=-1||v.indexOf("/.")!=-1){d=v.lastIndexOf("/",0)==0,v=v.split("/");let N=[];for(let j=0;j<v.length;){let re=v[j++];re=="."?d&&j==v.length&&N.push(""):re==".."?((N.length>1||N.length==1&&N[0]!="")&&N.pop(),d&&j==v.length&&N.push("")):(N.push(re),d=!0)}d=N.join("/")}else d=v}return h?B.h=d:h=o.i.toString()!=="",h?ja(B,Sh(o.i)):h=!!o.m,h&&(B.m=o.m),B};function xt(o){return new rn(o)}function ms(o,B,h){o.j=h?_s(B,!0):B,o.j&&(o.j=o.j.replace(/:$/,""))}function Es(o,B){if(B){if(B=Number(B),isNaN(B)||B<0)throw Error("Bad port number "+B);o.u=B}else o.u=null}function ja(o,B,h){B instanceof ys?(o.i=B,rm(o.i,o.l)):(h||(B=Ds(B,tm)),o.i=new ys(B,o.l))}function ye(o,B,h){o.i.set(B,h)}function Ui(o){return ye(o,"zx",Math.floor(Math.random()*2147483648).toString(36)+Math.abs(Math.floor(Math.random()*2147483648)^Date.now()).toString(36)),o}function _s(o,B){return o?B?decodeURI(o.replace(/%25/g,"%2525")):decodeURIComponent(o):""}function Ds(o,B,h){return typeof o=="string"?(o=encodeURI(o).replace(B,Xg),h&&(o=o.replace(/%25([0-9a-fA-F]{2})/g,"%$1")),o):null}function Xg(o){return o=o.charCodeAt(0),"%"+(o>>4&15).toString(16)+(o&15).toString(16)}var Ih=/[#\/\?@]/g,Zg=/[#\?:]/g,em=/[#\?]/g,tm=/[#\?@]/g,nm=/#/g;function ys(o,B){this.h=this.g=null,this.i=o||null,this.j=!!B}function Nn(o){o.g||(o.g=new Map,o.h=0,o.i&&Yg(o.i,function(B,h){o.add(decodeURIComponent(B.replace(/\+/g," ")),h)}))}n=ys.prototype,n.add=function(o,B){Nn(this),this.i=null,o=gr(this,o);let h=this.g.get(o);return h||this.g.set(o,h=[]),h.push(B),this.h+=1,this};function Th(o,B){Nn(o),B=gr(o,B),o.g.has(B)&&(o.i=null,o.h-=o.g.get(B).length,o.g.delete(B))}function bh(o,B){return Nn(o),B=gr(o,B),o.g.has(B)}n.forEach=function(o,B){Nn(this),this.g.forEach(function(h,d){h.forEach(function(v){o.call(B,v,d,this)},this)},this)};function Ah(o,B){Nn(o);let h=[];if(typeof B=="string")bh(o,B)&&(h=h.concat(o.g.get(gr(o,B))));else for(o=Array.from(o.g.values()),B=0;B<o.length;B++)h=h.concat(o[B]);return h}n.set=function(o,B){return Nn(this),this.i=null,o=gr(this,o),bh(this,o)&&(this.h-=this.g.get(o).length),this.g.set(o,[B]),this.h+=1,this},n.get=function(o,B){return o?(o=Ah(this,o),o.length>0?String(o[0]):B):B};function vh(o,B,h){Th(o,B),h.length>0&&(o.i=null,o.g.set(gr(o,B),R(h)),o.h+=h.length)}n.toString=function(){if(this.i)return this.i;if(!this.g)return"";let o=[],B=Array.from(this.g.keys());for(let d=0;d<B.length;d++){var h=B[d];let v=ps(h);h=Ah(this,h);for(let N=0;N<h.length;N++){let j=v;h[N]!==""&&(j+="="+ps(h[N])),o.push(j)}}return this.i=o.join("&")};function Sh(o){let B=new ys;return B.i=o.i,o.g&&(B.g=new Map(o.g),B.h=o.h),B}function gr(o,B){return B=String(B),o.j&&(B=B.toLowerCase()),B}function rm(o,B){B&&!o.j&&(Nn(o),o.i=null,o.g.forEach(function(h,d){let v=d.toLowerCase();d!=v&&(Th(this,d),vh(this,v,h))},o)),o.j=B}function sm(o,B){let h=new Cs;if(a.Image){let d=new Image;d.onload=f(sn,h,"TestLoadImage: loaded",!0,B,d),d.onerror=f(sn,h,"TestLoadImage: error",!1,B,d),d.onabort=f(sn,h,"TestLoadImage: abort",!1,B,d),d.ontimeout=f(sn,h,"TestLoadImage: timeout",!1,B,d),a.setTimeout(function(){d.ontimeout&&d.ontimeout()},1e4),d.src=o}else B(!1)}function im(o,B){let h=new Cs,d=new AbortController,v=setTimeout(()=>{d.abort(),sn(h,"TestPingServer: timeout",!1,B)},1e4);fetch(o,{signal:d.signal}).then(N=>{clearTimeout(v),N.ok?sn(h,"TestPingServer: ok",!0,B):sn(h,"TestPingServer: server error",!1,B)}).catch(()=>{clearTimeout(v),sn(h,"TestPingServer: error",!1,B)})}function sn(o,B,h,d,v){try{v&&(v.onload=null,v.onerror=null,v.onabort=null,v.ontimeout=null),d(h)}catch{}}function om(){this.g=new Ug}function qi(o){this.i=o.Sb||null,this.h=o.ab||!1}C(qi,ih),qi.prototype.g=function(){return new ji(this.i,this.h)};function ji(o,B){ze.call(this),this.H=o,this.o=B,this.m=void 0,this.status=this.readyState=0,this.responseType=this.responseText=this.response=this.statusText="",this.onreadystatechange=null,this.A=new Headers,this.h=null,this.F="GET",this.D="",this.g=!1,this.B=this.j=this.l=null,this.v=new AbortController}C(ji,ze),n=ji.prototype,n.open=function(o,B){if(this.readyState!=0)throw this.abort(),Error("Error reopening a connection");this.F=o,this.D=B,this.readyState=1,Is(this)},n.send=function(o){if(this.readyState!=1)throw this.abort(),Error("need to call open() first. ");if(this.v.signal.aborted)throw this.abort(),Error("Request was aborted.");this.g=!0;let B={headers:this.A,method:this.F,credentials:this.m,cache:void 0,signal:this.v.signal};o&&(B.body=o),(this.H||a).fetch(new Request(this.D,B)).then(this.Pa.bind(this),this.ga.bind(this))},n.abort=function(){this.response=this.responseText="",this.A=new Headers,this.status=0,this.v.abort(),this.j&&this.j.cancel("Request was aborted.").catch(()=>{}),this.readyState>=1&&this.g&&this.readyState!=4&&(this.g=!1,ws(this)),this.readyState=0},n.Pa=function(o){if(this.g&&(this.l=o,this.h||(this.status=this.l.status,this.statusText=this.l.statusText,this.h=o.headers,this.readyState=2,Is(this)),this.g&&(this.readyState=3,Is(this),this.g)))if(this.responseType==="arraybuffer")o.arrayBuffer().then(this.Na.bind(this),this.ga.bind(this));else if(typeof a.ReadableStream<"u"&&"body"in o){if(this.j=o.body.getReader(),this.o){if(this.responseType)throw Error('responseType must be empty for "streamBinaryChunks" mode responses.');this.response=[]}else this.response=this.responseText="",this.B=new TextDecoder;Rh(this)}else o.text().then(this.Oa.bind(this),this.ga.bind(this))};function Rh(o){o.j.read().then(o.Ma.bind(o)).catch(o.ga.bind(o))}n.Ma=function(o){if(this.g){if(this.o&&o.value)this.response.push(o.value);else if(!this.o){var B=o.value?o.value:new Uint8Array(0);(B=this.B.decode(B,{stream:!o.done}))&&(this.response=this.responseText+=B)}o.done?ws(this):Is(this),this.readyState==3&&Rh(this)}},n.Oa=function(o){this.g&&(this.response=this.responseText=o,ws(this))},n.Na=function(o){this.g&&(this.response=o,ws(this))},n.ga=function(){this.g&&ws(this)};function ws(o){o.readyState=4,o.l=null,o.j=null,o.B=null,Is(o)}n.setRequestHeader=function(o,B){this.A.append(o,B)},n.getResponseHeader=function(o){return this.h&&this.h.get(o.toLowerCase())||""},n.getAllResponseHeaders=function(){if(!this.h)return"";let o=[],B=this.h.entries();for(var h=B.next();!h.done;)h=h.value,o.push(h[0]+": "+h[1]),h=B.next();return o.join(`\r
+`)};function Is(o){o.onreadystatechange&&o.onreadystatechange.call(o)}Object.defineProperty(ji.prototype,"withCredentials",{get:function(){return this.m==="include"},set:function(o){this.m=o?"include":"same-origin"}});function Nh(o){let B="";return Li(o,function(h,d){B+=d,B+=":",B+=h,B+=`\r
+`}),B}function Ja(o,B,h){e:{for(d in h){var d=!1;break e}d=!0}d||(h=Nh(h),typeof o=="string"?h!=null&&ps(h):ye(o,B,h))}function Te(o){ze.call(this),this.headers=new Map,this.L=o||null,this.h=!1,this.g=null,this.D="",this.o=0,this.l="",this.j=this.B=this.v=this.A=!1,this.m=null,this.F="",this.H=!1}C(Te,ze);var am=/^https?$/i,um=["POST","PUT"];n=Te.prototype,n.Fa=function(o){this.H=o},n.ea=function(o,B,h,d){if(this.g)throw Error("[goog.net.XhrIo] Object is active with another request="+this.D+"; newUri="+o);B=B?B.toUpperCase():"GET",this.D=o,this.l="",this.o=0,this.A=!1,this.h=!0,this.g=this.L?this.L.g():hh.g(),this.g.onreadystatechange=A(l(this.Ca,this));try{this.B=!0,this.g.open(B,String(o),!0),this.B=!1}catch(N){xh(this,N);return}if(o=h||"",h=new Map(this.headers),d)if(Object.getPrototypeOf(d)===Object.prototype)for(var v in d)h.set(v,d[v]);else if(typeof d.keys=="function"&&typeof d.get=="function")for(let N of d.keys())h.set(N,d.get(N));else throw Error("Unknown input type for opt_headers: "+String(d));d=Array.from(h.keys()).find(N=>N.toLowerCase()=="content-type"),v=a.FormData&&o instanceof a.FormData,!(Array.prototype.indexOf.call(um,B,void 0)>=0)||d||v||h.set("Content-Type","application/x-www-form-urlencoded;charset=utf-8");for(let[N,j]of h)this.g.setRequestHeader(N,j);this.F&&(this.g.responseType=this.F),"withCredentials"in this.g&&this.g.withCredentials!==this.H&&(this.g.withCredentials=this.H);try{this.m&&(clearTimeout(this.m),this.m=null),this.v=!0,this.g.send(o),this.v=!1}catch(N){xh(this,N)}};function xh(o,B){o.h=!1,o.g&&(o.j=!0,o.g.abort(),o.j=!1),o.l=B,o.o=5,Oh(o),Ji(o)}function Oh(o){o.A||(o.A=!0,Ze(o,"complete"),Ze(o,"error"))}n.abort=function(o){this.g&&this.h&&(this.h=!1,this.j=!0,this.g.abort(),this.j=!1,this.o=o||7,Ze(this,"complete"),Ze(this,"abort"),Ji(this))},n.N=function(){this.g&&(this.h&&(this.h=!1,this.j=!0,this.g.abort(),this.j=!1),Ji(this,!0)),Te.Z.N.call(this)},n.Ca=function(){this.u||(this.B||this.v||this.j?Ph(this):this.Xa())},n.Xa=function(){Ph(this)};function Ph(o){if(o.h&&typeof i<"u"){if(o.v&&on(o)==4)setTimeout(o.Ca.bind(o),0);else if(Ze(o,"readystatechange"),on(o)==4){o.h=!1;try{let N=o.ca();e:switch(N){case 200:case 201:case 202:case 204:case 206:case 304:case 1223:var B=!0;break e;default:B=!1}var h;if(!(h=B)){var d;if(d=N===0){let j=String(o.D).match(wh)[1]||null;!j&&a.self&&a.self.location&&(j=a.self.location.protocol.slice(0,-1)),d=!am.test(j?j.toLowerCase():"")}h=d}if(h)Ze(o,"complete"),Ze(o,"success");else{o.o=6;try{var v=on(o)>2?o.g.statusText:""}catch{v=""}o.l=v+" ["+o.ca()+"]",Oh(o)}}finally{Ji(o)}}}}function Ji(o,B){if(o.g){o.m&&(clearTimeout(o.m),o.m=null);let h=o.g;o.g=null,B||Ze(o,"ready");try{h.onreadystatechange=null}catch{}}}n.isActive=function(){return!!this.g};function on(o){return o.g?o.g.readyState:0}n.ca=function(){try{return on(this)>2?this.g.status:-1}catch{return-1}},n.la=function(){try{return this.g?this.g.responseText:""}catch{return""}},n.La=function(o){if(this.g){var B=this.g.responseText;return o&&B.indexOf(o)==0&&(B=B.substring(o.length)),Hg(B)}};function Fh(o){try{if(!o.g)return null;if("response"in o.g)return o.g.response;switch(o.F){case"":case"text":return o.g.responseText;case"arraybuffer":if("mozResponseArrayBuffer"in o.g)return o.g.mozResponseArrayBuffer}return null}catch{return null}}function cm(o){let B={};o=(o.g&&on(o)>=2&&o.g.getAllResponseHeaders()||"").split(`\r
+`);for(let d=0;d<o.length;d++){if(E(o[d]))continue;var h=zg(o[d]);let v=h[0];if(h=h[1],typeof h!="string")continue;h=h.trim();let N=B[v]||[];B[v]=N,N.push(h)}Fg(B,function(d){return d.join(", ")})}n.ya=function(){return this.o},n.Ha=function(){return typeof this.l=="string"?this.l:String(this.l)};function Ts(o,B,h){return h&&h.internalChannelParams&&h.internalChannelParams[o]||B}function Lh(o){this.za=0,this.i=[],this.j=new Cs,this.ba=this.na=this.J=this.W=this.g=this.wa=this.G=this.H=this.u=this.U=this.o=null,this.Ya=this.V=0,this.Sa=Ts("failFast",!1,o),this.F=this.C=this.v=this.m=this.l=null,this.X=!0,this.xa=this.K=-1,this.Y=this.A=this.D=0,this.Qa=Ts("baseRetryDelayMs",5e3,o),this.Za=Ts("retryDelaySeedMs",1e4,o),this.Ta=Ts("forwardChannelMaxRetries",2,o),this.va=Ts("forwardChannelRequestTimeoutMs",2e4,o),this.ma=o&&o.xmlHttpFactory||void 0,this.Ua=o&&o.Rb||void 0,this.Aa=o&&o.useFetchStreams||!1,this.O=void 0,this.L=o&&o.supportsCrossDomainXhr||!1,this.M="",this.h=new mh(o&&o.concurrentRequestLimit),this.Ba=new om,this.S=o&&o.fastHandshake||!1,this.R=o&&o.encodeInitMessageHeaders||!1,this.S&&this.R&&(this.R=!1),this.Ra=o&&o.Pb||!1,o&&o.ua&&this.j.ua(),o&&o.forceLongPolling&&(this.X=!1),this.aa=!this.S&&this.X&&o&&o.detectBufferingProxy||!1,this.ia=void 0,o&&o.longPollingTimeout&&o.longPollingTimeout>0&&(this.ia=o.longPollingTimeout),this.ta=void 0,this.T=0,this.P=!1,this.ja=this.B=null}n=Lh.prototype,n.ka=8,n.I=1,n.connect=function(o,B,h,d){et(0),this.W=o,this.H=B||{},h&&d!==void 0&&(this.H.OSID=h,this.H.OAID=d),this.F=this.X,this.J=Jh(this,null,this.W),zi(this)};function Ka(o){if(Vh(o),o.I==3){var B=o.V++,h=xt(o.J);if(ye(h,"SID",o.M),ye(h,"RID",B),ye(h,"TYPE","terminate"),bs(o,h),B=new nn(o,o.j,B),B.M=2,B.A=Ui(xt(h)),h=!1,a.navigator&&a.navigator.sendBeacon)try{h=a.navigator.sendBeacon(B.A.toString(),"")}catch{}!h&&a.Image&&(new Image().src=B.A,h=!0),h||(B.g=Kh(B.j,null),B.g.ea(B.A)),B.F=Date.now(),Hi(B)}jh(o)}function Ki(o){o.g&&(Qa(o),o.g.cancel(),o.g=null)}function Vh(o){Ki(o),o.v&&(a.clearTimeout(o.v),o.v=null),Qi(o),o.h.cancel(),o.m&&(typeof o.m=="number"&&a.clearTimeout(o.m),o.m=null)}function zi(o){if(!Eh(o.h)&&!o.m){o.m=!0;var B=o.Ea;Ne||m(),_e||(Ne(),_e=!0),I.add(B,o),o.D=0}}function Bm(o,B){return _h(o.h)>=o.h.j-(o.m?1:0)?!1:o.m?(o.i=B.G.concat(o.i),!0):o.I==1||o.I==2||o.D>=(o.Sa?0:o.Ta)?!1:(o.m=ds(l(o.Ea,o,B),qh(o,o.D)),o.D++,!0)}n.Ea=function(o){if(this.m)if(this.m=null,this.I==1){if(!o){this.V=Math.floor(Math.random()*1e5),o=this.V++;let v=new nn(this,this.j,o),N=this.o;if(this.U&&(N?(N=$l(N),Yl(N,this.U)):N=this.U),this.u!==null||this.R||(v.J=N,N=null),this.S)e:{for(var B=0,h=0;h<this.i.length;h++){t:{var d=this.i[h];if("__data__"in d.map&&(d=d.map.__data__,typeof d=="string")){d=d.length;break t}d=void 0}if(d===void 0)break;if(B+=d,B>4096){B=h;break e}if(B===4096||h===this.i.length-1){B=h+1;break e}}B=1e3}else B=1e3;B=Mh(this,v,B),h=xt(this.J),ye(h,"RID",o),ye(h,"CVER",22),this.G&&ye(h,"X-HTTP-Session-Id",this.G),bs(this,h),N&&(this.R?B="headers="+ps(Nh(N))+"&"+B:this.u&&Ja(h,this.u,N)),qa(this.h,v),this.Ra&&ye(h,"TYPE","init"),this.S?(ye(h,"$req",B),ye(h,"SID","null"),v.U=!0,Ma(v,h,null)):Ma(v,h,B),this.I=2}}else this.I==3&&(o?kh(this,o):this.i.length==0||Eh(this.h)||kh(this))};function kh(o,B){var h;B?h=B.l:h=o.V++;let d=xt(o.J);ye(d,"SID",o.M),ye(d,"RID",h),ye(d,"AID",o.K),bs(o,d),o.u&&o.o&&Ja(d,o.u,o.o),h=new nn(o,o.j,h,o.D+1),o.u===null&&(h.J=o.o),B&&(o.i=B.G.concat(o.i)),B=Mh(o,h,1e3),h.H=Math.round(o.va*.5)+Math.round(o.va*.5*Math.random()),qa(o.h,h),Ma(h,d,B)}function bs(o,B){o.H&&Li(o.H,function(h,d){ye(B,d,h)}),o.l&&Li({},function(h,d){ye(B,d,h)})}function Mh(o,B,h){h=Math.min(o.i.length,h);let d=o.l?l(o.l.Ka,o.l,o):null;e:{var v=o.i;let re=-1;for(;;){let Fe=["count="+h];re==-1?h>0?(re=v[0].g,Fe.push("ofs="+re)):re=0:Fe.push("ofs="+re);let ge=!0;for(let ke=0;ke<h;ke++){var N=v[ke].g;let Ot=v[ke].map;if(N-=re,N<0)re=Math.max(0,v[ke].g-100),ge=!1;else try{N="req"+N+"_"||"";try{var j=Ot instanceof Map?Ot:Object.entries(Ot);for(let[On,an]of j){let un=an;u(an)&&(un=Pa(an)),Fe.push(N+On+"="+encodeURIComponent(un))}}catch(On){throw Fe.push(N+"type="+encodeURIComponent("_badmap")),On}}catch{d&&d(Ot)}}if(ge){j=Fe.join("&");break e}}j=void 0}return o=o.i.splice(0,h),B.G=o,j}function Gh(o){if(!o.g&&!o.v){o.Y=1;var B=o.Da;Ne||m(),_e||(Ne(),_e=!0),I.add(B,o),o.A=0}}function za(o){return o.g||o.v||o.A>=3?!1:(o.Y++,o.v=ds(l(o.Da,o),qh(o,o.A)),o.A++,!0)}n.Da=function(){if(this.v=null,Hh(this),this.aa&&!(this.P||this.g==null||this.T<=0)){var o=4*this.T;this.j.info("BP detection timer enabled: "+o),this.B=ds(l(this.Wa,this),o)}},n.Wa=function(){this.B&&(this.B=null,this.j.info("BP detection timeout reached."),this.j.info("Buffering proxy detected and switch to long-polling!"),this.F=!1,this.P=!0,et(10),Ki(this),Hh(this))};function Qa(o){o.B!=null&&(a.clearTimeout(o.B),o.B=null)}function Hh(o){o.g=new nn(o,o.j,"rpc",o.Y),o.u===null&&(o.g.J=o.o),o.g.P=0;var B=xt(o.na);ye(B,"RID","rpc"),ye(B,"SID",o.M),ye(B,"AID",o.K),ye(B,"CI",o.F?"0":"1"),!o.F&&o.ia&&ye(B,"TO",o.ia),ye(B,"TYPE","xmlhttp"),bs(o,B),o.u&&o.o&&Ja(B,o.u,o.o),o.O&&(o.g.H=o.O);var h=o.g;o=o.ba,h.M=1,h.A=Ui(xt(B)),h.u=null,h.R=!0,Ch(h,o)}n.Va=function(){this.C!=null&&(this.C=null,Ki(this),za(this),et(19))};function Qi(o){o.C!=null&&(a.clearTimeout(o.C),o.C=null)}function Uh(o,B){var h=null;if(o.g==B){Qi(o),Qa(o),o.g=null;var d=2}else if(Ua(o.h,B))h=B.G,Dh(o.h,B),d=1;else return;if(o.I!=0){if(B.o)if(d==1){h=B.u?B.u.length:0,B=Date.now()-B.F;var v=o.D;d=Mi(),Ze(d,new Bh(d,h)),zi(o)}else Gh(o);else if(v=B.m,v==3||v==0&&B.X>0||!(d==1&&Bm(o,B)||d==2&&za(o)))switch(h&&h.length>0&&(B=o.h,B.i=B.i.concat(h)),v){case 1:xn(o,5);break;case 4:xn(o,10);break;case 3:xn(o,6);break;default:xn(o,2)}}}function qh(o,B){let h=o.Qa+Math.floor(Math.random()*o.Za);return o.isActive()||(h*=2),h*B}function xn(o,B){if(o.j.info("Error code "+B),B==2){var h=l(o.bb,o),d=o.Ua;let v=!d;d=new rn(d||"//www.google.com/images/cleardot.gif"),a.location&&a.location.protocol=="http"||ms(d,"https"),Ui(d),v?sm(d.toString(),h):im(d.toString(),h)}else et(2);o.I=0,o.l&&o.l.pa(B),jh(o),Vh(o)}n.bb=function(o){o?(this.j.info("Successfully pinged google.com"),et(2)):(this.j.info("Failed to ping google.com"),et(1))};function jh(o){if(o.I=0,o.ja=[],o.l){let B=yh(o.h);(B.length!=0||o.i.length!=0)&&(_(o.ja,B),_(o.ja,o.i),o.h.i.length=0,R(o.i),o.i.length=0),o.l.oa()}}function Jh(o,B,h){var d=h instanceof rn?xt(h):new rn(h);if(d.g!="")B&&(d.g=B+"."+d.g),Es(d,d.u);else{var v=a.location;d=v.protocol,B=B?B+"."+v.hostname:v.hostname,v=+v.port;let N=new rn(null);d&&ms(N,d),B&&(N.g=B),v&&Es(N,v),h&&(N.h=h),d=N}return h=o.G,B=o.wa,h&&B&&ye(d,h,B),ye(d,"VER",o.ka),bs(o,d),d}function Kh(o,B,h){if(B&&!o.L)throw Error("Can't create secondary domain capable XhrIo object.");return B=o.Aa&&!o.ma?new Te(new qi({ab:h})):new Te(o.ma),B.Fa(o.L),B}n.isActive=function(){return!!this.l&&this.l.isActive(this)};function zh(){}n=zh.prototype,n.ra=function(){},n.qa=function(){},n.pa=function(){},n.oa=function(){},n.isActive=function(){return!0},n.Ka=function(){};function $i(){}$i.prototype.g=function(o,B){return new ht(o,B)};function ht(o,B){ze.call(this),this.g=new Lh(B),this.l=o,this.h=B&&B.messageUrlParams||null,o=B&&B.messageHeaders||null,B&&B.clientProtocolHeaderRequired&&(o?o["X-Client-Protocol"]="webchannel":o={"X-Client-Protocol":"webchannel"}),this.g.o=o,o=B&&B.initMessageHeaders||null,B&&B.messageContentType&&(o?o["X-WebChannel-Content-Type"]=B.messageContentType:o={"X-WebChannel-Content-Type":B.messageContentType}),B&&B.sa&&(o?o["X-WebChannel-Client-Profile"]=B.sa:o={"X-WebChannel-Client-Profile":B.sa}),this.g.U=o,(o=B&&B.Qb)&&!E(o)&&(this.g.u=o),this.A=B&&B.supportsCrossDomainXhr||!1,this.v=B&&B.sendRawJson||!1,(B=B&&B.httpSessionIdParam)&&!E(B)&&(this.g.G=B,o=this.h,o!==null&&B in o&&(o=this.h,B in o&&delete o[B])),this.j=new mr(this)}C(ht,ze),ht.prototype.m=function(){this.g.l=this.j,this.A&&(this.g.L=!0),this.g.connect(this.l,this.h||void 0)},ht.prototype.close=function(){Ka(this.g)},ht.prototype.o=function(o){var B=this.g;if(typeof o=="string"){var h={};h.__data__=o,o=h}else this.v&&(h={},h.__data__=Pa(o),o=h);B.i.push(new Wg(B.Ya++,o)),B.I==3&&zi(B)},ht.prototype.N=function(){this.g.l=null,delete this.j,Ka(this.g),delete this.g,ht.Z.N.call(this)};function Qh(o){Fa.call(this),o.__headers__&&(this.headers=o.__headers__,this.statusCode=o.__status__,delete o.__headers__,delete o.__status__);var B=o.__sm__;if(B){e:{for(let h in B){o=h;break e}o=void 0}(this.i=o)&&(o=this.i,B=B!==null&&o in B?B[o]:void 0),this.data=B}else this.data=o}C(Qh,Fa);function $h(){La.call(this),this.status=1}C($h,La);function mr(o){this.g=o}C(mr,zh),mr.prototype.ra=function(){Ze(this.g,"a")},mr.prototype.qa=function(o){Ze(this.g,new Qh(o))},mr.prototype.pa=function(o){Ze(this.g,new $h)},mr.prototype.oa=function(){Ze(this.g,"b")},$i.prototype.createWebChannel=$i.prototype.g,ht.prototype.send=ht.prototype.o,ht.prototype.open=ht.prototype.m,ht.prototype.close=ht.prototype.close,Lu=zt.createWebChannelTransport=function(){return new $i},Fu=zt.getStatEventTarget=function(){return Mi()},Pu=zt.Event=Sn,oo=zt.Stat={jb:0,mb:1,nb:2,Hb:3,Mb:4,Jb:5,Kb:6,Ib:7,Gb:8,Lb:9,PROXY:10,NOPROXY:11,Eb:12,Ab:13,Bb:14,zb:15,Cb:16,Db:17,fb:18,eb:19,gb:20},Gi.NO_ERROR=0,Gi.TIMEOUT=8,Gi.HTTP_ERROR=6,Fs=zt.ErrorCode=Gi,lh.COMPLETE="complete",Ou=zt.EventType=lh,oh.EventType=hs,hs.OPEN="a",hs.CLOSE="b",hs.ERROR="c",hs.MESSAGE="d",ze.prototype.listen=ze.prototype.J,Tr=zt.WebChannel=oh,cD=zt.FetchXmlHttpFactory=qi,Te.prototype.listenOnce=Te.prototype.K,Te.prototype.getLastError=Te.prototype.Ha,Te.prototype.getLastErrorCode=Te.prototype.ya,Te.prototype.getStatus=Te.prototype.ca,Te.prototype.getResponseJson=Te.prototype.La,Te.prototype.getResponseText=Te.prototype.la,Te.prototype.send=Te.prototype.ea,Te.prototype.setWithCredentials=Te.prototype.Fa,xu=zt.XhrIo=Te}).apply(typeof io<"u"?io:typeof self<"u"?self:typeof window<"u"?window:{});var Ee,P=(Ee=class{},V(Ee,"FOLD_CASE",1),V(Ee,"LITERAL",2),V(Ee,"CLASS_NL",4),V(Ee,"DOT_NL",8),V(Ee,"ONE_LINE",16),V(Ee,"NON_GREEDY",32),V(Ee,"PERL_X",64),V(Ee,"UNICODE_GROUPS",128),V(Ee,"WAS_DOLLAR",256),V(Ee,"LOOKBEHIND",512),V(Ee,"MATCH_NL",Ee.CLASS_NL|Ee.DOT_NL),V(Ee,"PERL",Ee.CLASS_NL|Ee.ONE_LINE|Ee.PERL_X|Ee.UNICODE_GROUPS),V(Ee,"POSIX",0),V(Ee,"UNANCHORED",0),V(Ee,"ANCHOR_START",1),V(Ee,"ANCHOR_BOTH",2),Ee),qe={CASE_INSENSITIVE:1,DOTALL:2,MULTILINE:4,DISABLE_UNICODE_GROUPS:8,LONGEST_MATCH:16,LOOKBEHINDS:512},Ms=128,Uu=new Int32Array(Ms),qu=new Int32Array(Ms),ao=65535;for(let n=0;n<Ms;n++)n>=97&&n<=122?Uu[n]=n-32:Uu[n]=n,n>=65&&n<=90?qu[n]=n+32:qu[n]=n;var Hu,F=(Hu=class{static toUpperCase(n){if(n<Ms)return Uu[n];let e=String.fromCodePoint(n).toUpperCase(),t=e.codePointAt(0)>ao?2:1;if(e.length>t)return n;let r=String.fromCodePoint(e.codePointAt(0)).toLowerCase(),s=r.codePointAt(0)>ao?2:1;return r.length>s||r.codePointAt(0)!==n?n:e.codePointAt(0)}static toLowerCase(n){if(n<Ms)return qu[n];let e=String.fromCodePoint(n).toLowerCase(),t=e.codePointAt(0)>ao?2:1;if(e.length>t)return n;let r=String.fromCodePoint(e.codePointAt(0)).toUpperCase(),s=r.codePointAt(0)>ao?2:1;return r.length>s||r.codePointAt(0)!==n?n:e.codePointAt(0)}},V(Hu,"CODES",Object.freeze({"\x07":7,"\b":8,"	":9,"\n":10,"\v":11,"\f":12,"\r":13," ":32,'"':34,$:36,"&":38,"'":39,"(":40,")":41,"*":42,"+":43,"-":45,".":46,0:48,1:49,2:50,3:51,4:52,5:53,6:54,7:55,8:56,9:57,":":58,"<":60,">":62,"?":63,A:65,B:66,C:67,F:70,P:80,Q:81,U:85,Z:90,"[":91,"\\":92,"]":93,"^":94,_:95,"`":96,a:97,b:98,f:102,i:105,m:109,n:110,r:114,s:115,t:116,v:118,x:120,z:122,"{":123,"|":124,"}":125})),Hu),p=class{constructor(n,e=!1){this.data=n,this.isStride1=e,this.SIZE=e?2:3}getLo(n){return this.data[n*this.SIZE]}getHi(n){return this.data[n*this.SIZE+1]}getStride(n){return this.isStride1?1:this.data[n*this.SIZE+2]}get length(){return this.data.length/this.SIZE}},BD="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-",Xd=new Uint8Array(256);for(let n=0;n<64;n++)Xd[BD.charCodeAt(n)]=n;var Zd=n=>{let e=[],t=0,r=0;for(let s=0;s<n.length;s++){let i=Xd[n.charCodeAt(s)];t|=(i&31)<<r,i&32?r+=5:(e.push(t),t=0,r=0)}return e},g=(n,e)=>{let t=Zd(n),r=e?t.length/2:t.length/3,s=new Uint32Array(r*3),i=0,a=0;for(let u=0;u<r;u++)i+=t[a++],s[u*3]=i,i+=t[a++],s[u*3+1]=i,s[u*3+2]=e?1:t[a++];return s},lD=n=>{let e=Zd(n),t=new Map,r=0;for(let s=0;s<e.length;s+=2){r+=e[s];let i=e[s+1],a=i>>>1^-(i&1);t.set(r,r+a)}return t},uo=class{constructor(n){this.initializer=n,this.cache=new Map}has(n){return Object.hasOwn(this.initializer,n)}get(n){if(this.cache.has(n))return this.cache.get(n);let e=this.has(n)?this.initializer[n]():null;return this.cache.set(n,e),e}},cn,ft=(cn=class{static get CASE_ORBIT(){return this._CASE_ORBIT||(this._CASE_ORBIT=lD("rCgCIgCY+rQI4QiCuuBLgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCCgCBgCBgCBgCBgCBgCBgCB+7OB-BB-BB-BB-BB-BBskQB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BC-BB-BB-BB-BB-BB-BB-BByHBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBDCBBBCBBBCBBCCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBCCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBxHBCBBBCBBBCBBB3SBmMBkNBCBBBCBBB8MBCBBB6MB6MBCBBC+EB0MB2MBCBBB6MB+MBiGBmNBiNBCBBBmKBikzCBmNBqNBkIBsNBCBBBCBBBCBBB0NBCBBB0NDCBBB0NBCBBByNByNBCBBBCBBB2NBCBBDCBBCwDFCBCBDBCBCBDBCBCBDBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBB9EBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBCCBCBDBCBBBhGBvDBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBjICCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBH2iVBCBBBlKBwiVB+jVB+jVBCBBBlMBqEBuEBCBBBCBBBCBBBCBBBCBBB+hVB4hVB8hVBjNB7MC5MB5MCzMC1MB+0yCE5MB20yCC9MBu2yCBwyyCBo0yCChNBlNBo0yCBu-UBi0yCDlNC6-UBpNDrNIu+UDzNCm0yCBzNE0yyCBzNBpEBxNBxNBtEG1NLqxyCBkxyCnFoFrBCBBBCBBDCBBEkIBkIBkICoHHsCCqCBqCBqCCgEC+DB+DBmkOBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCC+BBgCBgCBgCBgCBgCBgCBgCBgCBrCBpCBpCBpCBmjOB-BB8BB-BB-BBgEB-BB-BByBBqgOBsDB-BBtwBB-BB-BB-BBsBBgDBCB-BB-BB-BBeB-BB-BB61OB-BB-BB-DB9DB9DBQB7DBmCE9CBrDBPBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBrFB-EBOBnHB3FB-FCCBBBNBCBBCjIBjIBjIBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgFBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCB-BB-BB8kMB-BB6kMB-BB-BB-BB-BB-BB-BB-BB-BB-BBokMB-BB-BBkkMBkkMB-BB-BB-BB-BB-BB-BB-BB4jMB-BB-BB-BB-BB-BB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EB-EBCBBBCBoiMBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBJCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBeBCBBBCBBBCBBBCBBBCBBBCBBBCBBBdBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBCgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDL-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-C64CgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOBgmOCgmOGgmODg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FBg8FDg8FBg8FBg8FhVg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBg9rCBQBQBQBQBQBQDPBPBPBPBPBPjkC7mMB5mMBnmMBjmMBCBlmMB3lMBpiMBk8kCBCBBG-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FB-7FD-7FB-7FB-7F6FoglCEsuHRwjlCyDCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCB0DBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBG1DD97OCCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPBQBQBQBQBQBQDPBPBPBPBPBPDQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPBQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPBQBQBQBQBQBQDPBPBPBPBPBPEQCQCQCQCPCPCPCPBQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPB0EB0EBsFBsFBsFBsFBoGBoGBgIBgIBgHBgHB8HB8HDQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPBQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPBQBQBQBQBQBQBQBQBPBPBPBPBPBPBPBPBQBQCSFPBPBzEBzEBRCxnOFSFrFBrFBrFBrFBREQBQClkOFPBPBnGBnGFQBQCljOCODPBPB-GB-GBNHSF-HB-HB7HB7HBRqJ53OE9tQBrmQH4Bc3BSgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBgBBfBfBfBfBfBfBfBfBfBfBfBfBfBfBfBfECBByZ0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BB0BBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzBBzB34BgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDBgDB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CB-CBCBBBt-UBruHBt+UB1iVBviVBCBBBCBBBCBBB3hVB5-UB9hVB7hVCCBBCCBBI9jVB9jVBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBICBBBCBBECBBN-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOB-lOC-lOG-lOzoeCBBBCBBBCBBBCBBBCBBBCBl8kCBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBTCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBnECBBBCBBBCBBBCBBBCBBBCBBBCBBDCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBKCBBBCBBBnglCBCBBBCBBBCBBBCBBBCBBECBBBvyyCDCBBBCBBBgDCCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBn0yCB90yCB10yCBh0yCBn0yCCjxyCBzyyCBpxyCBg6BBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBB-CBl0yCBvjlCBCBBBCBBBt2yCBCBBBCBBBCBBBCBBBCBBBCBBBCBBBCBBBhkzCZCBB9a-5Bd-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCB-8rCm6TCBB7gBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCH-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BmlBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvChDwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCBwCFvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvCBvC1DuCBuCBuCBuCBuCBuCBuCBuCBuCBuCBuCCuCBuCBuCBuCBuCBuCBuCBuCBuCBuCBuCBuCBuCBuCBuCCuCBuCBuCBuCBuCBuCBuCCuCBuCCtCBtCBtCBtCBtCBtCBtCBtCBtCBtCBtCCtCBtCBtCBtCBtCBtCBtCBtCBtCBtCBtCBtCBtCBtCBtCCtCBtCBtCBtCBtCBtCBtCCtCBtCk2BgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEBgEO-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-DB-D+CgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCL-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-B74CgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BhrVgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCBgCB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BB-BhB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BB2BD1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BB1BtxekCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBkCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjCBjC")),this._CASE_ORBIT}static get Print(){return this._Print||(this._Print=new p(g("hB9CBjBLBCpWBDFBFGBCCCBSBCsMBClBBDxBBDCBC2BBJaBFFBSVBC-FBCvBBD6BBDkDBP6BBDwBBDOBCbBDCCBJBGfBIqCBCgFBCHBDBBDVBCGBCEEBCBDIBDBBDDBJFFBCCBDBDYBDCBCFBFBBDVBCGBCBBCBBCBBDCCBDBFBBDCBEIIBCBCIIBPBLCBCIBCCBCVBCGBCBBCEBDJBCCBCCBDQQBCBDLBIGBCCBCHBDBBDVBCGBCBBCEBDIBDBBDCBICBFBBCEBDRBLBBCFBECBCDBEBBCCCBEEBEEBBBELBFEBECBCDBDHHPUBGMBCCBCWBCPBDIBCCBCDBIBBCCBCBBDDBDJBIVBCCBCWBCJBCEBDIBCCBCDBIBBGCBCDBDJBCCBNMBCCBCyBBCCBCFBFPBDZBCCBCRBEXBCIBCDDBFBEFFBEBCCCBGBHJBDCBN5BBFcBmBBBCCCBDBCXBCCCBVBDEBCCCBFBCJBDDBhBnCBCjBBFmBBCjBBCOBCMBmBlGBCGGD4LBCDBDGBCCCBCBDoBBCDBDgBBCDBDGBCCCBCBDOBC4BBCDBDiCBDfBEZBH1CBDFBD-TBCbBE4CBIVBKXBKTBNMBCCBCBBN9CBDJBHJBHNBCKBH4CBIqBBGlCBLeBCLBFLBFEEBoBBDEBMrBBFZBHKBE9BBDgCBCcBDKBHJBHNBDtBBDLBVsCBClFBJ7BBEOBE9BBGqBBDKBJqBBG1QBDFBDlBBDFBDHBCGCBdBD0BBCOBCNBDFBCSBDCBCIBSXBJuBBSBBDaBCMBEhBBPgBBQrEBF5UBXKBWz4BBD9LBGsBBCGGD3BBIBBPXBKGBCGBCGBCGBCGBCGBCGBCGBC9DBjBZBC4CBN1GBbPBC+BBC1CBDmDBGqBBC9CBC1CBKvBBCszcBE2BBK7KBV3FBJ8GBV7BBEJBH3BBJlCBJLBHzDBMdBEtCBCKBFgBBC2BBKNBDJBDmDBZbBLFBDFBDFBKGBCGBC7BBF9DBDJBHj9KBNWBFwBBloItLBDpDBnBGBNEBGZBCEBCCCBCCBCCBoUBhBpBBHyBBCSBCDBFEBCmEBF9FBEFBDFBDFBDCBEGBCGBOBBDLBCZBCSBCBBCOBDNBjB6DBGCBFsBBE3CBCMBEwBwBBsBBjEcBEwBBQbBFjBBKdBGqBBGdBCkBBFNBrB9EBDJBHjBBFjBBFnBBJzBBMLBCOBCGBCBBCKBCOBCGBCBBEzBBN2JBKVBLHBZFBCpBBCIBmCFBDCCBqBBCBBEDDBVBCnCBJIBxBSBCBBGgBBEaBGaBnB3BBFTBDxBBCBBGHBCCBCcBDCBFJBIIBI-BBhBmBBFLBK1BBEcBDaBGZBIDBNGBxCoCB4ByBBOyBBItBBJJBHlBBEcBJBBxGeBCpBBCCBDBBRFBJIBiBtBBJpBBXZBnBbBVWBKtCBFjBBK9BBCEBOYBIJBH0BBCRBJmBBK-CBCTBMRBCuBB-BGBCCCBCBCOBCKBH6BBGJBHDBCHBDBBDVBCGBCBBCEBCJBDBBDCBDHHGGBDGBEEBMJBCDDClBBCJBCDDCDBCJBCBBJBBe7CBCEBfnCBJJBnF1BBDlBBjBkCBMJBHMBU5BBHJBHTBdaBDOBFWB6F7BBlDyCBNHBDDDBGBCBBCdBCBBDLBKJBnCHBDtBBDKBcnCBJyCBOoCBIJB3CHB5ChBBPJBHIBCsBBCNBLcBEfBDVBCNBqCGBCBBCrBBECCBCCBHBJJBHFBCBBCkBBCBBCFBIJBHrBBFJB3HYBIQBCoBBEcB2CQQBwBBO6cBnDuDBCEBMjGBtyCiDBOvhBBRVBL68DBGmSB61G5BBn2B4RBIeBCJBFwCBCJBHdBDFBLlCBLJBCGBCUBGSBxN5BBnG6CBGYBDYBtBqCBF4BBIQBhCEBMGBK1mHBqBfBiDyDB+vIDBCGBCBBCiJBQeeBBBDPPBCBJrMBloCqDBGMBEIBIJBDDBh7D8HBEzNBHWBQQBQtBBDWBKzDB9B1HBLmBBDpCBJvDBWlCB7DTBNTBN2CBKYBoE0CBCmCBCBBDDDBDDBCBCLBCCCBFBCgCBCDBDHBCGBCbBCDBCEBCEEBFBCzKBDjJBD9VBQEBCOBxiBeBHFB2GGBCQBDGBCBBCEBG9BBiBxDxDBrBBENBDJBFBBhKeBS5BBGxOxOBoBB3GqBBFhGhGBdBCVBJBBhHGBCDBCBBCOBCkGBDPBqBrCBFJBFBByYjCBtC8BBjGDBCaBCBBCDDCJBCDBCCCHFFCECBBBCBBCDDCICBCCDDBCGBCDBCDBCCCBIBCQBGCBCEBCQB1BBBvIrBBFjDBNOBDOBCOBCkBBLtFB5BcBOrBBFIBIBBPFB7E4eBEQBEMBE5GBHLBFQQBKBF3BBJJBHnBBJdBDLBFBBPIBoB3KBJNBDMBEKBE4BBCFFBOBDLBFJBIyEBCmDBmgB-2pBBhB9oEBDt0FBDwpHBQtTBjtC9QBjvBq6EBGppIBnkzVvHB",!1))),this._Print}},V(cn,"_CASE_ORBIT",null),V(cn,"_Print",null),V(cn,"CATEGORIES",new uo({C:()=>new p(g("AfBgDgBBOrWrWBHHBCBICCVuMuMnBBBzBBBE4B4BBGBcDBHQBXhGhGxBBB8BBBmDNB8BBByBBBQddBCCMEBhBGBsCiFiFJBBDBBXIICCBFBBKBBDBBFHBCDBDGGBaaBEEHDBDBBXIIDGDBCCGDBDBBECBCGBFCCBFBSJBEKKEXXIDDGBBLIEBCCBNBFBBNGBIEEJBBDBBXIIDGGBKKBDDBEEBFBEDBDGGBTTBIBDHHBBBEFFBBBDCCDCBDCBECBNDBGCBEFFBCCBEBCNBWEBOEEYRRBKKEFFBFBDEEDBBFBBLGBXEEYLLGBBKEEFGBDEBEFFBLLELBOEE0BEEHDBRBBbEETCBZKKCBBICBCDBHCCJFBLBBELB7BDBekBBDCCGZZCYYBGGCIILBBFfBpClBlBBCBoBlBlBQOOBjBBnGCCBDBCBB6LFFBIICFFBqBqBFBBiBFFBIICFFBQQ6BFFBkCkCBhBhBBBBbFB3CBBHBB+UCB6CGBXIBZIBVLBOEEDLB-CBBLFBLFBPMMBEB6CGBsBEBnCJBgBNNBCBNDBCCBrBBBGKBtBDBbFBMCB-BBBiCeeBMMBEBLFBPBBvBBBNTBuCnFnFBGB9BCBQCB-BEBsBBBMHBsBEB3QBBHBBnBBBHBBJGCgBBB2BQQPBBHUUBEEKMMBDBbEByBPBDBBcOOBBBjBNBiBOBtEDB7UVBMUB14BBB-LEBuBCCBDBCBB5BGBDNBZIBI4BI-DhBBb6C6CBKB3GZBxC3C3CBoDoDBDBsB-C-C3CIBxBuzcuzcBBB4BIB9KTB5FHB+GTB9BCBLFB5BHBnCHBNFB1DKBfCBvCMMBCBiB4B4BBHBPBBLBBoDXBdJBHBBHBBHIBIII9BDB-DBBLFBl9KLBYDByBjoIBvLBBrDlBBILBGEBbGGCGDrUfBrBFB0BUUFDBGoEoEBCB-FCBHBBHBBHBBECBIIIBLBDBBNbbUDDQBBPhBB8DEBEDBuBCB5COOBBBCuBBvBhEBeCByBOBdDBlBIBfEBsBEBfmBmBBCBPpBB-EBBLFBlBDBlBDBpBHB1BKBNQQIDDMQQIDDBBB1BLB4JIBXJBJXBHrBrBKkCBHBBCtBtBDCBCBBYpCpCBGBKvBBUDDBDBiBCBcEBclBB5BDBVBBzBDDBDBJEEeBBEDBLGBKGBhCfBoBDBNIB3BCBeBBcEBbGBFLBIvCBqC2BB0BMB0BGBvBHBLFBnBCBeHBDvGBgBrBrBEBBDPBHHBKgBBvBHBrBVBblBBdTBYIBvCDBlBIB-BGGBLBaGBLFB2BTTBGBoBIBhDVVBJBTwBwBB8BBICCFQQMFB8BEBLFBFJJBDDBXXIDDGLLBDDBEEBCCBEBCEBIBBICBGKBLCCBCCnBLLCBBCFFLDDBGBDcB9CGGBcBpCHBLlFB3BBBnBhBBmCKBLFBOSB7BFBLFBVbBcBBQDBY4FB9BjDB0CLBJBBCBBJDDfDDBNNBHBLlCBJBBvBBBMaBpCHB0CMBqCGBL1CBJ3CBjBNBLFBKuBuBPJBeCBhBBBXPPBnCBIDDtBCBCDDKHBLFBHDDmBDDHGBLFBtBDBL1HBaGBSqBqBBBBe0CBCOBzBMB8clDBwDGGBJBlGryCBkDMBxhBPBXJB88DEBoS41GB7Bl2BB6RGBgBLLBCByCLLBEBfBBHJBnCJBLIIWEBUvNB7BlGB8CEBaBBarBBsCDB6BGBS-BBGKBIIB3mHoBBhBgDB0D8vIBFIIDkJkJBNBCcBEBBCNBFHBtMjoCBsDEBOCBKGBLBBF-6DB+HCB1NFBYOBSOBvBBBYIB1D7BB3HJBoBBBrCHBxDUBnC5DBVLBVLB4CIBamEB2CoCoCDBBCBBDBBFNNCIIiCFFBJJIddFGGCCBI1K1KBlJlJB-V-VBNBGQQBuiBBgBFBH0GBISSBIIDGGBDB-BgBBCvDBuBCBPBBLDBD-JBgBQB7BEBCvOBrB1GBsBDBC-FBgBXXBGBD-GBIFFDQQmGBBRoBBtCDBLDBDwYBlCrCB+BhGBFccDCCBCCLFFCCCBEBCDBCECEDDCBBCICDCCBFFIKFCLLSEBEGGSzBBDtIBtBDBlDLBQBBQQQmBJBvF3BBeMBtBDBKGBDNBH5EB6eCBSCBOCB7GFBNDBCOBNDB5BHBLFBpBHBfBBNDBDNBKmBB5KHBPBBOCBMCB6BCCBCBRBBNDBLGB0EoDoDBjgBBh3pBfB-oEBBv0FBBypHOBvThtCB-QhvBBs6EEBrpIlkzVBxHvw-FB",!1)),Cc:()=>new p(g("AfgDgB",!0)),Cf:()=>new p(g("tFzqBzqBBEBXhGhGyBhMhMBxCxCs5D9-B9-BBDBbEByBEBCJBw03B6H6HBBBimEQQj7IPBhjiBDBwmFHBn0rYffB+CB",!1)),Cn:()=>new p(g("4bBBHDBICCVuMuMnBBBzBBBE4B4BBGBcDBHKBvI9B9BBmDmDBMB8BBByBBBQddBCCMEBjBEBuHJJBDDBXXICCBBBFBBKBBDBBFHBCDBDGGBaaBEEHDBDBBXIIDGDBCCGDBDBBECBCGBFCCBFBSJBEKKEXXIDDGBBLIEBCCBNBFBBNGBIEEJBBDBBXIIDGGBKKBDDBEEBFBEDBDGGBTTBIBDHHBBBEFFBBBDCCDCBDCBECBNDBGCBEFFBCCBEBCNBWEBOEEYRRBKKEFFBFBDEEDBBFBBLGBXEEYLLGBBKEEFGBDEBEFFBLLELBOEE0BEEHDBRBBbEETCBZKKCBBICBCDBHCCJFBLBBELB7BDBekBBDCCGZZCYYBGGCIILBBFfBpClBlBBCBoBlBlBQOOBjBBnGCCBDBCBB6LFFBIICFFBqBqBFBBiBFFBIICFFBQQ6BFFBkCkCBhBhBBBBbFB3CBBHBB+UCB6CGBXIBZIBVLBOEEDLB-CBBLFBLFBbFB6CGBsBEBnCJBgBNNBCBNDBCCBrBBBGKBtBDBbFBMCB-BBBiCeeBMMBEBLFBPBBvBBBNTBuCnFnFBGB9BCBQCB-BEBsBBBMHBsBEB3QBBHBBnBBBHBBJGCgBBB2BQQPBBHUUBEEKmDmDNBBcOOBBBjBNBiBOBtEDB7UVBMUB14BBB-LEBuBCCBDBCBB5BGBDNBZIBI4BI-DhBBb6C6CBKB3GZBxC3C3CBoDoDBDBsB-C-C3CIBxBuzcuzcBBB4BIB9KTB5FHB+GTB9BCBLFB5BHBnCHBNFB1DKBfCBvCMMBCBiB4B4BBHBPBBLBBoDXBdJBHBBHBBHIBIII9BDB-DBBLFBl9KLBYDByBDBvzIBBrDlBBILBGEBbGGCGDrUfBrBFB0BUUFDBGoEoEBCC-FCBHBBHBBHBBECBIIIBIBGBBNbbUDDQBBPhBB8DEBEDBuBCB5COOBBBCuBBvBhEBeCByBOBdDBlBIBfEBsBEBfmBmBBCBPpBB-EBBLFBlBDBlBDBpBHB1BKBNQQIDDMQQIDDBBB1BLB4JIBXJBJXBHrBrBKkCBHBBCtBtBDCBCBBYpCpCBGBKvBBUDDBDBiBCBcEBclBB5BDBVBBzBDDBDBJEEeBBEDBLGBKGBhCfBoBDBNIB3BCBeBBcEBbGBFLBIvCBqC2BB0BMB0BGBvBHBLFBnBCBeHBDvGBgBrBrBEBBDPBHHBKgBBvBHBrBVBblBBdTBYIBvCDBlBIBlCJBCBBaGBLFB2BTTBGBoBIBhDVVBJBTwBwBB8BBICCFQQMFB8BEBLFBFJJBDDBXXIDDGLLBDDBEEBCCBEBCEBIBBICBGKBLCCBCCnBLLCBBCFFLDDBGBDcB9CGGBcBpCHBLlFB3BBBnBhBBmCKBLFBOSB7BFBLFBVbBcBBQDBY4FB9BjDB0CLBJBBCBBJDDfDDBNNBHBLlCBJBBvBBBMaBpCHB0CMBqCGBL1CBJ3CBjBNBLFBKuBuBPJBeCBhBBBXPPBnCBIDDtBCBCDDKHBLFBHDDmBDDHGBLFBtBDBL1HBaGBSqBqBBBBe0CBCOBzBMB8clDBwDGGBJBlGryCBkDMB3iBJB88DEBoS41GB7Bl2BB6RGBgBLLBCByCLLBEBfBBHJBnCJBLIIWEBUvNB7BlGB8CEBaBBarBBsCDB6BGBS-BBGKBIIB3mHoBBhBgDB0D8vIBFIIDkJkJBNBCcBEBBCNBFHBtMjoCBsDEBOCBKGBLBBJ76DB+HCB1NFBYOBSOBvBBBYIB1D7BB3HJBoBBBjGUBnC5DBVLBVLB4CIBamEB2CoCoCDBBCBBDBBFNNCIIiCFFBJJIddFGGCCBI1K1KBlJlJB-V-VBNBGQQBuiBBgBFBH0GBISSBIIDGGBDB-BgBBCvDBuBCBPBBLDBD-JBgBQB7BEBCvOBrB1GBsBDBC-FBgBXXBGBD-GBIFFDQQmGBBRoBBtCDBLDBDwYBlCrCB+BhGBFccDCCBCCLFFCCCBEBCDBCECEDDCBBCICDCCBFFIKFCLLSEBEGGSzBBDtIBtBDBlDLBQBBQQQmBJBvF3BBeMBtBDBKGBDNBH5EB6eCBSCBOCB7GFBNDBCOBNDB5BHBLFBpBHBfBBNDBDNBKmBB5KHBPBBOCBMCB6BCCBCBRBBNDBLGB0EoDoDBjgBBh3pBfB-oEBBv0FBBypHOBvThtCB-QhvBBs6EEBrpIm8yVBCdBhD-DBxHvw-BB---BBB---BBB",!1)),Co:()=>new p(g("gg4B-nGh4hc9--BD9--B",!0)),Cs:()=>new p(g("gg2B--B",!0)),L:()=>new p(g("hCZBHZBwBLLFGGBVBCeBCpOBFLBPEBICCiEEBCBBDDBCHHCCBCCCBSBCyCBCqEBJlFBClBBDHHBnBBoCaBFDBuBqBBkBBBCiDBCQQBIIBLLBBBDRRCdBe4CBMZZBfBKBBFGGBUBFKKEYYBXBIKBGXBCGBRpBB7B1BBETTIJBQPBFHBDBBDVBCGBCEEBCBERROBBCCBPBBLJJBEBFBBDVBCGBCBBCBBCBBgBDBCUUBBBRIBCCBCVBCGBCBBCEBETTQBBYMMBGBDBBDVBCGBCBBCEBEffBCCBBBQSSCFBECBCDBEBBCCCBEEBEEBBBELBX1B1BBGBCCBCWBCPBEbbBBBCBBDBBfFFBGBCCBCWBCJBCEBEffBBBCBBQBBSIBCCBCoBBDRRGCBJCBZFBGRBEXBCIBCDDBFB7BvBBCBBNGB7BBBCCCBDBCXBCCCBIBCBBKDDBDBCWWBCBhBgCgCBGBCjBBcEB0DqBBVRRBEBFDBEEEBIIBBBFMBNSSBkBBCGGDqBBCsKBCDBDGBCCCBCBDoBBCDBDgBBCDBDGBCCCBCBDOBC4BBCDBDiCBmBPBR1CBDFBErTBDQBCZBGqCBHHBIRBOSBPRBPMBCCBQzBBkBFFkC4CBIEBDhBBCGGBkCBLeByBdBDEBMrBBFZB3BWBK0BBzC+C+CBtBBSHB3BdBOBBLrBBbjBBqBCBLjBBDKBGqBBDCBqBDBCFBCBBEGGB+FBhC1IBDFBDlBBDFBDHBCGCBdBD0BBCGBCEEBBBCGBEDBDFBFMBGCBCGB1DOORMBmDFFDJBCEEBDBHGCBCBCKBDDBGEBF1B1BB8zC8zCBjHBHDBEBBNlBBCGGD3BBIRRBVBKGBCGBCGBCGBCGBCGBCGBCGBxC2O2OBrBrBBDBGBBF1CBHCBC5CBCDBGqBBC9CBSfBxBPBhQ-tGBhCs0VBkCtBBDsIBEPBLBBVuBBReBDlCByBIBDmDBDxCBVQBCCBCDBCWBezBBPxBB-BFBECCBMMBaBLWBacBIuBBdRRBDBCJBLEBCoBBYCBCHBVWBEEEBwBBCEEBDDBDBDCCZCBDKBICBNFBDFBDFBKGBCGBCqBBCNBHyDBej9KBNWBFwBBloItLBDpDBnBGBNEBGCCBIBCMBCEBCCCBCCBCCBqDBiBqLBT-BBD1BBpBLB1DEBCmEBlBZBHZBM4CBEFBDFBDFBDCBkBLBCZBCSBCBBCOBDNBjB6DBmMcBEwBBwBfBOTBCHBHlBBLdBDjBBFHBxB9EBTjBBFjBBFnBBJzBBNKBCOBCGBCBBCKBCOBCGBCBBEzBBN2JBKVBLHBZFBCpBBCIBmCFBDCCBqBBCBBEDDBVBLWBKeBiCSBCBBLVBLZBHZBnB3BBHBBhCQQBCBCCBCcBrBcBEcBkBHBCbBc1BBLVBLSBORBvDoCB4ByBBOyBBOjBBnBbBKWB7HpBBHBBRFB5BcBLJJBUBrBRBvBUBcWBN0BB6BBBDOOBrBBhBYBbjBBeDDJiBBENNBuBBPDBWCCkBRBCYBUBBgCGBCCCBCBCOBCJBIuBBnBHBDBBDVBCGBCBBCEBETTNEBfJBCDDClBBCaaCtBtBBzBBTDBVCBfvBBVBBC5F5FBtBBqBDBlBvBBV8B8BBpBBOoCoCBZBmBGB6FrBB1D-BBgBHBDDDBGBCBBCXBQCC-CHBDmBBRCCdLLBmBBIWWMtBBUTTBnCBoGgBBgBIBCkBBSyByBBcBxDGBCBBClBBWaaBEBCBBCfBPYYBqBBlISBQCCBLBChBB9DwCwCB4cBnHjGBtyCgDBQvhBBSFBa68DBGmSB61GdBj3B4RBIeBSuCBSdBTvBBRDBgBUBGSBxNsBB0G-BBhBYBDYBtBqCBGjCjCBLBhCBBCPPBNNB0mHBqBfBiDyDB+vIDBCGBCBBCiJBQeeBBBDPPBCBJrMBloCqDBGMBEIBIJBn7F0CBCmCBCBBDDDBDDBCBCLBCCCBFBCgCBCDBDHBCGBCbBCDBCEBCEEBFBCzKBDYBCYBCeBCYBCeBCYBCeBCYBCeBCYBCHB15BeBHFBmI9BBzEsBBLGBRiKiKBcBTrBBlPbBlHdBDwGwGBdBCCBCBBCGBDEBKBBhHGBCDBCBBCOBCkGB8BjCBI1lB1lBBCBCaBCBBCDDCJBCDBCCCHFFCECBBBCBBCDDCICBCCDDBCGBCDBCDBCCCBIBCQBGCBCEBCQBlqE-2pBBhB9oEBDt0FBDwpHBQtTBjtC9QBjvBq6EBGppIB",!1)),LC:()=>new p(g("hCZBHZB7BLLBVBCeBCiGBCDBFvGBDZBhGDBDBBECBCHHCCBCCCBSBCyCBCqEBJlFBClBBKoBB44ClBBCGGDqBBDCBhV1CBDFBjkCKBGqBBDCBhCrBBgCMBChBBmD1IBDFBDlBBDFBDHBCGCBdBD0BBCGBCEEBBBCGBEDBDFBFMBGCBCGBmIFFDJBCEEBDBHGCBCBCFBFDDBCBGEBF1B1BB8zC8zCB6DBDmDBHDBEBBNlBBCGGzoetBBTbBnEtCBCWBEDBCsCBZBBE2Z2ZBpBBGIBIvCBh6TGBNEBqgBZBHZBmlBvCBhDjBBFjBB1DKBCOBCGBCBBCKBCOBCGBCBBk2ByBBOyBB+CVBLVB74C-BBhrV-BBhBYBDYBtpZ0CBCmCBCBBDDDBDDBCBCLBCCCBFBCgCBCDBDHBCGBCbBCDBCEBCEEBFBCzKBDYBCYBCeBCYBCeBCYBCeBCYBCeBCYBCHB15BJBCTBHFB2uCjCB",!1)),Ll:()=>new p(g("hDZB7BqBqBBWBCHBC2BCBQCBuBCDECBBBDCCDEEBFFDEEBBBDDDCCCDCCBCCDEECDDBDDBBBHGDCOCBSCBDDCEEC4BCBFBDDDBCCFICBjCBDZBiGCCEEEBBBTccBhBBCBBECBCWCBDBCGDB0B0BBuBBCgBCK0BCDMCBgDCxBoBBo6CqBBDCB5XFBjkCIBC2D2DBqBBgCMBChBBnD0ECBHBCgDCBHBJFBLHBJHBJFBLHBJHBJNBDHBJHBJHBJEBCBBHEEBBBCBBJDBDBBJHBLCBCBBzIEEBEEcKFDBBJDBF2B2Bs1CvBBCEEBGCFCCBCCBEBGiDCBIICFFNlBBCGG0oesBCUaCoEMCBBBC+BCBGBCCCDICFCCDCCBBBCSCGGGCMCFCCDOCbEE2ZqBBGIBIvCBh6TGBNEBqhBZBumBnBBpEjBB8EKBCOBCGBCBBk4ByBB+DVB75CfBhsVfB8BYBnqZZBbGBCRBbZBbDBCCCBFBCKBbZBbZBbZBbZBbZBbZBbZBbZBbbBdYBCFBbYBCFBbYBCFBbYBCFBbYBCFBC15B15BBIBCTBHFB4vChBB",!1)),Lm:()=>new p(g("wVRBFLBPEBICCmEGG-OnHnHlFBBuIBBFgBgBKEEhFoFoF1mBgEgE2R72B72BsDkTkTxOFBvF+BBOjBjBBjBByVOORMBg-CBByHgGgG2OsBsBBDBGiDiDB+C+CBBB34bjnBjnBBEBvIzDzDdBB6DIBxCYYpDDBEBB2OXXqEtDtDWBBoDDBKngVngVuBBBh-BFBCpBBCIB0sBhBhB2K04D04DnrTDB9PCBpBBBnRMBhCBBCPPB9-P9-PBCBCGBCBByhM9BBqGGBud0Q0QsSAB",!1)),Lo:()=>new p(g("qFQQhIFFBCBxGBB7ZaBFDBuBfBCJBkBBBCiDBCZZBLLBBBDRRCdBe4CBMZZBfBWVBrBYBIKBGXBCGBRoBB8B1BBETTIJBROBFHBDBBDVBCGBCEEBCBERROBBCCBPBBLJJBEBFBBDVBCGBCBBCBBCBBgBDBCUUBBBRIBCCBCVBCGBCBBCEBETTQBBYMMBGBDBBDVBCGBCBBCEBEffBCCBBBQSSCFBECBCDBEBBCCCBEEBEEBBBELBX1B1BBGBCCBCWBCPBEbbBBBCBBDBBfFFBGBCCBCWBCJBCEBEffBBBCBBQBBSIBCCBCoBBDRRGCBJCBZFBGRBEXBCIBCDDBFB7BvBBCBBNFB8BBBCCCBDBCXBCCCBIBCBBKDDBDBYDBhBgCgCBGBCjBBcEB0DqBBVRRBEBFDBEEEBIIBBBFMBNyDyDBnKBCDBDGBCCCBCBDoBBCDBDgBBCDBDGBCCCBCBDOBC4BBCDBDiCBmBPByDrTBDQBCZBGqCBHHBIRBOSBPRBPMBCCBQzBBpBkCkCBhBBC0BBIEBDhBBCGGBkCBLeByBdBDEBMrBBFZB3BWBK0BBxFuBBSHB3BdBOBBLrBBbjBBqBCBLdByDDBCFBCBBE7hB7hBBCB4-C3BBZWBKGBCGBCGBCGBCGBCGBCGBCGBoR2B2BF1CBJCCB4CBFGGBpBBC9CBSfBxBPBhQ-tGBhC0wUBC2jBBkCnBBJrIBFPBLBBjCyByBBkCBqFoDoDEGBCCBCDBCWBezBBPxBB-BFBECCBMMBaBLWBacBIuBBuBEBDIBLEBCoBBYCBCHBVPBCFBEEEBwBBCEEBDDBDBDCCZBBEKBIPPBEBDFBDFBKGBCGByEiBBej9KBNWBFwBBloItLBDpDBkCCCBIBCMBCEBCCCBCCBCCBqDBiBqLBT-BBD1BBpBLB1DEBCmEBqDJBCsBBDeBEFBDFBDFBDCBkBLBCZBCSBCBBCOBDNBjB6DBmMcBEwBBwBfBOTBCHBHlBBLdBDjBBFHBhEtCBjDnBBJzBB9CzBBN2JBKVBLHB5EFBDCCBqBBCBBEDDBVBLWBKeBiCSBCBBLVBLZBHZBnB3BBHBBhCQQBCBCCBCcBrBcBEcBkBHBCbBc1BBLVBLSBORBvDoCB4FjBBnBDBCxJxJBoBBHBBRCBCBB5BcBLJJBUBrBRBvBUBcWBN0BB6BBBDOOBrBBhBYBbjBBeDDJiBBENNBuBBPDBWCCkBRBCYBUBBgCGBCCCBCBCOBCJBIuBBnBHBDBBDVBCGBCBBCEBETTNEBfJBCDDClBBCaaCtBtBBzBBTDBVCBfvBBVBBC5F5FBtBBqBDBlBvBBV8B8BBpBBOoCoCBZBmBGB6FrBB0GHBDDDBGBCBBCXBQCC-CHBDmBBRCCdLLBmBBIWWMtBBUTTBnCBoGgBBgBIBCkBBSyByBBcBxDGBCBBClBBWaaBEBCBBCfBPYYBnBBCBBlISBQCCBLBChBB9DwCwCB4cBnHjGBtyCgDBQvhBBSFBa68DBGmSB61GdBj3B4RBIeBSuCBSdBTvBB0BUBGSB0NnBB2MqCBGwFwFB0mHBqBfBiDyDBuwIiJBQeeBBBDPPBCBJrMBloCqDBGMBEIBIJBxzI2P2PBrBBiBiKiKBcBTrBBlPaBmHdBDwGwGBdBCCBCBBCGBDEBKiHiHBFBCDBCBBCOBCkGB8pBDBCaBCBBCDDCJBCDBCCCHFFCECBBBCBBCDDCICBCCDDBCGBCDBCDBCCCBIBCQBGCBCEBCQBlqE-2pBBhB9oEBDt0FBDwpHBQtTBjtC9QBjvBq6EBGppIB",!1)),Lt:()=>new p(g("lOGDnB2sH2sHBGBJHBJHBNQQwBAB",!1)),Lu:()=>new p(g("hCZBmDWBCGBiB2BCDOCDuBCBECEBBCCCBCCBBBDDBCBBCCBEBBCBBCECBCCDCCBCCBBBCCCBEEIJDCMCDQCDDDCCBC4BCIBBCBBDCCBCBCGCiJCCEJJHCCBBBCCCBCCBPBCIBkBDDBBBEWCGDDCBBDyBBxBgBCK2BCBMCD+CCDlBBq6ClBBCGGzW1CB0kCHHBpBBDCBhK0ECKgDCKHBJFBLHBJHBJFBMGCJHBpCDBNDBNDBNEBMDBnIFFECBDCBDEEBDBHGCBCBDDBLBBG+B+B9zCvBBxBCCBBBDGCBCBCDDJCBCgDCJCCFuqeuqeCqBCUaCoEMCE8BCLECBICFCCDCCEUCBDBCEBCOCBCBCCCBQCZs5Vs5VBYBmmBnBBpEjBB9EKBCOBCGBCBBr3ByBB+EVB75CfBhsVfBhCYBoqZZBbZBbZBbCCBGDBDDBCBCHBbZBbBBCDBDHBCGBcBBCDBCEBCEEBFBcZBbZBbZBbZBbZBbZBfYBiBYBiBYBiBYBiBYBiB2pE2pEBgBB",!1)),M:()=>new p(g("gYvDB0IGBoIsBBCCCBCCBCCpCKBxBUBRmDmDBFBDFBDBBCDBkBffBZB8CKB7BIBKZZBCBCIBCCBCEBsBCB8BIBrBXBCgBB3BCBCRBCGBLBBeCB5BCCBFBDBBDCBKLLBbbDCB5BCCBDBFBBDCBEffBEEMCB5BCCBGBCCBCCBVBBXFBCCB5BCCBFBDBBDCBICBLBBf8B8BBDBECBCDBKpBpBBDB4BCCBFBCCBCDBIBBMBBeCB5BCCBFBCCBCDBIBBMBBQNNBCB4BBBCGBCCBCDBKLLBeeBBBnCFFBEBCCCBGBTBB+BDDBFBNHBjDDDBHBMGBqCBBcECFBByBTBCBBGKBCjBBKlDlDBSBYDBFCBCCBDGBEDBOLBCLLBCBgWCBzdDBdCBeBBfBBhCfBKuBuBBBBC2D2DBjBjB3DLBFLB8GEB6BJBCcBDxBxBBsBBDLBVEBwBQBnBIBNCBfMB5BNBxBTB5ECBCUBFHHDCBnG-BBxWgBB--CCBuEhDhDBeBrRFBqDBB1udDBCJBhBBBxCBBxIEEFYYBDBF0C0CBzBzBBQBbRBOnBnBBGBaMBtBDBwBNBlBkCkCBMBNJJBuBuBBBBzBCCBBBDBBGBBCqBqBBDBGBBtHHBCBBx5TiXiXBOBRPBuejHjH2EEBn0BCBCBBGDBpBCBFmFmFB+R+RBCBiCEB+JBBuCFBnCKByBDB7DCB2BOBqBDDBLLBCBuBKBI+B+BBBBlBNBRBBtBNNBBBxBNBJDBCBB9CLBHDD+ELBWDB4BBBCGBDBBDCBKLLBDDBFBEEBkCIBCDDCDBCEBCPPBzCzCBQBYyCyCBSBsHGBDIBcBBzCQBrDMBmDOBhIOB2HFBCBBDDBCCCBuEuEBFBDGBEddBIBpBGBCDBJKKBJBvBPBnGHBoGHBCHBzCVBCNB7DFBECCBCCBFBCjCjCBDBCBBCEB8KDBKBBCxBxBBFBEEBYmnFmnFHOBpmLRBhuCEB8BGB5gBCCB1BBIDByCMMBslTslTBizEizEBsBBDWB-QEBEFBJHBDGBfDB1ECB89B2BBFxBBJPPXEBCOBxqBGBCQBDGBCBBCEBlDhFhFBFB4L+B+BBCB9PDB-HBB0HDDIBBG7O7OBFBuDGB29lYvHB",!1)),Mc:()=>new p(g("joC4B4BDCBJDBCBBzBBB7BCBHBBDBBLsBsB7BCBjC7B7BBBBJCCB2B2BB7B7BCHHBDDBLLnDBBCBBECBCCBLqBqBBBB+BDB+BBB7BCCBDBDBBCBBKBBdPPB7B7BBBBGCBCCBLrBrBBsCsCBBBHHBTBBrKBBgCsFsFBFFHDDBaaBLLBBBDGBWBBDFBDLLBBB5zBffiEIIBGBCBB7KDBDCBFBBCFBhHBB7BCCKCCBJJBEByExBxBGCCBDBCBB+BffFBBD9B9BDCBCEEBxBxBBGBJBBsFWW35EBB0-dBBD5C5CBzBzBBOBvEBBwBxBxBBFFBDDBBBvDBBDBBZuBuBCuDuDDBBGuHuHBCCBCCBCC0gZCCgEuBuBBBBFBB0DZZB8B8BxBCBKBBO+C+CBBBEBBCrFrFBBBgBBB7BBBCDBDBBDCBKLLB1C1CBBBIDDCDBCBBCmDmDBBBJBBErDrDBBBHCCBCBDuHuHBBBHDBDyDyDBBBJBBCuDuDCBBHoDoDCBBFmImIBBBK4H4HBEBCBBFDDCvEvEBBBJDBF1C1CeBB-BqGqGECCoGPPrDIID2G2GBDBFBBC-K-KBNNxBBBJBBCpvQpvQBBBlxD2BBpDBB0rYBBHFB",!1)),Me:()=>new p(g("okBBB1xF-wB-wBBCBCCBsshBCB",!1)),Mn:()=>new p(g("gYvDB0IEBqIsBBCCCBCCBCCpCKBxBUBRmDmDBFBDFBDBBCDBkBffBZB8CKB7BIBKZZBCBCIBCCBCEBsBCB8BIBrBXBCfB4BCCFHBFEEBFBLBBe7B7BFDBJVVBbbDBB6BFFBFFBDDBBBEffBEEMBB6BFFBDBCBBFVVBXXBEBC7B7BDCCBCBJIIBMMBff+BNNzBEE4BCCBBBGCBCDBIBBMBBe7B7BDHHGBBVBBdBB6BBBFDBJVVBeepCIIBBBC7C7CDGBNHBjDDDBHBMGBqCBBcEC4BNBCEBCBBGKBCjBBKnDnDBCBCFBCBBDBBaBBFCBRDBODDBHHQgWgWBBBzdCBeBBfBBfBBhCBBCGBJDDBJBKuBuBBBBC2D2DBjBjB3DCBFBBKHHBBB8GBBD7B7BCGBCCCDHBHJBDxBxBBMBCeBDLBVDBxBCCBDBCGGpBIBNBBhBDBDBBCCB5BCCBEECCB7BHBDBB5ECBCMBCGBFHHEBBnG-BBxWMBFEEBKB--CCBuEhDhDBeBrRDBsDBB1udFFBIBhBBBxCBBxIEEFaaBGG4EBBbRBOnBnBBGBaKBvBCBxBDDBCBDBBoBkCkCBEBDBBDBBNJJwB0B0BCCBDBBGBBCrBrBBJJvHDDFx5Tx5TiXPBRPBuejHjH2EEBn0BCBCBBGDBpBCBFmFmFB+R+RBCBiCEB+JBBuCFBnCKByBDB8D3B3BBNBqBDDBLLBBByBDBDBBI+B+BBBBlBEBCHB-BNNB1B1BBHBLDBDgDgDBBBDCCBHHD+E+EEHBWBB6BBBEmBmBBFBEEBnCFBOECPBB2CHBDCBCYY1CFBCFFBCCBvHvHBCBHBBCBBcBB2CHBDCCBrDrDCDDBEBCmDmDCDDBCBCEBkIIBCBBhIBBCFFxEDBDBBFhBhBBIBpBFBDDBJKKBEBDCBvBMBCBBnGCCBBBCqGqGBFBCFBCzCzCBUBDGBCBBCBB7DFBECCBCCBFBCpCpCBEEC8K8KBMMB1B1BBDBGCCYmnFmnFHOBpmLLBECBhuCEB8BGB5gBgCgCBCByC5lT5lTBizEizEBsBBDWBhRCBSHBDGBfDB1ECB89B2BBFxBBJPPXEBCOBxqBGBCQBDGBCBBCEBlDhFhFBFB4L+B+BBCB9PDB-HBB0HDDIBBG7O7OBFBuDGB29lYvHB",!1)),N:()=>new p(g("wBJB5DBBGDDBBBitBJBnEJBnGJB9MJB3DJBFFBtDJB3DJB3DJBDFBvDMB0DJBJGBoDJBpDGBISBuDJBhDJB3DJBnCTBtIJBnCJBwWTBybCBwHJBHJBXJBtJJBhEKBmFJBHJB3FJB3CJBnEJBHJB3gBEEBEBHJBnGyBBDEB3W7BBvCVB3TdBqrBqYqYaIBPCB4KDBrEJBfHBCOBhBJBoBOBh7cJB9FJBhKFB7EJBnBJBnGJBXJB3CJB3MJB34UJBuPsBBN4BBSBB2KaBlBDBeJJnEEBrGJBvdHBaGBoBIBsCEBXFBhFBBDPBDtBBhCIB1BBBfCBsCEBpDHBZHBqBGBrKFBxBJBHJB3IeB-EJBrBDBxDGBnEdBhEJB9BJBxEJBITB8HJB3KJB3DJB3LJBnDJBHTBtCLBlNSB+CJB3UJB3CcBkHJBnCJB3BJBnLJBnDUBshBuDBimPJBnpCJB3CJBnEJBCGBvQJBnIWB+KCB6nXJBnuBTBNTBtDYB2iBxBBhqCJBnNJB3PJB4HJBtWIBhEJB4Y6BBCCBCDBtCsBBCOBjeMBk3CJB",!1)),Nd:()=>new p(g("wBJnxBJnEJnGJ9MJ3DJ3DJ3DJ3DJ3DJ3DJ3DJ3DJ3DJhDJ3DJnCJ3IJnCJn6BJnBJtJJhEJnFJHJ3FJ3CJnEJHJnuiBJnVJnBJnGJXJ3CJ3MJ34UJnsBJnkCJHJ9YJhEJ9BJxEJ3IJ3KJ3DJ3LJnDJHTtCJnNJnDJ3UJ3CJ3HJnCJ3BJnLJ3uQJnpCJ3CJnEJ3QJ37XJ12CxBhqCJnNJ3PJ4HJ2aJ30EJ",!0)),Nl:()=>new p(g("u3FCBwzCiBBDDB-zDaaBHBPCBs1dJBxyW0BBtOJJnEEBrhIuDBm8SCB",!1)),No:()=>new p(g("yFBBGDDBBB2pCFB5LFB5DCBmEGB6GGBSIByNJB2hBTB0jBJBhP20B20BEFBHJBnGPBqB3W3WB6BBvCVB3TdBqrB1kB1kBBCBrEJBfHBCOBhBJBoBOBxrdFBymWsBBiCDBSBB2KaBlBDB1pBHBaGBoBIBsCEBXFBhFBBDPBDtBBhCIB1BBBfCBsCEBpDHBZHBqBGBrKFBhLeB-EJBrBDBxDGBnETB8LTBmqBBBvNIBobSB0aUBn8SGB-YWBqhZTBNTBtDYBvqFIBid6BBCCBCDBtCsBBCOBjeMB",!1)),P:()=>new p(g("hBCBCFBCDBLBBEBBbCBCccCkBkBGEELBBEEE-VJJzOFBqBBB0BCCDDDtBBBVBBCBBOCCBBBrCDBnDsBsBBMBqHCB3BOBgBmImIBLLtE5D5D6DnMnMNwLwL7CLLBpFpFBNBCmBmBBCBoCrCrCBDBFBBwDFBsFlTlTBHB4EuTuTtBBBvCCBoCBB+ECBCCBmBKB6JBB5GBBhEGBCFBhFBBLGBdCB9DDB8BEB-BBBhCHBM9Z9ZBWBJTBCMBCLBfBBPBB6TDBeBB+hBNBwCBBgBJB0MVBgCDBhBBB8XDBCBBxDwEwEBtBBCfBDLBkNCBFJBDLBRNNjD7C7CjgdBBuICBkDLL0DFB9LDB3CBBpBCBCyByBBwBwBiDMBRBB9DDB-DBBRBB6HzqUzqUBxGxGBIBXiBBCNBCFFCBB2ECBCFBCDBLBBEBBbCBCccCCCBFB7MCB9UxBxB-MoXoXoGgBgBxIIBnBxDxDBFBjCGB6CDByO-J-JjBlElEBDBtBDB+FGBuDBBCDB-DDBxBBBwCDBFOOCCB5CFBsDrJrJBCCBzDzDBDBLBBCpDpD7HWBqDCBdMBtCjEjEBBB9HpIpIBBB8E9C9CBGB0CCBCEB+CJB4GgDgDBDBrBBBmUBBrCMBwFxjBxjBBDB97CBB8zOBBmEiCiCBDBJpRpRBBBoJDBoK9lT9lTovHEB07C-a-aBAB",!1)),Pc:()=>new p(g("-Cg-Hg-HBUU-u3BBBZCBwHAB",!1)),Pd:()=>new p(g("tB9qB9qB0BiyDiyDmgBqgCqgCBEBiwDDDgBBBFdd-NUUwDxszBxszBBmBmBLqFqFhzD-J-J",!1)),Pe:()=>new p(g("pB0B0BgB+1D+1DC-6B-6BqtC4B4BQ7T7TCff-hBMCxChBhBCGC1MUChCCCiBmhBmhBCECtBGCtNICEGCDBB-ozB6G6GeOCESSCCCrF0B0BgBGD",!1)),Pf:()=>new p(g("7F+6H+6HEddpuDCCFDDQEE",!1)),Pi:()=>new p(g("rFt7Ht7HDBBDaapuDCCFDDQEE",!1)),Po:()=>new p(g("hBCBCCBDECBLLBEEBcclCGGPBBI-V-VJzOzOBEBqB3B3BDDDtBBBVBBCBBOCCBBBrCDBnDsBsBBMBqHCB3BOBgBmImIBLLtE5D5D6DnMnMNwLwL7CLLBpFpFBNBCxDxDrCEBFBBwDFBsFlTlTBHBmY9D9DBBBoCBB+ECBCCBmBFBCDB6JBB5GBBhEGBCFBhFBBLGBdCB9DDB8BEB-BBBhCHBMjajaBJJBGBJIBDDBDCBEKBCCCBIB7kDDBCBBxDwEwEBFFBBBDDDBHBCBBCDDBLLBDBCJBDDBCCCBLBDCBtNCB6B+F+FjgdBBuICBkDLL0DFB9LDB3CBBpBCBCyByBBwBwBiDMBRBB9DDB-DBBRBB6HlxUlxUBFBDXXVBBDDBECBCDBICBHCCB2E2EBBBCCBDECBLLBEEBcclBDDB7M7MBBB9UxBxB-MoXoXoGgBgBxIIBnBxDxDBFBjCGB6CDB0ZlElEBDBtBDB+FGBuDBBCDB-DDBxBBBwCDBFOOCCB5CFBsDrJrJBCCBzDzDBDBLBBCpDpD7HWBqDCBdMBtCjEjEBBB9HpIpIBBB8E9C9CBGB0CCBCEB+CJB4GgDgDBDBrBBBmUBBrCMBwFxjBxjBBDB97CBB8zOBBmEiCiCBDBJpRpRBBBoJDBoK9lT9lTovHEB07C-a-aBAB",!1)),Ps:()=>new p(g("oBzBzBgB-1D-1DC-6B-6B-rCEEnB4B4BQ7T7TCff-hBMCxChBhBCGC1MUChCCCiBmhBmhBCECaTTCECtNICEGCDipzBipzB4GeeCMCESSCCCrFzBzBgBEEDAB",!1)),S:()=>new p(g("kBHHRCBgBCCcCCkBEBCBBDCCBCBDEEfgBgBrODBNNBGGBCCCBPB2DPPBxDxDsErIrIBBB3DCBDDDBvGvGLUUB4H4HIBBpEqLqLBHHB2H2H-DjEjEBGBlEwGwGqBmGmGiGCBQCCBBBDFBVECmEHBCFBCBBGDBmGBBxXJB0WuLuLlL+E+EBgBBiLJBKIBhiBCCBBBMCBOCBOCBOBBmCOOoBCBOCBUhBB-BBBCDBCBBLCCBBBGFBCECFMMBFFBDBGDBC7B7BBFFB2LBFcBD+HBXKByCtCBXnTBtBwBBDeBLyMBX+BBFfBD1LBDpEBmHFBmLBBvBZBC4CBN1GBbPBFOOBNNWBBHBB8CBB0HBBFJBhBlBBKRRBdBMdBJQQBeBLmBBQ-JBhuG-BBx0V2BB6RWBKBBoDBB+EDBLDB+RCBiHPPB+9T+9TpEgBBuLPBhCBB3BHBtBDBjDCCBBBD7E7EHRRBBBgBCCcCCiEGBCGBOBB6JIB6BQBDCBCMBEwBwBBrBB7zBBBwSmWmWBiKiKBGBnjC2kC2kCBbBr6SDBG3qU3qUk7DvHBLCBEzNBHWBQQBgDzDB9B1HBLmBBD7BBGCBXBBIdBF8BBWhCBE7F7FB1CBrbaagBaagBaagBaagBaa9B-PB4BDBzBHBCNBCBBp2BwNwNttCEE+DiOiOBvIvIBqBBFjDBNOBDOBCOBCkBBYgFB5BcBOrBBFIBIBBPFB7E4eBEQBEMBE5GBHLBFQQBKBF3BBJJBHnBBJdBDLBFBBPIBoB3KBJNBDMBEKBE4BBCFFBOBDLBFJBIyEBC7CBLAB",!1)),Sc:()=>new p(g("kB+D+DBCBqnB8D8DzPBBzPBBI2H2HoImSmS8sClmClmCBgBB37hBkuVkuVtD7E7E8GBBEBB3-HDB-4wBxtCxtC",!1)),Sk:()=>new p(g("+CCCoCHHFEEqQDBNNBGGBCCCBPB2DPPBjoBjoB15FCCBBBMCBOCBOCBOBB9kEBBkzdWBKBBoDBBxePPBniUniUBPB8bCCjF4g9B4g9BBDB",!1)),Sm:()=>new p(g("rBRRBBB+BCCuBFFmBgBgB-XwQwQBBB8xGOOoBCBOCBsEoBoBBDBHlClCBDBGBBFGDIgBgBBDDCgBgBBqIBhBBB7CffBXBpBFB2OKK3BHBwDxKxKBDBDeBLPBhIiEBX+BBFfBDhIBxBUBDFB9+zB5Z5ZCCBlFRRBBB+BCCkEHHBCBitDBBhrwBx+Bx+BagBgBagBgBagBgBagBgBat5Ft5FB-uC-uCBHB",!1)),So:()=>new p(g("mFDDFCCyerIrIBgEgEBvGvGLUUB4H4HkQ2L2LjEFBClElEwGqBqBoMCBQCCBBBDFBVECmEHBCFBCBBGDBmGBBxXJB0WzWzW+EhBBiLJBKIBksBBBCDBCBBLCCBHHBEBCECFMMBPPCBBC7B7BBKKBDBDDBCBBCBBCGBCeBDBBCCCBdBtIHBFTBDGBDwCBCdBanBBHnCBXKByCtCBX2FBCIBC1BBJuDBC3HBtBrBBhC-HBhQvBBWBBHmBBDpEBmHFBmLBBvBZBC4CBN1GBbPBFOOBNNWBBHBBxKBBFJBhBlBBKRRBdBMdBJQQBeBLmBBQ-JBhuG-BBx0V2BBibDBLBBC+R+RBBBqqUPBuLPBhCBB3BHBuBCBlPEEFBBOBB6JIB6BQBDCBCMBEwBwBBrBB7zBBBwSpgBpgBBGBnjC2kC2kCBGBFQBr6SDBG3qU3qUk7DvHBLCBEzNBHWBQPBhDzDB9B1HBLmBBD7BBGCBXBBIdBF8BBWhCBE7F7FB1CBqlB-PB4BDBzBHBCNBCBBp2B96C96CiEyWyWBqBBFjDBNOBDOBCOBCkBBYgFB5BcBOrBBFIBIBBPFB7E6HBG4WBEQBEMBE5GBHLBFQQBKBF3BBJJBHnBBJdBDLBFBB-B3KBJNBDMBEKBE4BBCFFBOBDLBFJBIyEBC7CBLAB",!1)),Z:()=>new p(g("gBgEgEgvFgsCgsCBJBeBBGwBwBh9DAB",!1)),Zl:()=>new p(g("ohIA",!0)),Zp:()=>new p(g("phIA",!0)),Zs:()=>new p(g("gBgEgEgvFgsCgsCBJBlBwBwBh9DAB",!1)),ASCII_Hex_Digit:()=>new p(g("wBJIFbF",!0)),Alphabetic:()=>new p(g("hCZBHZBwBLLFGGBVBCeBCpOBFLBPEBICC3CeeBQBCBBDDBCHHCCBCCCBSBCyCBCqEBJlFBClBBDHHBnBBoBNBCCCBCCBCCJaBFDBeKBG3BBCGBPlDBCHBFHBFCBLCBDRRBuBBOkDBZgBBKBBFGGBWBDSBUYBIKBGXBCGBIJJBoBBLLBEGBHrCBCPBCCBFOBOSBCHBDBBDVBCGBCEEBCBEHBDBBDBBCJJFBBCEBNBBLFFBBBCFBFBBDVBCGBCBBCBBCBBFEBFBBDBBFIIBCBCSSBEBMCBCIBCCBCVBCGBCBBCEBEIBCCBCBBEQQBCBWDBFCBCHBDBBDVBCGBCBBCEBEHBDBBDBBKBBFBBCEBORRBCCBEBECBCDBEBBCCCBEEBEEBBBELBFEBECBCCBEHHpBMBCCBCWBCPBEHBCCBCCBJBBCCBCBBDDBdDBCHBCCBCWBCJBCEBEHBCCBCCBJBBGCBCDBOCBNMBCCBCoBBDHBCCBCCBCGGBCBIEBXFBCCBCRBEXBCIBCDDBFBJFBCCCBGBTBBO5BBGGBH0B0BBECBDBCXBCCCBRBCCBDEBCHHPDBhBgCgCBGBCjBBFSBFPBCjBBkC2BBCDDBDBR-BBLDBDlBBCGGDqBBCsKBCDBDGBCCCBCBDoBBCDBDgBBCDBDGBCCCBCBDOBC4BBCDBDiCBmBPBR1CBDFBErTBDQBCZBGqCBEKBITBMUBNTBNMBCCBCBBNzBBDSBPFFkC4CBIqBBGlCBLeBCLBFIBYdBDEBMrBBFZB3BbBF+BBDTBzBYYBMMBBByBzBBCOBCHB0BpBBDDBLrBBCKBP2BBXCBLjBBDKBGqBBDCBqBDBCFBCBBEGGB+FBUhBBM1IBDFBDlBBDFBDHBCGCBdBD0BBCGBCEEBBBCGBEDBDFBFMBGCBCGB1DOORMBmDFFDJBCEEBDBHGCBCBCKBDDBGEBFSSBnBBuZzBB34BkHBHDBEBBNlBBCGGD3BBIRRBVBKGBCGBCGBCGBCGBCGBCGBCGBCfBwB2O2OBBBaIBIEBDEBF1CBHCBC5CBCDBGqBBC9CBSfBxBPBhQ-tGBhCs0VBkCtBBDsIBEPBLBBVuBBGHBEwDBoBIBDmDBDxCBVUBCgBBZzBBNjCBCtBtBBEBECCBBBLgBBGiBBOcBEyBBCLBQRRBOBLEBC2BBKNBTWBEkCBCCCZCBDPBDDBMFBDFBDFBKGBCGBCqBBCNBH6DBWj9KBNWBFwBBloItLBDpDBnBGBNEBGLBCMBCEBCCCBCCBCCBqDBiBqLBT-BBD1BBpBLB1DEBCmEBlBZBHZBM4CBEFBDFBDFBDCBkBLBCZBCSBCBBCOBDNBjB6DBmC0BBsIcBEwBBwBfBOdBGqBBGdBDjBBFHBCEBrB9EBTjBBFjBBFnBBJzBBNKBCOBCGBCBBCKBCOBCGBCBBEzBBN2JBKVBLHBZFBCpBBCIBmCFBDCCBqBBCBBEDDBVBLWBKeBiCSBCBBLVBLZBHZBnB3BBHBBhCDBCBBGHBCCBCcBrBcBEcBkBHBCbBc1BBLVBLSBORBvDoCB4ByBBOyBBOnBBjBbBEGGBVB7HpBBCBBEBBRFBzBCBEcBLJJBUBrBRBvBUBcWBKlCBsBEBL4BBKOOBXBYyBBSDBJiBBEKKB+BBCDBKBBLCCkBRBChBBDHHBCB-BGBCCCBCBCOBCJBI4BBYDBCHBDBBDVBCGBCBBCEBEHBDBBDBBEHHGGBdJBCDDClBBCJBCDDCDBCBBECCtBhCBCCBCDBVCBfhCBDBBC5F5FB0BBDGBaFBjB+BBCEE8B1BBDoCoCBZBDNBWGB6F4BBoD-BBgBHBDDDBGBCBBCdBCBBDBBDDB+CHBDtBBDFBCCCBccBxBBDJBSnCBGTTBnCBoDHB5CgBBgBIBCsBBCGBCyByBBcBDVBCNBqCGBCBBCrBBECCBCCBBBCDDBZZBEBCBBCkBBCBBCDBCYYBqBBlIWBKQBCoBBECBwDwCwCB4cBnDuDBSjGBtyCgDBQvhBBSFBa68DBGmSB61GuBBy2B4RBIeBSuCBSdBTvBBRDBgBUBGSBxNsBB0G-BBhBYBDYBtBqCBF4BBIQBhCBBCNNBFBK1mHBqBfBiDyDB+vIDBCGBCBBCiJBQeeBBBDPPBCBJrMBloCqDBGMBEIBIJBFi7Fi7FBzCBCmCBCBBDDDBDDBCBCLBCCCBFBCgCBCDBDHBCGBCbBCDBCEBCEEBFBCzKBDYBCYBCeBCYBCeBCYBCeBCYBCeBCYBCHB15BeBHFB2GGBCQBDGBCBBCEBG9BBiBxDxDBrBBLGBRiKiKBcBTrBBlPbBlHdBDwGwGBdBCVBJBBhHGBCDBCBBCOBCkGB8BjCBEEE1lBDBCaBCBBCDDCJBCDBCCCHFFCECBBBCBBCDDCICBCCDDBCGBCDBCDBCCCBIBCQBGCBCEBCQB1TZBHZBHZB3zD-2pBBhB9oEBDt0FBDwpHBQtTBjtC9QBjvBq6EBGppIB",!1)),Dash:()=>new p(g("tB9qB9qB0BiyDiyDmgBqgCqgCBEB+BoBoBQnMnMlgDDDgBBBFdd-NUUwDxszBxszBBmBmBLqFqFhzD-J-J",!1)),Emoji:()=>new p(g("jBHHGJBwDFFu8HNN5GXX7CFBQBBwLBBNnFnFaKBFCBoGoHoHBLLK7B7BBCBCEBKGDBDDFDDCBBDIEBJJBBBGCCGLBMBBDCCBCCTDDBTTBEBCCCBEEBGGDBBFBBMBBGBBDGGBECBVVBGGBEBCDBDFFDDDBEBCDDCCCHEEHLLBQQDFFCFFBBBCMMBxBxBBBBKeP1LBBwOCBUBB0BFF7mBNN6SCCrrvDrGrGhFBBNBBPDDBIBsCZBCBBYVVDIBWBBvFhBBDvDBDBBCCBDyCBDCBCmIBC+BBMFBCXBIBBDHBNDDBCBDFFBOOBDDJBBKGGBBBNCBJCBDCCFHHEHHB0CBxBlCBGHBDDBEJBECCBEEDJBkHLBF8I8IBtBBCJBC4FBxDMBEKBE4BBCFFBOBDLBFJB",!1)),Emoji_Component:()=>new p(g("jBHHGJB0+H2G2Gsp3B3+8B3+8BBYB8PEBxtBDBtzhY-CB",!1)),Emoji_Modifier:()=>new p(g("7-8DE",!0)),Emoji_Modifier_Base:()=>new p(g("9wJ8G8GRDB4jzD9B9BBBBDDDBBB2DBBDKBWSBEFFBBBCCBICCZqGqGBFFWFFBvFvFBBBEEB0CRRBBBKMMgSDDJHBHKKBIBDCB5B+B+BBCCBCCSCBCMBmHCBrBIB",!1)),Emoji_Presentation:()=>new p(g("64IBBuGDBEDDqQBBWBBzBLBsBUUOJJBSSBGGBJJGWWIBBCFFDIIFBBdkBkBCFFBBBC+B+BBBBZPP8aBB0BFFvlxDrGrG-FDDBIBsCZBCZZVDDBDBCCBWBBvFgBBNIBClCBCVBNqBBFEBNQBEEEBlCBCCCB5FBD+BBODBCXBTbbBOO3C0CBxBlCBHEEBBBDDBEDBMBBIIBkHLBF8I8IBtBBCJBC4FBxDMBEKBE4BBCFFBOBDLBFJB",!1)),Extended_Pictographic:()=>new p(g("pFFFu8HNN5GXX7CFBQBBwLBBNnFnFaKBFCBoGoHoHBLLK7B7BBCBCEBKGDBDDFDDCBBDIEBJJBBBGCCGLBMBBDCCBCCTDDBTTBEBCCCBEEBGGDBBFBBMBBGBBDGGBECBVVBGGBEBCDBDFFDDDBEBCDDCCCHEEHLLBQQDFFCFFBBBCMMBxBxBBBBKeP1LBBwOCBUBB0BFF7mBNN6SCCrrvDoBoBBCBlDLBQBBQPPBmBmBBIBxDBBNBBPDDBIBU3BBcOBLVVDIBCDBKWBH7FBDvDBDBBCCBDyCBDCBCDBG9HBC+BBMFBCXBIBBDHBNDDBCBDFFBOOBDDJBBKGGBBBNCBJCBDCCFHHEHHB0CBxBlCBGHBDQBECCBEBDMB7GlBBNDB5BHBLFBpBHBfBBNDBDNBKmBBNuBBCJBC4FB5CHBPxEBhI9fB",!1)),Hex_Digit:()=>new p(g("wBJIFbFq1-BJIFbF",!0)),Lowercase:()=>new p(g("hDZBwBLLFlBlBBWBCHBC2BCBQCBuBCDECBBBDCCDEEBFFDEEBBBDDDCCCDCCBCCDEECDDBDDBBBHGDCOCBSCBDDCEEC4BCBFBDDDBCCFICBjCBDiBBIBBfEBhDsBsBCEEDDBTccBhBBCBBECBCWCBDBCGDB0B0BBuBBCgBCK0BCDMCBgDCxBoBBo6CqBBCDB5XFBjkCIBC2D2DB+FBiC0ECBHBCgDCBHBJFBLHBJHBJFBLHBJHBJNBDHBJHBJHBJEBCBBHEEBBBCBBJDBDBBJHBLCBCBB6DOORMBuDEEBEEcKFDBBJDBFiBiBBOBFsasaBYBn6BvBBCEEBGCFCCBCCBGBEiDCBIICFFNlBBCGG0oesBCUaCBBBmEMCBBBC8BCBIBCCCDICFCCDCCBBBCSCGGGCMCFCCDOCWDBCCCBBB2ZqBBCNBHvCBh6TGBNEBqhBZBumBnBBpEjBB8EKBCOBCGBCBBkODDBBBCpBBCIBmoByBB+DVB75CfBhsVfB8BYBnqZZBbGBCRBbZBbDBCCCBFBCKBbZBbZBbZBbZBbZBbZBbZBbZBbbBdYBCFBbYBCFBbYBCFBbYBCFBbYBCFBC15B15BBIBCTBHFBmI9BB1lChBB",!1)),Math:()=>new p(g("rBRRBBBgBeeCuBuBFmBmBgB5W5WBBBDbbBDDBBBwQCBuwGccBBBMEEOPPBCBWEBMEBiCMBFEEBFFBDBTFFDJBCDDBEBHEEBDDBCCBBBCFBENBClClCBWBCFBCBBFBBFfBCHHBPPBqIBJDBVBB7CffBZBCZZMGB+NBBNJBFFBFBBDBBEEBPCCDFBMHBGBB6BCCeDBKCBxK-BBhI-PBxBUBDFB9+zB4Z4ZBEBCjFjFRCBeCCeCCkEHHBCBitDBBhrwBwoBwoBBzCBCmCBCBBDDDBDDBCBCLBCCCBFBCgCBCDBDHBCGBCbBCDBCEBCEEBFBCzKBDjJBDxBBhwFDBCaBCBBCDDCJBCDBCCCHFFCECBBBCBBCDDCICBCCDDBCGBCDBCDBCCCBIBCQBGCBCEBCQB1BBB-uCIB",!1)),Quotation_Mark:()=>new p(g("iBFFkEQQ96HHBaBBowDqOqOBCBOCBixzBDB+FFF7CBB",!1)),Terminal_Punctuation:()=>new p(g("hBLLCMMBEE-ZJJiQ6B6BpCPPCCB1FsBsBBJBCsHsHB3B3BBEBCHBgBmImIB1nB1nBBtFtFFFB4JBB2YHBmY9D9DBBBoCBB+ECBEoBoBBCBDBB7JBBjLDBjFBBLBBCCBeCB8FEB-BBBldYYBKKBBBwlDCBzJOOFLLCBBEBBtNBB8ndBBuICBkHEB-LBB3CBBgD4E4EBBB0ECBgERRB6H6HnxUDDB6B6BBBBCDBqFLLCMMBEEiCDD7hBxBxBnkBoGoG3JBB5EFBlCFB6CDB5dEBtBDB+FGBxDDBgECBiEBBHRRB5C5CBDBtDrJrJB2D2DBBBNBBnLDBEOBqDBB6HCBmQCC8HBB4CBBFBB-MCBuBmUmUBrCrCBspBspBBDB6vRBBmEiCiCBBBLqRqRBoJoJBnwTnwTovHDB",!1)),Uppercase:()=>new p(g("hCZBmDWBCGBiB2BCDOCDuBCBECEBBCCCBCCBBBDDBCBBCCBEBBCBBCECBCCDCCBCCBBBCCCBEEIJDCMCDQCDDDCCBC4BCIBBCBBDCCBCBCGCiJCCEJJHCCBBBCCCBCCBPBCIBkBDDBBBEWCGDDCBBDyBBxBgBCK2BCBMCD+CCDlBBq6ClBBCGGzW1CB0kCHHBpBBDCBhK0ECKgDCKHBJFBLHBJHBJFBMGCJHBpCDBNDBNDBNEBMDBnIFFECBDCBDEEBDBHGCBCBDDBLBBGbbBOBUzZzZBYBx5BvBBxBCCBBBDGCBCBCDDJCBCgDCJCCFuqeuqeCqBCUaCoEMCE8BCLECBICFCCDCCEUCBDBCEBCOCBCBCCCBQCZs5Vs5VBYBmmBnBBpEjBB9EKBCOBCGBCBBr3ByBB+EVB75CfBhsVfBhCYBoqZZBbZBbZBbCCBGDBDDBCBCHBbZBbBBCDBDHBCGBcBBCDBCEBCEEBFBcZBbZBbZBbZBbZBbZBfYBiBYBiBYBiBYBiBYBiB2pE2pEBgBBvgCZBHZBHZB",!1)),White_Space:()=>new p(g("JEBTlDlDbgvFgvFgsCKBeBBGwBwBh9DAB",!1))})),V(cn,"SCRIPTS",new uo({Adlam:()=>new p(g("go6DrCFJFB",!0)),Ahom:()=>new p(g("g4lCaDOFW",!0)),Anatolian_Hieroglyphs:()=>new p(g("ggxCmS",!0)),Arabic:()=>new p(g("gwBEBCFBCNBCCBCfBCJBMZBCrDBChBBxCvBBxHhBBGqCBCcBxy8BtPBDvEBhBPBxDEBCmEBk7DeBkCFBJIBiBFBh43BDBCaBCBBCDDCJBCDBCCCHFFCECBBBCBBCDDCICBCCDDBCGBCDBCDBCCCBIBCQBGCBCEBCQB1BBB",!1)),Armenian:()=>new p(g("xpBlBDxBDCks9BE",!0)),Avestan:()=>new p(g("g4iC1BEG",!0)),Balinese:()=>new p(g("g4GsCCxB",!0)),Bamum:()=>new p(g("g1pB3CpowB4R",!0)),Bassa_Vah:()=>new p(g("w26CdDF",!0)),Batak:()=>new p(g("g+GzBJD",!0)),Bengali:()=>new p(g("gsCDBCHBDBBDVBCGBCEEBCBDIBDBBDDBJFFBCCBDBDYB",!1)),Beria_Erfe:()=>new p(g("g17CYDY",!0)),Bhaiksuki:()=>new p(g("ggnCICsBCNLc",!0)),Bopomofo:()=>new p(g("qXB6wLqBxDf",!0)),Brahmi:()=>new p(g("ggkCtCFjBKA",!0)),Braille:()=>new p(g("ggK-H",!0)),Buginese:()=>new p(g("gwGbDB",!0)),Buhid:()=>new p(g("g6FT",!0)),Canadian_Aboriginal:()=>new p(g("ggF-TxRlC7tgCP",!0)),Carian:()=>new p(g("g1gCwB",!0)),Caucasian_Albanian:()=>new p(g("wphCzBMA",!0)),Chakma:()=>new p(g("gokC0BCR",!0)),Cham:()=>new p(g("gwqB2BKNDJDD",!0)),Cherokee:()=>new p(g("g9E1CDFz7lBvC",!0)),Chorasmian:()=>new p(g("w9jCb",!0)),Common:()=>new p(g("AgCBbFBbuBBCOBCEBYgBgBiOmBBGEBDTB1DKKHCC+THHPEEhB9E9ElQiEiEB6mB6mB2MDBjJwvBwvBBBBoCBBsGBBCumBumBOIIBCBCFBCCBDmYmYBKBD2CBCKBEKBCOBShBB-BlBBCCBDFBCaBCQBqBCBF5UBXKBW-cBhIzTBDpEBhQ9CBzMUBCCCBXBQHBFDB8CBBE7C7CB0E0EBOBhBlBBKxBxBB+BBgBwCBwB5C5CBmFBhuG-BBhoWhBBnDCBmFJB1HhFhFsMPPBzuUzuUBxGxGBIBXiBBCSBCDB0ECCBeBbFBbKBLuBuBBhChCBFBCGBLEBjICBFsBBEIBxCMB0BsBBlHaBltuBDB96D8HBEzNBHWBQQBgDzDB9B1HBLmBBD9BBEQBJBBIdBF8BB2GTBNTBN2CBKYBoE0CBCmCBCBBDDDBDDBCBCLBCCCBFBCgCBCDBDHBCGBCbBCDBCEBCEEBFBCzKBDjJBDxBByjFjCBtC8BBjWrBBFjDBNOBDOBCOBCkBBLtFB5BZBCBBOrBBFIBIBBPFB7E4eBEQBEMBE5GBHLBFQQBKBF3BBJJBHnBBJdBDLBFBBPIBoB3KBJNBDMBEKBE4BBCFFBOBDLBFJBIyEBCmDBnghYffB+CB",!1)),Coptic:()=>new p(g("ifNxkKzDGG",!0)),Cuneiform:()=>new p(g("ggoC5cnDuDCEMjG",!0)),Cypriot:()=>new p(g("ggiCFBDCCBqBBCBBEDD",!1)),Cypro_Minoan:()=>new p(g("w8rCiD",!0)),Cyrillic:()=>new p(g("ggBkEBDoFBx6FKBhFtCtCojEfBhie-CBv8VBBhw4B9BBiBAB",!1)),Deseret:()=>new p(g("gghCvC",!0)),Devanagari:()=>new p(g("goCwCFODZh7nBfhwcJ",!0)),Dives_Akuru:()=>new p(g("gomCGBDDDBGBCBBCdBCBBDLBKJB",!1)),Dogra:()=>new p(g("ggmC7B",!0)),Duployan:()=>new p(g("ggvDqDGMEIIJDD",!0)),Egyptian_Hieroglyphs:()=>new p(g("ggsC1iBL68D",!0)),Elbasan:()=>new p(g("gohCnB",!0)),Elymaic:()=>new p(g("g-jCW",!0)),Ethiopic:()=>new p(g("gwEoCBCDBDGBCCCBCBDoBBCDBDgBBCDBDGBCCCBCBDOBC4BBCDBDiCBDfBEZBnvGWBKGBCGBCGBCGBCGBCGBCGBCGBjpfFBDFBDFBKGBCGBylvCGBCDBCBBCOB",!1)),Garay:()=>new p(g("gqjClBEcJB",!0)),Georgian:()=>new p(g("glElBBCGGDqBBCDBx8CqBBDCBhiElBBCGG",!1)),Glagolitic:()=>new p(g("ggL-Ch9sDGCQDGCBCE",!0)),Gothic:()=>new p(g("w5gCa",!0)),Grantha:()=>new p(g("g4kCDBCHBDBBDVBCGBCBBCEBDIBDBBDCBDHHGGBDGBEEB",!1)),Greek:()=>new p(g("wbDBCCBDDBCFFCCCBBBCCCBSBC+BBPPBnpGEBzBEBFEB1ChKhKBUBDFBDlBBDFBDHBCGCBdBD0BBCOBCNBDFBCSBDCBCIBoJ-xiB-xiB7uVuCBSgj0Bgj0BBkCB",!1)),Gujarati:()=>new p(g("h0CCBCIBCCBCVBCGBCBBCEBDJBCCBCCBDQQBCBDLBIGB",!1)),Gunjala_Gondi:()=>new p(g("grnCFCBCkBCBCFIJ",!0)),Gurmukhi:()=>new p(g("hwCCBCFBFBBDVBCGBCBBCBBCBBDCCBDBFBBDCBEIIBCBCIIBPB",!1)),Gurung_Khema:()=>new p(g("go4C5B",!0)),Han:()=>new p(g("g0LZBC4CBN1GBwBCCaIBPDBle-tGBhC-vUBhoWtLBDpDBpodBBNGBqgkB-2pBBhB9oEBDt0FBDwpHBQtTBjtC9QBjvBq6EBGppIB",!1)),Hangul:()=>new p(g("goE-HvxHBiI9CyDeiCei3dckUj9KNWFwBl9JeEFDFDFDC",!0)),Hanifi_Rohingya:()=>new p(g("gojCnBJJ",!0)),Hanunoo:()=>new p(g("g5FU",!0)),Hatran:()=>new p(g("gniCSCBGE",!0)),Hebrew:()=>new p(g("xsB2BBJaBFFBpp9BZBCEBCCCBCCBCCBIB",!1)),Hiragana:()=>new p(g("hiM1CBHCBi7-C+IBTeeBBBulQAB",!1)),Imperial_Aramaic:()=>new p(g("giiCVCI",!0)),Inherited:()=>new p(g("gYvDB2IBBlOKBbhXhXBCB8qEtBBDLBlPCBCMBCGBFHHEBBnG-BBtQBBjGgBB65DDBsDBBmrzBPBRNBwejHjH7iEl+uBl+uBBsBBDWBhRCBSHBDGBfDBz6rYvHB",!1)),Inscriptional_Pahlavi:()=>new p(g("g7iCSGH",!0)),Inscriptional_Parthian:()=>new p(g("g6iCVDH",!0)),Javanese:()=>new p(g("gsqBtCDJFB",!0)),Kaithi:()=>new p(g("gkkCiCLA",!0)),Kannada:()=>new p(g("gkDMCCCWCJCEDICCCDIBGCCDDJCC",!0)),Katakana:()=>new p(g("hlM5CBDCBxHPBxGuBBC3CBvgzBJBCsBBzisBDBCGBCBBCgJgJBBBzBPPBCB",!1)),Kawi:()=>new p(g("g4nCQCoBEc",!0)),Kayah_Li:()=>new p(g("goqBtBCA",!0)),Kharoshthi:()=>new p(g("gwiCDCBGHCCCcDCFJII",!0)),Khitan_Small_Script:()=>new p(g("k-7C84G84GB0OBqBAB",!1)),Khmer:()=>new p(g("g8F9CDJHJnPf",!0)),Khojki:()=>new p(g("gwkCRCuB",!0)),Khudawadi:()=>new p(g("w1kC6BGJ",!0)),Kirat_Rai:()=>new p(g("gq7C5B",!0)),Lao:()=>new p(g("h0DBBCCCBDBCXBCCCBVBDEBCCCBFBCJBDDB",!1)),Latin:()=>new p(g("hCZBHZBwBQQGWBCeBCgOBoBEB8wGlBBHwBBGDBGMBClCBiC-HByLOORMBuEBBHccSoBB42CfBj1elDBExCBVOBxZqBBCIBCDB38TGB7gBZBHZBmhCFBCpBBCIBm61BeBHFB",!1)),Lepcha:()=>new p(g("ggH3BEOEC",!0)),Limbu:()=>new p(g("goGeBCLBFLBFEEBKB",!1)),Linear_A:()=>new p(g("gwhC2JKVLH",!0)),Linear_B:()=>new p(g("gggCLCZCSCBCODNjB6D",!0)),Lisu:()=>new p(g("wmpBvBx1eA",!0)),Lycian:()=>new p(g("g0gCc",!0)),Lydian:()=>new p(g("gpiCZGA",!0)),Mahajani:()=>new p(g("wqkCmB",!0)),Makasar:()=>new p(g("g3nCY",!0)),Malayalam:()=>new p(g("goDMCCCyBCCCFFPDZ",!0)),Mandaic:()=>new p(g("giCbDA",!0)),Manichaean:()=>new p(g("g2iCmBFL",!0)),Marchen:()=>new p(g("wjnCfDVCN",!0)),Masaram_Gondi:()=>new p(g("gonCGBCBBCrBBECCBCCBHBJJB",!1)),Medefaidrin:()=>new p(g("gy7C6C",!0)),Meetei_Mayek:()=>new p(g("g3qBWqGtBDJ",!0)),Mende_Kikakui:()=>new p(g("gg6DkGDP",!0)),Meroitic_Cursive:()=>new p(g("gtiCXFTDtB",!0)),Meroitic_Hieroglyphs:()=>new p(g("gsiCf",!0)),Miao:()=>new p(g("g47CqCF4BIQ",!0)),Modi:()=>new p(g("gwlCkCMJ",!0)),Mongolian:()=>new p(g("ggGBBDCCBSBH4CBIqBB2t-BMB",!1)),Mro:()=>new p(g("gy6CeCJFB",!0)),Multani:()=>new p(g("g0kCGBCCCBCBCOBCKB",!1)),Myanmar:()=>new p(g("ggE-EhqmBeiDfxibT",!0)),Nabataean:()=>new p(g("gkiCeJI",!0)),Nag_Mundari:()=>new p(g("wm5DpB",!0)),Nandinagari:()=>new p(g("gtmCHDtBDK",!0)),New_Tai_Lue:()=>new p(g("gsGrBFZHKEB",!0)),Newa:()=>new p(g("gglC7CCE",!0)),Nko:()=>new p(g("g+B6BDC",!0)),Nushu:()=>new p(g("h-7CvsQvsQBqMB",!1)),Nyiakeng_Puachue_Hmong:()=>new p(g("go4DsBENDJFB",!0)),Ogham:()=>new p(g("g0Fc",!0)),Ol_Chiki:()=>new p(g("wiHvB",!0)),Ol_Onal:()=>new p(g("wu5DqBFA",!0)),Old_Hungarian:()=>new p(g("gkjCyBOyBIF",!0)),Old_Italic:()=>new p(g("g4gCjBKC",!0)),Old_North_Arabian:()=>new p(g("g0iCf",!0)),Old_Permic:()=>new p(g("w6gCqB",!0)),Old_Persian:()=>new p(g("g9gCjBFN",!0)),Old_Sogdian:()=>new p(g("g4jCnB",!0)),Old_South_Arabian:()=>new p(g("gziCf",!0)),Old_Turkic:()=>new p(g("ggjCoC",!0)),Old_Uyghur:()=>new p(g("w7jCZ",!0)),Oriya:()=>new p(g("h4CCCHDBDVCGCBCEDIDBDCICFBCEDR",!0)),Osage:()=>new p(g("wlhCjBFjB",!0)),Osmanya:()=>new p(g("gkhCdDJ",!0)),Pahawh_Hmong:()=>new p(g("g46ClCLJCGCUGS",!0)),Palmyrene:()=>new p(g("gjiCf",!0)),Pau_Cin_Hau:()=>new p(g("g2mC4B",!0)),Phags_Pa:()=>new p(g("giqB3B",!0)),Phoenician:()=>new p(g("goiCbEA",!0)),Psalter_Pahlavi:()=>new p(g("g8iCRIDNG",!0)),Rejang:()=>new p(g("wpqBjBMA",!0)),Runic:()=>new p(g("g1FqCEK",!0)),Samaritan:()=>new p(g("ggCtBDO",!0)),Saurashtra:()=>new p(g("gkqBlCJL",!0)),Sharada:()=>new p(g("gskC-ChsCH",!0)),Shavian:()=>new p(g("wihCvB",!0)),Siddham:()=>new p(g("gslC1BDlB",!0)),Sidetic:()=>new p(g("gqiCZ",!0)),SignWriting:()=>new p(g("gg2DrUQECO",!0)),Sinhala:()=>new p(g("hsDCBCRBEXBCIBCDDBFBEFFBEBCCCBGBHJBDCBt-gCTB",!1)),Sogdian:()=>new p(g("w5jCpB",!0)),Sora_Sompeng:()=>new p(g("wmkCYIJ",!0)),Soyombo:()=>new p(g("wymCyC",!0)),Sundanese:()=>new p(g("g8G-BhIH",!0)),Sunuwar:()=>new p(g("g+mChBPJ",!0)),Syloti_Nagri:()=>new p(g("ggqBsB",!0)),Syriac:()=>new p(g("g4BNC7BDCxIK",!0)),Tagalog:()=>new p(g("g4FVKA",!0)),Tagbanwa:()=>new p(g("g7FMCCCB",!0)),Tai_Le:()=>new p(g("wqGdDE",!0)),Tai_Tham:()=>new p(g("gxG+BCcDKHJHN",!0)),Tai_Viet:()=>new p(g("g0qBiCZE",!0)),Tai_Yo:()=>new p(g("g25DeCVJB",!0)),Takri:()=>new p(g("g0lC5BHJ",!0)),Tamil:()=>new p(g("i8CBBCFBECBCDBEBBCCCBEEBEEBBBELBFEBECBCDBDHHPUBm+kCxBBOAB",!1)),Tangsa:()=>new p(g("wz6CuCCJ",!0)),Tangut:()=>new p(g("g-7CgBgBB+3GBhQeBiDyDB",!1)),Telugu:()=>new p(g("ggDMCCCWCPDICCCDIBCCCBDDDJII",!0)),Thaana:()=>new p(g("g8BxB",!0)),Thai:()=>new p(g("hwD5BGb",!0)),Tibetan:()=>new p(g("g4DnCCjBFmBCjBCOCGFB",!0)),Tifinagh:()=>new p(g("wpL3BIBPA",!0)),Tirhuta:()=>new p(g("gklCnCJJ",!0)),Todhri:()=>new p(g("guhCzB",!0)),Tolong_Siki:()=>new p(g("wtnCrBFJ",!0)),Toto:()=>new p(g("w04De",!0)),Tulu_Tigalari:()=>new p(g("g8kCJBCDDClBBCJBCDDCDBCJBCBBJBB",!1)),Ugaritic:()=>new p(g("g8gCdCA",!0)),Unknown:()=>new p(g("4bBBHDBICCVuMuMnBBBzBBBE4B4BBGBcDBHKBvI9B9BBmDmDBMB8BBByBBBQddBCCMEBjBEBuHJJBDDBXXICCBBBFBBKBBDBBFHBCDBDGGBaaBEEHDBDBBXIIDGDBCCGDBDBBECBCGBFCCBFBSJBEKKEXXIDDGBBLIEBCCBNBFBBNGBIEEJBBDBBXIIDGGBKKBDDBEEBFBEDBDGGBTTBIBDHHBBBEFFBBBDCCDCBDCBECBNDBGCBEFFBCCBEBCNBWEBOEEYRRBKKEFFBFBDEEDBBFBBLGBXEEYLLGBBKEEFGBDEBEFFBLLELBOEE0BEEHDBRBBbEETCBZKKCBBICBCDBHCCJFBLBBELB7BDBekBBDCCGZZCYYBGGCIILBBFfBpClBlBBCBoBlBlBQOOBjBBnGCCBDBCBB6LFFBIICFFBqBqBFBBiBFFBIICFFBQQ6BFFBkCkCBhBhBBBBbFB3CBBHBB+UCB6CGBXIBZIBVLBOEEDLB-CBBLFBLFBbFB6CGBsBEBnCJBgBNNBCBNDBCCBrBBBGKBtBDBbFBMCB-BBBiCeeBMMBEBLFBPBBvBBBNTBuCnFnFBGB9BCBQCB-BEBsBBBMHBsBEB3QBBHBBnBBBHBBJGCgBBB2BQQPBBHUUBEEKmDmDNBBcOOBBBjBNBiBOBtEDB7UVBMUB14BBB-LEBuBCCBDBCBB5BGBDNBZIBI4BI-DhBBb6C6CBKB3GZBxC3C3CBoDoDBDBsB-C-C3CIBxBuzcuzcBBB4BIB9KTB5FHB+GTB9BCBLFB5BHBnCHBNFB1DKBfCBvCMMBCBiB4B4BBHBPBBLBBoDXBdJBHBBHBBHIBIII9BDB-DBBLFBl9KLBYDByBjoIBvLBBrDlBBILBGEBbGGCGDrUfBrBFB0BUUFDBGoEoEBCC-FCBHBBHBBHBBECBIIIBIBGBBNbbUDDQBBPhBB8DEBEDBuBCB5COOBBBCuBBvBhEBeCByBOBdDBlBIBfEBsBEBfmBmBBCBPpBB-EBBLFBlBDBlBDBpBHB1BKBNQQIDDMQQIDDBBB1BLB4JIBXJBJXBHrBrBKkCBHBBCtBtBDCBCBBYpCpCBGBKvBBUDDBDBiBCBcEBclBB5BDBVBBzBDDBDBJEEeBBEDBLGBKGBhCfBoBDBNIB3BCBeBBcEBbGBFLBIvCBqC2BB0BMB0BGBvBHBLFBnBCBeHBDvGBgBrBrBEBBDPBHHBKgBBvBHBrBVBblBBdTBYIBvCDBlBIBlCJBCBBaGBLFB2BTTBGBoBIBhDVVBJBTwBwBB8BBICCFQQMFB8BEBLFBFJJBDDBXXIDDGLLBDDBEEBCCBEBCEBIBBICBGKBLCCBCCnBLLCBBCFFLDDBGBDcB9CGGBcBpCHBLlFB3BBBnBhBBmCKBLFBOSB7BFBLFBVbBcBBQDBY4FB9BjDB0CLBJBBCBBJDDfDDBNNBHBLlCBJBBvBBBMaBpCHB0CMBqCGBL1CBJ3CBjBNBLFBKuBuBPJBeCBhBBBXPPBnCBIDDtBCBCDDKHBLFBHDDmBDDHGBLFBtBDBL1HBaGBSqBqBBBBe0CBCOBzBMB8clDBwDGGBJBlGryCBkDMB3iBJB88DEBoS41GB7Bl2BB6RGBgBLLBCByCLLBEBfBBHJBnCJBLIIWEBUvNB7BlGB8CEBaBBarBBsCDB6BGBS-BBGKBIIB3mHoBBhBgDB0D8vIBFIIDkJkJBNBCcBEBBCNBFHBtMjoCBsDEBOCBKGBLBBJ76DB+HCB1NFBYOBSOBvBBBYIB1D7BB3HJBoBBBjGUBnC5DBVLBVLB4CIBamEB2CoCoCDBBCBBDBBFNNCIIiCFFBJJIddFGGCCBI1K1KBlJlJB-V-VBNBGQQBuiBBgBFBH0GBISSBIIDGGBDB-BgBBCvDBuBCBPBBLDBD-JBgBQB7BEBCvOBrB1GBsBDBC-FBgBXXBGBD-GBIFFDQQmGBBRoBBtCDBLDBDwYBlCrCB+BhGBFccDCCBCCLFFCCCBEBCDBCECEDDCBBCICDCCBFFIKFCLLSEBEGGSzBBDtIBtBDBlDLBQBBQQQmBJBvF3BBeMBtBDBKGBDNBH5EB6eCBSCBOCB7GFBNDBCOBNDB5BHBLFBpBHBfBBNDBDNBKmBB5KHBPBBOCBMCB6BCCBCBRBBNDBLGB0EoDoDBjgBBh3pBfB-oEBBv0FBBypHOBvThtCB-QhvBBs6EEBrpIm8yVBCdBhD-DBxHvw-FB",!1)),Vai:()=>new p(g("gopBrJ",!0)),Vithkuqi:()=>new p(g("wrhCKCOCGCBCKCOCGCB",!0)),Wancho:()=>new p(g("g24D5BGA",!0)),Warang_Citi:()=>new p(g("glmCyCNA",!0)),Yezidi:()=>new p(g("g0jCpBCCDB",!0)),Yi:()=>new p(g("ggoBskBE2B",!0)),Zanabazar_Square:()=>new p(g("gwmCnC",!0))})),V(cn,"FOLD_CATEGORIES",new uo({L:()=>new p(g("laA",!0)),LC:()=>new p(g("laA",!0)),Ll:()=>new p(g("hCZBmDWBCGBiBuBCEECDOCDuBCBECEBBCCCBCCBBBDDBCBBCCBEBBCBBCECBCCDCCBCCBBBCCCBEEIBBCBBCBBCOCDQCDBBCCCBBBC4BCIBBCBBDCCBCBCGC3HrBrBCEEJHHCCBCCCBCCBPBCIBkBJJCUCGDDCBBDyBBxBgBCK2BCBMCD+CCDlBBq6ClBBCGGzW1CB0kCHHBpBBDCBhK0ECKgDCKHBJFBLHBJHBJFBMGCJHBZHBJHBJHBJEBMEBMDBNEBMEBqJEEBHHxC9zC9zCBuBBxBCCBBBDGCBCBCDDJCBCgDCJCCFuqeuqeCqBCUaCoEMCE8BCLECBICFCCDCCEUCBDBCEBCOCBCBCCCBQCZs5Vs5VBYBmmBnBBpEjBB9EKBCOBCGBCBBr3ByBB+EVB75CfBhsVfBhCYBoyehBB",!1)),Lt:()=>new p(g("kOCCBCCBCClBCCtsHHBJHBJHBMQQwBAB",!1)),Lu:()=>new p(g("hDZB7BqBqBBWBCHBCuBCEECDOCDsBCDECBBBDCCDEEGDDECBDDDCCCDFFDEECDDECCGBBCBBCBBCOCBSCDBBCEECkBCEQCJDDBCCFICBEBCBBCCCBEEBCCBCBCEBDCCBDDIDDCBBEFBGLLBnFnFsBCCEEEBBBvBDBCdBCBBECBCWCBDBCGD1BvBBCgBCK0BCDMCBgDCyBlBBq6CqBBDCB5XFBjkCIBCvHvHERRzD0ECGGGC8CCBHBJFBLHBJHBJFBMGCJHBJNBzBBBNSSBPPBEEpL2B2Bs1CvBBCEEBGCHDDLiDCJCCFNNBkBBCGG0oesBCUaCoEMCE8BCLCCDICFFFCBBDSCMOCFCCDOCb9a9advCBi8UZBumBnBBpEjBB8EKBCOBCGBCBBk4ByBB+DVB75CfBhsVfB8BYBvyehBB",!1)),M:()=>new p(g("5cgBgBlgHAB",!1)),Mn:()=>new p(g("5cgBgBlgHAB",!1)),Emoji:()=>new p(g("8mJA",!0)),Extended_Pictographic:()=>new p(g("8mJA",!0)),Lowercase:()=>new p(g("hCZBmDWBCGBiBuBCEECDOCDuBCBECEBBCCCBCCBBBDDBCBBCCBEBBCBBCECBCCDCCBCCBBBCCCBEEIBBCBBCBBCOCDQCDBBCCCBBBC4BCIBBCBBDCCBCBCGCiJCCEJJHCCBBBCCCBCCBPBCIBkBJJCUCGDDCBBDyBBxBgBCK2BCBMCD+CCDlBBq6ClBBCGGzW1CB0kCHHBpBBDCBhK0ECKgDCKHBJFBLHBJHBJFBMGCJHBZHBJHBJHBJEBMEBMDBNEBMEBqJEEBHHuBPBUzZzZBYBx5BvBBxBCCBBBDGCBCBCDDJCBCgDCJCCFuqeuqeCqBCUaCoEMCE8BCLECBICFCCDCCEUCBDBCEBCOCBCBCCCBQCZs5Vs5VBYBmmBnBBpEjBB9EKBCOBCGBCBBr3ByBB+EVB75CfBhsVfBhCYBoyehBB",!1)),Math:()=>new p(g("ycGDCHHFMMDDDCHHFAB",!1)),Uppercase:()=>new p(g("hDZB7BqBqBBWBCHBCuBCEECDOCDsBCDECBBBDCCDEEGDDECBDDDCCCDFFDEECDDECCGBBCBBCBBCOCBSCDBBCEECkBCEQCJDDBCCFICBEBCBBCCCBEEBCCBCBCEBDCCBDDIDDCBBEFBGLLBnFnFsBCCEEEBBBvBDBCdBCBBECBCWCBDBCGD1BvBBCgBCK0BCDMCBgDCyBlBBq6CqBBDCB5XFBjkCIBCvHvHERRzD0ECGGGC8CCBHBJFBLHBJHBJFBMGCJHBJNBzBBBNSSBPPBEEpLiBiBBOBFsasaBYBn6BvBBCEEBGCHDDLiDCJCCFNNBkBBCGG0oesBCUaCoEMCE8BCLCCDICFFFCBBDSCMOCFCCDOCb9a9advCBi8UZBumBnBBpEjBB8EKBCOBCGBCBBk4ByBB+DVB75CfBhsVfB8BYBvyehBB",!1))})),V(cn,"FOLD_SCRIPT",new uo({Common:()=>new p(g("8cgBgB",!1)),Greek:()=>new p(g("1FwUwU",!1)),Inherited:()=>new p(g("5cgBgBlgHAB",!1))})),cn),de,J=(de=class{static isUnsearchable(e){return e===de.RUNE_ERROR||e>=de.MIN_HIGH_SURROGATE&&e<=de.MAX_LOW_SURROGATE}static is32(e,t){let r=0,s=e.length;for(;r<s;){let i=r+Math.floor((s-r)/2),a=e.getLo(i),u=e.getHi(i);if(a<=t&&t<=u){let c=e.getStride(i);return(t-a)%c===0}t<a?s=i:r=i+1}return!1}static is(e,t){if(t<=de.MAX_LATIN1){for(let r=0;r<e.length;r++){if(t>e.getHi(r))continue;let s=e.getLo(r);if(t<s)return!1;let i=e.getStride(r);return(t-s)%i===0}return!1}return e.length>0&&t>=e.getLo(0)&&de.is32(e,t)}static isPrint(e){return e<=de.MAX_LATIN1?e>=32&&e<de.MAX_ASCII||e>=161&&e!==173:de.is(ft.Print,e)}static simpleFold(e){if(ft.CASE_ORBIT.has(e))return ft.CASE_ORBIT.get(e);if(e<=de.MAX_ASCII){let t=F.toLowerCase(e);return t!==e?t:F.toUpperCase(e)}return e}static equalsIgnoreCase(e,t){if(e===t)return!0;if(e<0||t<0)return!1;if(e<=de.MAX_ASCII&&t<=de.MAX_ASCII)return 65<=e&&e<=90&&(e|=32),65<=t&&t<=90&&(t|=32),e===t;for(let r=de.simpleFold(e);r!==e;r=de.simpleFold(r))if(r===t)return!0;return!1}},V(de,"MAX_RUNE",1114111),V(de,"RUNE_ERROR",65533),V(de,"MAX_ASCII",127),V(de,"MAX_LATIN1",255),V(de,"MAX_BMP",65535),V(de,"MIN_FOLD",65),V(de,"MAX_FOLD",125251),V(de,"MIN_HIGH_SURROGATE",55296),V(de,"MAX_HIGH_SURROGATE",56319),V(de,"MIN_LOW_SURROGATE",56320),V(de,"MAX_LOW_SURROGATE",57343),V(de,"MIN_SUPPLEMENTARY_CODE_POINT",65536),de),Gs=class extends Error{constructor(n){super(n),this.name="RE2JSException"}},Ce=class extends Gs{constructor(n,e=null){let t=`error parsing regexp: ${n}`;e&&(t+=`: \`${e}\``),super(t),this.name="RE2JSSyntaxException",this.message=t,this.error=n,this.input=e}getDescription(){return this.error}getPattern(){return this.input}},ks=class extends Gs{constructor(n){super(n),this.name="RE2JSCompileException"}},at=class extends Gs{constructor(n){super(n),this.name="RE2JSGroupException"}},eC=class extends Gs{constructor(n){super(n),this.name="RE2JSFlagsException"}},po=class extends Gs{constructor(n){super(n),this.name="RE2JSInternalException"}},Ju=256,tC=new Uint8Array(Ju);for(let n=0;n<Ju;n++)tC[n]=97<=n&&n<=122||65<=n&&n<=90||48<=n&&n<=57||n===95?1:0;var Vu=null,ku=null,fe,q=(fe=class{static emptyInts(){return[]}static isString(e){return typeof e=="string"||Object.prototype.toString.call(e)==="[object String]"}static typeName(e){return e===null||typeof e!="object"&&typeof e!="function"?e===null?"null":typeof e:Object.prototype.toString.call(e).slice(8,-1)}static checkPattern(e){if(!fe.isString(e))throw new TypeError(`The pattern must be a string, not ${fe.typeName(e)} (RE2JS.translateRegExp() converts a RegExp)`)}static checkInput(e){if(!fe.isString(e)&&!fe.isByteArray(e))throw new TypeError(`The input must be a string or a byte array (Uint8Array or number[]), not ${fe.typeName(e)}`)}static checkFlags(e){let t=qe.MULTILINE|qe.DOTALL|qe.CASE_INSENSITIVE|qe.DISABLE_UNICODE_GROUPS|qe.LONGEST_MATCH|qe.LOOKBEHINDS;if(!Number.isInteger(e)||e&~t)throw new eC("Flags should only be a combination of MULTILINE, DOTALL, CASE_INSENSITIVE, DISABLE_UNICODE_GROUPS, LONGEST_MATCH, LOOKBEHINDS")}static isByteArray(e){return Array.isArray(e)||Object.prototype.toString.call(e)==="[object Uint8Array]"}static isalnum(e){return F.CODES[0]<=e&&e<=F.CODES[9]||F.CODES.a<=e&&e<=F.CODES.z||F.CODES.A<=e&&e<=F.CODES.Z}static unhex(e){return F.CODES[0]<=e&&e<=F.CODES[9]?e-F.CODES[0]:F.CODES.a<=e&&e<=F.CODES.f?e-F.CODES.a+10:F.CODES.A<=e&&e<=F.CODES.F?e-F.CODES.A+10:-1}static escapeRune(e){let t="";if(J.isPrint(e))fe.METACHARACTERS.indexOf(String.fromCodePoint(e))>=0&&(t+="\\"),t+=String.fromCodePoint(e);else switch(e){case F.CODES['"']:t+='\\"';break;case F.CODES["\\"]:t+="\\\\";break;case F.CODES["	"]:t+="\\t";break;case F.CODES[`
+`]:t+="\\n";break;case F.CODES["\r"]:t+="\\r";break;case F.CODES["\b"]:t+="\\b";break;case F.CODES["\f"]:t+="\\f";break;default:{let r=e.toString(16);e<256?(t+="\\x",r.length===1&&(t+="0"),t+=r):t+=`\\x{${r}}`;break}}return t}static stringToRunes(e){let t=String(e),r=[],s=0;for(;s<t.length;){let i=t.codePointAt(s);r.push(i),s+=i>J.MAX_BMP?2:1}return new Int32Array(r)}static runeToString(e){return String.fromCodePoint(e)}static isWordRune(e){return e<Ju?tC[e]===1:!1}static emptyOpContext(e,t){let r=0;return e<0&&(r|=fe.EMPTY_BEGIN_TEXT|fe.EMPTY_BEGIN_LINE),e===10&&(r|=fe.EMPTY_BEGIN_LINE),t<0&&(r|=fe.EMPTY_END_TEXT|fe.EMPTY_END_LINE),t===10&&(r|=fe.EMPTY_END_LINE),fe.isWordRune(e)!==fe.isWordRune(t)?r|=fe.EMPTY_WORD_BOUNDARY:r|=fe.EMPTY_NO_WORD_BOUNDARY,r}static quoteMeta(e){return e.split("").map(t=>fe.METACHARACTERS.indexOf(t)>=0?`\\${t}`:t).join("")}static charCount(e){return e>J.MAX_BMP?2:1}static toArray(e){let t=e.length,r=new Array(t);for(let s=0;s<t;s++)r[s]=e[s];return r}static stringToUtf8ByteArray(e){if(globalThis.TextEncoder)return Vu||(Vu=new TextEncoder),Vu.encode(e);{let t=[],r=0;for(let s=0;s<e.length;s++){let i=e.charCodeAt(s);i<128?t[r++]=i:i<2048?(t[r++]=i>>6|192,t[r++]=i&63|128):(i&64512)===J.MIN_HIGH_SURROGATE&&s+1<e.length&&(e.charCodeAt(s+1)&64512)===J.MIN_LOW_SURROGATE?(i=J.MIN_SUPPLEMENTARY_CODE_POINT+((i&1023)<<10)+(e.charCodeAt(++s)&1023),t[r++]=i>>18|240,t[r++]=i>>12&63|128,t[r++]=i>>6&63|128,t[r++]=i&63|128):(t[r++]=i>>12|224,t[r++]=i>>6&63|128,t[r++]=i&63|128)}return t}}static utf8ByteArrayToString(e){if(globalThis.TextDecoder){ku||(ku=new TextDecoder("utf-8"));let t=e instanceof Uint8Array?e:new Uint8Array(e);return ku.decode(t)}else{let t=[],r=0,s=0;for(;r<e.length;){let i=e[r++];if(i<128)t[s++]=String.fromCharCode(i);else if(i>191&&i<224){let a=e[r++];t[s++]=String.fromCharCode((i&31)<<6|a&63)}else if(i>239&&i<365){let a=e[r++],u=e[r++],c=e[r++],l=((i&7)<<18|(a&63)<<12|(u&63)<<6|c&63)-J.MIN_SUPPLEMENTARY_CODE_POINT;t[s++]=String.fromCharCode(J.MIN_HIGH_SURROGATE+(l>>10)),t[s++]=String.fromCharCode(J.MIN_LOW_SURROGATE+(l&1023))}else{let a=e[r++],u=e[r++];t[s++]=String.fromCharCode((i&15)<<12|(a&63)<<6|u&63)}}return t.join("")}}},V(fe,"METACHARACTERS","\\.+*?()|[]{}^$"),V(fe,"EMPTY_BEGIN_LINE",1),V(fe,"EMPTY_END_LINE",2),V(fe,"EMPTY_BEGIN_TEXT",4),V(fe,"EMPTY_END_TEXT",8),V(fe,"EMPTY_WORD_BOUNDARY",16),V(fe,"EMPTY_NO_WORD_BOUNDARY",32),V(fe,"EMPTY_ALL",-1),fe),nC=(n=[],e=0)=>{let t=Object.create(null);for(let r=0;r<n.length;r++){let s=n[r],i=e+r;t[s]=i,t[i]=s}return Object.freeze(t)},Bn,Kn=(Bn=class{getEncoding(){throw Error("not implemented")}asCharSequence(){throw Error("not implemented")}asBytes(){throw Error("not implemented")}length(){throw Error("not implemented")}isUTF8Encoding(){return this.getEncoding()===Bn.Encoding.UTF_8}isUTF16Encoding(){return this.getEncoding()===Bn.Encoding.UTF_16}},V(Bn,"Encoding",nC(["UTF_16","UTF_8"])),Bn),Dd=class extends Kn{constructor(n=null){super(),this.bytes=n}getEncoding(){return Kn.Encoding.UTF_8}asCharSequence(){return q.utf8ByteArrayToString(this.bytes)}asBytes(){return this.bytes}length(){return this.bytes.length}},hD=class extends Kn{constructor(n=null){super(),this.charSequence=n}getEncoding(){return Kn.Encoding.UTF_16}asCharSequence(){return this.charSequence}asBytes(){return q.stringToUtf8ByteArray(this.charSequence.toString())}length(){return this.charSequence.length}},qn=class{static utf16(n){return q.checkInput(n),new hD(n)}static utf8(n){return q.isByteArray(n)?new Dd(n):new Dd(q.stringToUtf8ByteArray(n))}},nt=class{static EOF(){return-8}constructor(){this.start=0,this.end=0}canCheckPrefix(){return!0}endPos(){return this.end-this.start}hasString(){return!1}hasAnyString(){return!1}prefixLength(){return 0}},vt,fD=(vt=class extends nt{constructor(e,t=0,r=e.length){super(),this.bytes=e,this.start=t,this.end=r}hasString(e,t){let r=e.bytes;if(r.length===0)return!0;let s=this.indexOf(this.bytes,r,this.start+t);return s!==-1&&s<=this.end-r.length}hasAnyString(e,t){return e.automaton8().searchUTF8(this.bytes,this.start+t,this.end)}step(e){if(e+=this.start,e>=this.end)return nt.EOF();let t=this.bytes[e]&255;if(t<128)return t<<3|1;let r,s,i=128,a=191;if(t>=194&&t<=223)r=2,s=t&31;else if(t>=224&&t<=239)r=3,s=t&15,t===224?i=160:t===237&&(a=159);else if(t>=240&&t<=244)r=4,s=t&7,t===240?i=144:t===244&&(a=143);else return vt.RUNE_ERROR_STEP;if(e+r>this.end)return vt.RUNE_ERROR_STEP;let u=this.bytes[e+1]&255;if(u<i||u>a)return vt.RUNE_ERROR_STEP;if(s=s<<6|u&63,r>2){let c=this.bytes[e+2]&255;if((c&192)!==128)return vt.RUNE_ERROR_STEP;if(s=s<<6|c&63,r>3){let l=this.bytes[e+3]&255;if((l&192)!==128)return vt.RUNE_ERROR_STEP;s=s<<6|l&63}}return s<<3|r}index(e,t){t+=this.start;let r=this.indexOf(this.bytes,e.prefixUTF8,t);return r<0?r:r-t}context(e){e+=this.start;let t=-1;if(e>this.start&&e<=this.end){let s=e-1;if(t=this.bytes[s--],t>=128){let i=e-4;for(i<this.start&&(i=this.start);s>=i&&(this.bytes[s]&192)===128;)s--;s<this.start&&(s=this.start);let a=this.step(s-this.start);t=s+(a&7)===e?a>>3:J.RUNE_ERROR}}let r=e<this.end?this.step(e-this.start)>>3:-1;return q.emptyOpContext(t,r)}indexOf(e,t,r=0){let s=t.length;if(s===0)return r<=this.end?r:-1;let i=t[0],a=this.end-s,u=typeof e.indexOf=="function",c=r;for(;c<=a;){if(u){if(c=e.indexOf(i,c),c===-1||c>a)return-1}else{for(;c<=a&&e[c]!==i;)c++;if(c>a)return-1}let l=!0;for(let f=1;f<s;f++)if(e[c+f]!==t[f]){l=!1;break}if(l)return c;c++}return-1}prefixLength(e){return e.prefixUTF8.length}},V(vt,"RUNE_ERROR_STEP",J.RUNE_ERROR<<3|1),vt),dD=class extends nt{constructor(n,e=0,t=n.length){super(),this.charSequence=n,this.start=e,this.end=t}hasString(n,e){let t=this.charSequence.indexOf(n.str,this.start+e);return t!==-1&&t<=this.end-n.str.length}hasAnyString(n,e){return n.automaton16().searchUTF16(this.charSequence,this.start+e,this.end)}step(n){if(n+=this.start,n>=this.end)return nt.EOF();let e=this.charSequence.charCodeAt(n);if(e<J.MIN_HIGH_SURROGATE||e>J.MAX_HIGH_SURROGATE||n+1>=this.end)return e<<3|1;let t=this.charSequence.charCodeAt(n+1);return t>=J.MIN_LOW_SURROGATE&&t<=J.MAX_LOW_SURROGATE?(e-J.MIN_HIGH_SURROGATE)*1024+(t-J.MIN_LOW_SURROGATE)+J.MIN_SUPPLEMENTARY_CODE_POINT<<3|2:e<<3|1}index(n,e){e+=this.start;let t=this.charSequence.indexOf(n.prefix,e);return t<0||t>this.end-n.prefix.length?-1:t-e}context(n){n+=this.start;let e=n>this.start&&n<=this.end?this.charSequence.charCodeAt(n-1):-1,t=n<this.end?this.charSequence.charCodeAt(n):-1;return q.emptyOpContext(e,t)}prefixLength(n){return n.prefix.length}},me=class{static fromUTF8(n,e=0,t=n.length){return new fD(n,e,t)}static fromUTF16(n,e=0,t=void 0){return q.checkInput(n),new dD(n,e,t??n.length)}},jn,yd=(jn=class{static quoteReplacement(e,t=!1){return t?e.indexOf("\\")<0&&e.indexOf("$")<0?e:e.split("").map(r=>{let s=r.codePointAt(0);return s===F.CODES["\\"]||s===F.CODES.$?`\\${r}`:r}).join(""):e.indexOf("$")<0?e:e.split("").map(r=>r.codePointAt(0)===F.CODES.$?"$$":r).join("")}constructor(e,t){if(e===null)throw new Error("pattern is null");this.patternInput=e;let r=this.patternInput.re2();this.patternGroupCount=r.numberOfCapturingGroups(),this.groups=[],this.namedGroups=r.namedGroups,this.hasNamedGroups=Object.keys(this.namedGroups).length>0,this.numberOfInstructions=r.numberOfInstructions(),this.lookbehindState=null,t instanceof Kn?this.resetMatcherInput(t):q.isByteArray(t)?this.resetMatcherInput(qn.utf8(t)):this.resetMatcherInput(qn.utf16(t))}pattern(){return this.patternInput}reset(){return this.matcherInputLength=this.matcherInput.length(),this.appendPos=0,this.hasMatch=!1,this.hasGroups=!1,this.anchorFlag=0,this}resetMatcherInput(e){if(e===null)throw new Error("input is null");return e instanceof Kn||(q.isByteArray(e)?e=qn.utf8(e):e=qn.utf16(e)),this.matcherInput=e,this.lookbehindState!==null?this.lookbehindState.reset():this.lookbehindState=this.patternInput.re2().createLookbehindState(),this.reset(),this}start(e=0){if(typeof e=="string"){let t=this.namedGroups[e];if(!Number.isFinite(t))throw new at(`group '${e}' not found`);e=t}return this.loadGroup(e),this.groups[2*e]}end(e=0){if(typeof e=="string"){let t=this.namedGroups[e];if(!Number.isFinite(t))throw new at(`group '${e}' not found`);e=t}return this.loadGroup(e),this.groups[2*e+1]}programSize(){return this.numberOfInstructions}group(e=0){if(typeof e=="string"){let s=this.namedGroups[e];if(!Number.isFinite(s))throw new at(`group '${e}' not found`);e=s}let t=this.start(e),r=this.end(e);return t<0&&r<0?null:this.substring(t,r)}getNamedGroups(){if(!this.hasMatch)throw new at("perhaps no match attempted");let e=Object.create(null);for(let t of Object.keys(this.namedGroups))e[t]=this.group(t);return e}groupCount(){return this.patternGroupCount}loadGroup(e){if(!Number.isInteger(e)||e<0||e>this.patternGroupCount)throw new at(`Group index out of bounds: ${e}`);if(!this.hasMatch)throw new at("perhaps no match attempted");if(e===0||this.hasGroups)return;let t=this.matcherInputLength,r=this.patternInput.re2().matchMachineInput(this.matcherInput,this.groups[0],t,this.anchorFlag,1+this.patternGroupCount,this.lookbehindState);if(!r[0])throw new at("inconsistency in matching group data");this.groups=r[1],this.hasGroups=!0}matches(){return this.genMatch(0,P.ANCHOR_BOTH)}lookingAt(){return this.genMatch(0,P.ANCHOR_START)}find(e=null){if(e!==null){if(!Number.isInteger(e)||e<0||e>this.matcherInputLength)throw new at(`start index out of bounds: ${e}`);return this.reset(),this.genMatch(e,0)}if(e=0,this.hasMatch&&(e=this.groups[1],this.groups[0]===this.groups[1])){let t=(this.matcherInput.isUTF16Encoding()?me.fromUTF16(this.matcherInput.asCharSequence(),0,this.matcherInputLength):me.fromUTF8(this.matcherInput.asBytes(),0,this.matcherInputLength)).step(e);t<0?e++:e+=t&7}return this.genMatch(e,P.UNANCHORED)}genMatch(e,t){let r=this.patternInput.re2().matchMachineInput(this.matcherInput,e,this.matcherInputLength,t,1,this.lookbehindState);return r[0]?(this.groups=r[1],this.hasMatch=!0,this.hasGroups=this.patternGroupCount===0,this.anchorFlag=t,!0):(this.hasMatch=!1,!1)}substring(e,t){return this.matcherInput.isUTF8Encoding()?q.utf8ByteArrayToString(this.matcherInput.asBytes().slice(e,t)):this.matcherInput.asCharSequence().substring(e,t).toString()}inputLength(){return this.matcherInputLength}appendReplacement(e,t=!1){let r="",s=this.start(),i=this.end();return this.appendPos<s&&(r+=this.substring(this.appendPos,s)),this.appendPos=i,r+=t?this.appendReplacementInternalJava(e):this.appendReplacementInternalJs(e),r}appendReplacementInternalJava(e){let t="",r=0,s=e.length,i=0;for(;i<s;){let a=e.codePointAt(i);if(a===F.CODES["\\"]){if(r<i&&(t+=e.substring(r,i)),i++,i>=s)throw new at("character to be escaped is missing");r=i,i++;continue}if(a===F.CODES.$){if(r<i&&(t+=e.substring(r,i)),i+1>=s)throw new at("Illegal group reference: group index is missing");let u=e.codePointAt(i+1);if(F.CODES[0]<=u&&u<=F.CODES[9]){let c=u-F.CODES[0],l=i+2;for(;l<s;l++){let C=e.codePointAt(l);if(C<F.CODES[0]||C>F.CODES[9]||c*10+C-F.CODES[0]>this.patternGroupCount)break;c=c*10+C-F.CODES[0]}if(c>this.patternGroupCount)throw new at(`n > number of groups: ${c}`);let f=this.group(c);f!==null&&(t+=f),i=l,r=i}else if(u===F.CODES["{"]){let c=i+2;for(;c<s&&e.codePointAt(c)!==F.CODES["}"];)c++;if(c>=s)throw new at("named capture group is missing trailing '}'");let l=e.substring(i+2,c),f=this.group(l);f!==null&&(t+=f),i=c+1,r=i}else throw new at("Illegal group reference");continue}i++}return r<s&&(t+=e.substring(r,s)),t}appendReplacementInternalJs(e){let t=a=>a>=48&&a<=57,r=this.patternGroupCount,s="",i=0;for(;i<e.length;){let a=e.indexOf("$",i);if(a<0)break;s+=e.substring(i,a),i=a;let u=e.charCodeAt(i+1);if(u===F.CODES.$)s+="$",i+=2;else if(u===F.CODES["&"])s+=this.group(0),i+=2;else if(u===F.CODES["`"])s+=this.substring(0,this.start(0)),i+=2;else if(u===F.CODES["'"])s+=this.substring(this.end(0),this.matcherInputLength),i+=2;else if(t(u)){let c=1,l=u-48,f=e.charCodeAt(i+2);if(t(f)&&l*10+f-48<=r&&(c=2,l=l*10+f-48),l>=1&&l<=r){let C=this.group(l);C!==null&&(s+=C)}else s+=e.substring(i,i+1+c);i+=1+c}else if(u===F.CODES["<"]&&this.hasNamedGroups){let c=e.indexOf(">",i+2);if(c<0)s+="$<",i+=2;else{let l=e.substring(i+2,c);if(Object.hasOwn(this.namedGroups,l)){let f=this.group(l);f!==null&&(s+=f)}i=c+1}}else s+="$",i+=1}return s+e.substring(i)}appendTail(){return this.substring(this.appendPos,this.matcherInputLength)}replaceAll(e,t=!1){return this.replace(e,!0,t)}replaceFirst(e,t=!1){return this.replace(e,!1,t)}replace(e,t=!0,r=!1){let s="";this.reset();let i=typeof e=="function",a=null;if(i){if(this.groupCount()>=jn.MAX_REPLACER_ARGS)throw new at("Too many capture groups to safely invoke replacer function");a=this.matcherInput.isUTF8Encoding()?this.matcherInput.asBytes():this.matcherInput.asCharSequence()}for(;this.find()&&(s+=i?this.appendReplacementFunc(e,a):this.appendReplacement(e,r),!!t););return s+=this.appendTail(),s}appendReplacementFunc(e,t){let r="",s=this.start(),i=this.end();this.appendPos<s&&(r+=this.substring(this.appendPos,s)),this.appendPos=i;let a=this.matchArray();return a.push(s,t),this.hasNamedGroups&&a.push(this.namedGroupsObject()),r+=String(e(...a)),r}matchArray(){let e=[this.group(0)];for(let t=1;t<=this.patternGroupCount;t++){let r=this.group(t);e.push(r===null?void 0:r)}return e}namedGroupsObject(){if(!this.hasNamedGroups)return;let e=this.getNamedGroups();for(let t in e)e[t]===null&&(e[t]=void 0);return e}},V(jn,"MAX_REPLACER_ARGS",65535),jn),ae,x=(ae=class{static isRuneOp(e){return ae.RUNE<=e&&e<=ae.RUNE_ANY_NOT_NL}static escapeRunes(e){let t='"';for(let r of e)t+=q.escapeRune(r);return t+='"',t}constructor(e){this.op=e,this.out=0,this.arg=0,this.runes=new Int32Array(0),this.next=null}matchRune(e){if(this.runes.length===1){let a=this.runes[0];return this.arg&P.FOLD_CASE?J.equalsIgnoreCase(a,e):e===a}let t=this.runes.length;if(t===0)return!1;if(t===2||t===4||t===6||t===8){for(let a=0;a<t;a+=2){if(e<this.runes[a])return!1;if(e<=this.runes[a+1])return!0}return!1}let r=0,s=t>>1;for(;s>1;){let a=s>>1;r+=this.runes[r+a<<1]<=e?a:0,s-=a}r+=this.runes[r<<1]<=e?1:0;let i=r-1;return i>=0&&e<=this.runes[i<<1|1]}matchRunePos(e){if(this.runes.length===1){let a=this.runes[0];return this.arg&P.FOLD_CASE?J.equalsIgnoreCase(a,e)?0:-1:e===a?0:-1}let t=this.runes.length;if(t===0)return-1;if(t===2||t===4||t===6||t===8){for(let a=0;a<t;a+=2){if(e<this.runes[a])return-1;if(e<=this.runes[a+1])return Math.floor(a/2)}return-1}let r=0,s=t>>1;for(;s>1;){let a=s>>1;r+=this.runes[r+a<<1]<=e?a:0,s-=a}r+=this.runes[r<<1]<=e?1:0;let i=r-1;return i>=0&&e<=this.runes[i<<1|1]?i:-1}toString(){switch(this.op){case ae.ALT:return`alt -> ${this.out}, ${this.arg}`;case ae.ALT_MATCH:return`altmatch -> ${this.out}, ${this.arg}`;case ae.CAPTURE:return`cap ${this.arg} -> ${this.out}`;case ae.EMPTY_WIDTH:return`empty ${this.arg} -> ${this.out}`;case ae.MATCH:return`match${this.arg!==0?` ${this.arg}`:""}`;case ae.FAIL:return"fail";case ae.NOP:return`nop -> ${this.out}`;case ae.LB_WRITE:return`lbwrite ${this.arg} -> ${this.out}`;case ae.LB_CHECK:return`lbcheck ${this.arg} -> ${this.out}`;case ae.RUNE:return this.runes===null?"rune <null>":["rune ",ae.escapeRunes(this.runes),this.arg&P.FOLD_CASE?"/i":""," -> ",this.out].join("");case ae.RUNE1:return`rune1 ${ae.escapeRunes(this.runes)} -> ${this.out}`;case ae.RUNE_ANY:return`any -> ${this.out}`;case ae.RUNE_ANY_NOT_NL:return`anynotnl -> ${this.out}`;default:throw new Error("unhandled case in Inst.toString")}}},V(ae,"ALT",1),V(ae,"ALT_MATCH",2),V(ae,"CAPTURE",3),V(ae,"EMPTY_WIDTH",4),V(ae,"FAIL",5),V(ae,"MATCH",6),V(ae,"NOP",7),V(ae,"RUNE",8),V(ae,"RUNE1",9),V(ae,"RUNE_ANY",10),V(ae,"RUNE_ANY_NOT_NL",11),V(ae,"LB_WRITE",12),V(ae,"LB_CHECK",13),ae),Jn,wd=(Jn=class{constructor(e){this.sparse=new Int32Array(e),this.densePcs=new Int32Array(e),this.denseCaps=null,this.size=0,this.ncap=0,this.mainThreads=0}init(e){this.ncap=e;let t=Math.min(this.densePcs.length,Jn.INITIAL_THREADS)*e;(!this.denseCaps||this.denseCaps.length<t)&&(this.denseCaps=new Int32Array(t))}growCaps(e){let t=this.densePcs.length*this.ncap,r=new Int32Array(Math.min(t,Math.max(e,2*this.denseCaps.length)));r.set(this.denseCaps),this.denseCaps=r}contains(e){let t=this.sparse[e];return t<this.size&&this.densePcs[t]===e}isEmpty(){return this.size===0}add(e){let t=this.size++;return this.sparse[e]=t,this.densePcs[t]=e,t}clear(){this.size=0,this.mainThreads=0}toString(){let e="{";for(let t=0;t<this.size;t++)t!==0&&(e+=", "),e+=this.densePcs[t];return e+="}",e}},V(Jn,"INITIAL_THREADS",32),Jn),CD=class{constructor(n){this.pos=-1,this.pcs=new Int32Array(n.numInst()),this.size=0,this.lbTable=new Int32Array(n.numLb+1)}reset(){this.pos=-1,this.size=0}},rC=class sC{static fromRE2(e){let t=new sC;return t.prog=e.prog,t.re2=e,t.q0=new wd(t.prog.numInst()),t.q1=new wd(t.prog.numInst()),t.addStack=new Int32Array(2*(t.prog.numInst()+1)),t.matched=!1,t.matchcap=new Int32Array(t.prog.numCap<2?2:t.prog.numCap),t.ncap=0,t}constructor(){this.prog=null,this.re2=null,this.q0=null,this.q1=null,this.addStack=null,this.matched=!1,this.matchcap=null,this.ncap=0,this.lbTable=null}init(e){this.ncap=e,e>this.matchcap.length?this.matchcap=new Int32Array(e).fill(-1):this.matchcap.fill(-1),this.q0.init(e),this.q1.init(e),this.prog.numLb>0&&((!this.lbTable||this.lbTable.length<this.prog.numLb+1)&&(this.lbTable=new Int32Array(this.prog.numLb+1)),this.lbTable.fill(-1))}submatches(){return this.ncap===0?q.emptyInts():q.toArray(this.matchcap.subarray(0,this.ncap))}match(e,t,r,s=null){let i=this.re2.cond;if(i===q.EMPTY_ALL||(r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&t!==0)return!1;this.matched=!1,this.matchcap.fill(-1);let a=this.prog.numLb>0,u=t,c=t,l=!1;a&&(s!==null&&s.pos>=0&&s.pos<=t?(c=s.pos,l=!0):c=0);let f=a&&s!==null,C=this.q0,A=this.q1,R=e.step(c),_=R>>3,L=R&7,G=-1,z=0;R!==nt.EOF()&&(R=e.step(c+L),G=R>>3,z=R&7);let W;for(c===0?W=q.emptyOpContext(-1,_):W=e.context(c),a&&(l?this.restoreLookbehinds(s,C,W):this.spawnLookbehinds(C,c,W));;){if(C.mainThreads===0){if(i&q.EMPTY_BEGIN_TEXT&&c!==0||(r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&c!==0||this.matched)break;if(this.prog.numLb===0&&C.isEmpty()&&this.re2.prefix.length!==0&&G!==this.re2.prefixRune&&e.canCheckPrefix()){let Ne=e.index(this.re2,c);if(Ne<0)break;c+=Ne,R=e.step(c),_=R>>3,L=R&7,R=e.step(c+L),G=R>>3,z=R&7,W=e.context(c)}}c>=u&&(f&&(this.saveLookbehinds(s,C,c),f=!1),!this.matched&&(c===0||r===P.UNANCHORED)&&(this.ncap>0&&(this.matchcap[0]=c),this.add(C,this.prog.start,c,this.matchcap,0,W)));let $=c+L;if(W=e.context($),this.step(C,A,c,$,_,W,r,c===e.endPos()),L===0||this.ncap===0&&this.matched)break;c+=L,_=G,L=z,_!==-1&&(R=e.step(c+L),G=R>>3,z=R&7);let ne=C;C=A,A=ne}return C.clear(),A.clear(),this.matched}matchSet(e,t,r){let s=this.re2.cond;if(s===q.EMPTY_ALL)return[];if((r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&t!==0)return[];let i=this.prog.numLb>0?0:t,a=t,u=this.q0,c=this.q1,l=e.step(i),f=l>>3,C=l&7,A=-1,R=0;l!==nt.EOF()&&(l=e.step(i+C),A=l>>3,R=l&7);let _=i===0?q.emptyOpContext(-1,f):e.context(i),L=new Set;for(this.prog.numLb>0&&this.spawnLookbehinds(u,i,_);!(u.mainThreads===0&&(s&q.EMPTY_BEGIN_TEXT&&i!==0||(r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&i!==0));){(i===0||r===P.UNANCHORED)&&i>=a&&this.add(u,this.prog.start,i,this.matchcap,0,_);let G=i+C;_=e.context(G);for(let W=0;W<u.size;W++){let $=u.densePcs[W],ne=this.prog.inst[$],Ne=W*this.ncap,_e=!1;switch(ne.op){case x.MATCH:if(r===P.ANCHOR_BOTH&&i!==e.endPos())break;L.add(ne.arg);break;case x.RUNE:_e=ne.matchRune(f);break;case x.RUNE1:_e=f===ne.runes[0];break;case x.RUNE_ANY:_e=!0;break;case x.RUNE_ANY_NOT_NL:_e=f!==10;break;default:continue}_e&&this.add(c,ne.out,G,u.denseCaps,Ne,_)}if(u.clear(),C===0)break;i+=C,f=A,C=R,f!==-1&&(l=e.step(i+C),A=l>>3,R=l&7);let z=u;u=c,c=z}return c.clear(),Array.from(L).sort((G,z)=>G-z)}step(e,t,r,s,i,a,u,c){let l=this.re2.longest;for(let f=0;f<e.size;f++){let C=e.densePcs[f],A=f*this.ncap;if(l&&this.matched&&this.ncap>0&&this.matchcap[0]<e.denseCaps[A])continue;let R=this.prog.inst[C],_=!1;switch(R.op){case x.MATCH:if(u===P.ANCHOR_BOTH&&!c)break;if(this.ncap>0&&(!l||!this.matched||this.matchcap[1]<r)){e.denseCaps[A+1]=r;for(let L=0;L<this.ncap;L++)this.matchcap[L]=e.denseCaps[A+L]}l||(e.size=0),this.matched=!0;break;case x.RUNE:_=R.matchRune(i);break;case x.RUNE1:_=i===R.runes[0];break;case x.RUNE_ANY:_=!0;break;case x.RUNE_ANY_NOT_NL:_=i!==10;break;default:continue}_&&this.add(t,R.out,s,e.denseCaps,A,a)}e.clear()}spawnLookbehinds(e,t,r){for(let s=0;s<this.prog.lbStarts.length;s++)this.add(e,this.prog.lbStarts[s],t,this.matchcap,0,r)}restoreLookbehinds(e,t,r){this.lbTable.set(e.lbTable);for(let s=0;s<e.size;s++)this.add(t,e.pcs[s],e.pos,this.matchcap,0,r)}saveLookbehinds(e,t,r){let s=0;for(let i=0;i<t.size;i++){let a=t.densePcs[i];this.prog.lbInst[a]===1&&x.isRuneOp(this.prog.inst[a].op)&&(e.pcs[s++]=a)}e.size=s,e.pos=r,e.lbTable.set(this.lbTable)}add(e,t,r,s,i,a){let u=this.addStack,c=0;for(;;){for(;t!==0&&!e.contains(t);){let f=e.add(t),C=this.prog.inst[t];switch(C.op){case x.FAIL:t=0;break;case x.ALT:case x.ALT_MATCH:u[c++]=C.arg,u[c++]=0,t=C.out;break;case x.EMPTY_WIDTH:t=C.arg&~a?0:C.out;break;case x.NOP:t=C.out;break;case x.CAPTURE:C.arg<this.ncap&&(u[c++]=-C.arg-1,u[c++]=s[i+C.arg],s[i+C.arg]=r),t=C.out;break;case x.LB_WRITE:this.lbTable[Math.abs(C.arg)]=r,t=C.out;break;case x.LB_CHECK:C.arg>0?t=this.lbTable[C.arg]===r?C.out:0:t=this.lbTable[-C.arg]!==r?C.out:0;break;case x.MATCH:case x.RUNE:case x.RUNE1:case x.RUNE_ANY:case x.RUNE_ANY_NOT_NL:if(this.prog.lbInst[t]===0&&e.mainThreads++,this.ncap>0){let A=f*this.ncap;A+this.ncap>e.denseCaps.length&&e.growCaps(A+this.ncap);for(let R=0;R<this.ncap;R++)e.denseCaps[A+R]=s[i+R]}t=0;break;default:throw new po("unhandled")}}if(c===0)return;c-=2;let l=u[c];l<0?(s[i-l-1]=u[c+1],t=0):t=l}}},pD=(n,e,t)=>{let r=-2128831035;for(let s=0;s<n.length;s++)r^=n[s],r=Math.imul(r,16777619);r^=e,r=Math.imul(r,16777619);for(let s=0;s<t.length;s++)r^=t[s],r=Math.imul(r,16777619);return r},Id=(n,e)=>{if(n.length!==e.length)return!1;for(let t=0;t<n.length;t++)if(n[t]!==e[t])return!1;return!0},Td=(n,e,t,r)=>n.flag===t&&Id(n.nfaStates,e)&&Id(n.matchIDs,r),Mu=[],Ls=-1,co=class{constructor(n,e,t){this.nfaStates=n,this.flag=e,this.isMatch=(e&Ku.FLAG_MATCH)!==0,this.matchIDs=t,this.next=null,this.nextAnchored=null}},he,Ku=(he=class{constructor(e,t=8388608){this.prog=e,this.maxMem=t,this.stateCache=new Map,this.stateCount=0,this.startStates=new Map,this.failed=!1;for(let r=0;r<e.numInst();r++){let s=e.getInst(r).op;if(s===x.LB_WRITE||s===x.LB_CHECK){this.failed=!0;break}}this.computeRuneClasses(),this.stateBudget=t,this.memBudget=t}computeRuneClasses(){let e=new Set,t=(s,i)=>{e.add(s),e.add(i+1)};for(let s=0;s<this.prog.numInst();s++){let i=this.prog.getInst(s);switch(i.op){case x.RUNE:case x.RUNE1:if(i.runes.length===1){if(t(i.runes[0],i.runes[0]),i.arg&P.FOLD_CASE)for(let a=J.simpleFold(i.runes[0]);a!==i.runes[0];a=J.simpleFold(a))t(a,a)}else for(let a=0;a<i.runes.length;a+=2)t(i.runes[a],i.runes[a+1]);break;case x.RUNE_ANY_NOT_NL:t(10,10);break;case x.EMPTY_WIDTH:i.arg&(q.EMPTY_BEGIN_LINE|q.EMPTY_END_LINE)&&t(10,10),i.arg&(q.EMPTY_WORD_BOUNDARY|q.EMPTY_NO_WORD_BOUNDARY)&&(t(48,57),t(65,90),t(95,95),t(97,122))}}e.delete(0),this.classBounds=Int32Array.from(e).sort(),this.numClasses=this.classBounds.length+1;let r=new Int32Array(J.MAX_LATIN1+1);for(let s=0;s<=J.MAX_LATIN1;s++)r[s]=this.searchClass(s);this.latin1Class=r}runeClass(e){return e<=J.MAX_LATIN1?this.latin1Class[e]:this.searchClass(e)}searchClass(e){let t=this.classBounds,r=0,s=t.length;for(;r<s;){let i=r+s>>1;t[i]<=e?r=i+1:s=i}return r}closure(e,t){let r=new Set,s=Array.from(e),i=0;for(;s.length>0;){let a=s.pop();if(a===0||r.has(a))continue;r.add(a);let u=this.prog.getInst(a);switch(u.op){case x.ALT:case x.ALT_MATCH:s.push(u.out),s.push(u.arg);break;case x.NOP:case x.CAPTURE:s.push(u.out);break;case x.EMPTY_WIDTH:i|=u.arg,u.arg&~t||s.push(u.out)}}return{pcs:Array.from(r).sort((a,u)=>a-u),needflags:i}}getState(e,t,r){let s=pD(e,t,r),i=this.stateCache.get(s);if(i instanceof co){if(Td(i,e,t,r))return i}else if(i!==void 0){for(let c=0;c<i.length;c++)if(Td(i[c],e,t,r))return i[c]}let a=he.stateCost(e,r);if(this.memBudget<a)return null;this.memBudget-=a;let u=new co(e,t,r);return i===void 0?this.stateCache.set(s,u):i instanceof co?this.stateCache.set(s,[i,u]):i.push(u),this.stateCount++,u}static stateCost(e,t){let r=t.length===0?0:he.ARRAY_OVERHEAD+he.ELEMENT_SIZE*t.length;return he.STATE_OVERHEAD+he.ELEMENT_SIZE*e.length+r}*cachedStates(){for(let e of this.stateCache.values())e instanceof co?yield e:yield*e}makeState(e,t,r){let s=this.closure(e,t&he.FLAG_EMPTY_MASK),i=t;return s.needflags===0&&(i&=he.FLAG_MATCH),i|=s.needflags<<he.FLAG_NEED_SHIFT,this.getState(s.pcs,i,r)}allocTable(e,t){let r=this.numClasses+1,s=he.TABLE_OVERHEAD+he.ELEMENT_SIZE*r;if(this.memBudget<s)return null;this.memBudget-=s;let i=new Array(r).fill(null);return t===P.UNANCHORED?e.next=i:e.nextAnchored=i,i}clearCache(){this.stateCache.clear(),this.stateCount=0,this.startStates.clear(),this.memBudget=this.stateBudget}resetCache(e){return this.clearCache(),this.getState(e.nfaStates,e.flag,e.matchIDs)}step(e,t,r,s){let i=s===P.UNANCHORED?e.next:e.nextAnchored;if(i!==null){let W=i[t];if(W!==null)return W}else if(i=this.allocTable(e,s),i===null)return null;let a=e.flag>>>he.FLAG_NEED_SHIFT,u=e.flag&he.FLAG_EMPTY_MASK,c=u,l=0;r===10&&(c|=q.EMPTY_END_LINE,l|=q.EMPTY_BEGIN_LINE),r===Ls&&(c|=q.EMPTY_END_LINE|q.EMPTY_END_TEXT);let f=(e.flag&he.FLAG_LAST_WORD)!==0,C=r!==Ls&&q.isWordRune(r);c|=C===f?q.EMPTY_NO_WORD_BOUNDARY:q.EMPTY_WORD_BOUNDARY;let A=e.nfaStates;c&~u&a&&(A=this.closure(A,c).pcs);let R=[],_=!1,L=Mu;for(let W=0;W<A.length;W++){let $=this.prog.getInst(A[W]);$.op===x.MATCH?(_||(_=!0,L=[]),L.push($.arg)):r!==Ls&&x.isRuneOp($.op)&&$.matchRune(r)&&R.push($.out)}L.length>1&&L.sort((W,$)=>W-$),s===P.UNANCHORED&&r!==Ls&&R.push(this.prog.start);let G=l;_&&(G|=he.FLAG_MATCH),C&&(G|=he.FLAG_LAST_WORD);let z=this.makeState(R,G,L);return z===null?null:(i[t]=z,z)}start(e,t){let r=e.context(t),s;if(r&q.EMPTY_BEGIN_TEXT)s=q.EMPTY_BEGIN_TEXT|q.EMPTY_BEGIN_LINE;else if(r&q.EMPTY_BEGIN_LINE)s=q.EMPTY_BEGIN_LINE;else{let a=e.step(t),u=a>=0&&q.isWordRune(a>>3);s=(r&q.EMPTY_WORD_BOUNDARY)!==0!==u?he.FLAG_LAST_WORD:0}let i=this.startStates.get(s);if(i===void 0){if(i=this.makeState([this.prog.start],s,Mu),i===null&&(this.clearCache(),i=this.makeState([this.prog.start],s,Mu),i===null))return null;this.startStates.set(s,i)}return i}stepOrReset(e,t,r,s,i,a){let u=this.step(e,t,r,s);if(u!==null)return u;if(a.resetPos>=0&&i-a.resetPos<he.PROGRESS_PER_STATE*this.stateCount)return null;a.resetPos=i;let c=this.resetCache(e);return c===null?null:(u=this.step(c,t,r,s),u)}run(e,t,r,s,i){let a=e.endPos(),u=this.latin1Class,c=r===P.UNANCHORED,l={resetPos:-1},f=t;for(;f<a;){let C=e.step(f),A=C>>3,R=C&7;if(R===0)break;let _=A<=J.MAX_LATIN1?u[A]:this.runeClass(A),L=c&&s.next!==null?s.next[_]:null;if(L===null&&(L=this.stepOrReset(s,_,A,r,f,l),L===null))return null;if(s=L,s.isMatch&&i(s,!1))return!0;if(!c&&s.nfaStates.length===0)return!1;f+=R}return s=this.stepOrReset(s,this.numClasses,Ls,r,f,l),s===null?null:s.isMatch&&i(s,!0)}match(e,t,r){if(this.failed)return null;if((r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&t!==0)return!1;let s=this.start(e,t);return s===null?null:this.run(e,t,r,s,(i,a)=>r!==P.ANCHOR_BOTH||a)}matchSet(e,t,r){if(this.failed)return null;if((r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&t!==0)return[];let s=this.start(e,t);if(s===null)return null;let i=new Set,a=(u,c)=>{if(r!==P.ANCHOR_BOTH||c)for(let l=0;l<u.matchIDs.length;l++)i.add(u.matchIDs[l]);return!1};return this.run(e,t,r,s,a)===null?null:Array.from(i).sort((u,c)=>u-c)}},V(he,"FLAG_EMPTY_MASK",255),V(he,"FLAG_MATCH",256),V(he,"FLAG_LAST_WORD",512),V(he,"FLAG_NEED_SHIFT",16),V(he,"STATE_OVERHEAD",150),V(he,"ARRAY_OVERHEAD",40),V(he,"ELEMENT_SIZE",8),V(he,"TABLE_OVERHEAD",48),V(he,"PROGRESS_PER_STATE",10),he),gD=32,mD=500,Gu=256,ED=262144,_D=class{constructor(){this.end=0,this.cap=new Int32Array(0),this.matchcap=new Int32Array(0),this.ncap=0,this.jobPc=new Int32Array(Gu),this.jobArg=new Uint8Array(Gu),this.jobPos=new Int32Array(Gu),this.jobLen=0,this.visited=new Uint32Array(0)}reset(n,e,t){this.end=e,this.jobLen=0,this.ncap=t;let r=n.numInst()*(e+1)+gD-1>>>5;this.visited.length<r?this.visited=new Uint32Array(r):this.visited.fill(0,0,r),this.cap.length<t?this.cap=new Int32Array(t).fill(-1):this.cap.fill(-1,0,t),this.matchcap.length<t?this.matchcap=new Int32Array(t).fill(-1):this.matchcap.fill(-1,0,t)}shouldVisit(n,e){let t=n*(this.end+1)+e,r=t>>>5,s=1<<(t&31);return this.visited[r]&s?!1:(this.visited[r]|=s,!0)}push(n,e,t,r){if(n.prog.getInst(e).op!==x.FAIL&&(r||this.shouldVisit(e,t))){if(this.jobLen>=this.jobPc.length){let s=this.jobPc.length*2,i=new Int32Array(s);i.set(this.jobPc),this.jobPc=i;let a=new Uint8Array(s);a.set(this.jobArg),this.jobArg=a;let u=new Int32Array(s);u.set(this.jobPos),this.jobPos=u}this.jobPc[this.jobLen]=e,this.jobArg[this.jobLen]=r?1:0,this.jobPos[this.jobLen]=t,this.jobLen++}}tryBacktrack(n,e,t,r,s){let i=n.longest;for(this.push(n,t,r,!1);this.jobLen>0;){this.jobLen--;let a=this.jobPc[this.jobLen],u=this.jobArg[this.jobLen]===1,c=this.jobPos[this.jobLen],l=!0;for(;!(!l&&!this.shouldVisit(a,c));){l=!1;let f=n.prog.getInst(a);switch(f.op){case x.FAIL:break;case x.ALT:if(u){u=!1,a=f.arg;continue}else{this.push(n,a,c,!0),a=f.out;continue}case x.ALT_MATCH:{let C=n.prog.getInst(f.out);if(x.isRuneOp(C.op)){this.push(n,f.arg,c,!1),a=f.arg,c=this.end;continue}this.push(n,f.out,this.end,!1),a=f.out;continue}case x.RUNE:{let C=e.step(c);if(C===nt.EOF()||!f.matchRune(C>>3))break;c+=C&7,a=f.out;continue}case x.RUNE1:{let C=e.step(c);if(C===nt.EOF()||C>>3!==f.runes[0])break;c+=C&7,a=f.out;continue}case x.RUNE_ANY_NOT_NL:{let C=e.step(c);if(C===nt.EOF()||C>>3===10)break;c+=C&7,a=f.out;continue}case x.RUNE_ANY:{let C=e.step(c);if(C===nt.EOF())break;c+=C&7,a=f.out;continue}case x.CAPTURE:if(u){this.cap[f.arg]=c;break}else{f.arg<this.ncap&&(this.push(n,a,this.cap[f.arg],!0),this.cap[f.arg]=c),a=f.out;continue}case x.EMPTY_WIDTH:{let C=e.context(c);if(f.arg&~C)break;a=f.out;continue}case x.NOP:a=f.out;continue;case x.MATCH:{if(s===P.ANCHOR_BOTH&&c!==this.end)break;if(this.ncap===0)return!0;this.ncap>1&&(this.cap[1]=c);let C=this.matchcap[1];if((C===-1||i&&c>0&&c>C)&&this.matchcap.set(this.cap),!i||c===this.end)return!0;break}case x.LB_WRITE:case x.LB_CHECK:throw new po("Backtracker cannot evaluate Lookbehind instructions");default:throw new po("bad inst")}break}}return i&&this.matchcap.length>1&&this.matchcap[1]>=0}},Bo=[],lo=class iC{static shouldBacktrack(e){return e.numInst()<=mD}static maxBitStateLen(e){return iC.shouldBacktrack(e)?Math.floor(ED/e.numInst()):0}static execute(e,t,r,s,i){let a=e.cond;if(a===q.EMPTY_ALL||(s===P.ANCHOR_START||s===P.ANCHOR_BOTH)&&r!==0||a&q.EMPTY_BEGIN_TEXT&&r!==0)return null;let u=Bo.length>0?Bo.pop():new _D,c=t.endPos();u.reset(e.prog,c,i);let l=!1;if(a&q.EMPTY_BEGIN_TEXT||s===P.ANCHOR_START||s===P.ANCHOR_BOTH)u.ncap>0&&(u.cap[0]=r),u.tryBacktrack(e,t,e.prog.start,r,s)&&(l=!0);else{let C=-1;for(;r<=c&&C!==0;r+=C){if(e.prefix.length>0){let R=t.index(e,r);if(R<0)break;r+=R}if(u.ncap>0&&(u.cap[0]=r),u.tryBacktrack(e,t,e.prog.start,r,s)){l=!0;break}let A=t.step(r);C=A===nt.EOF()?0:A&7}}if(!l)return Bo.push(u),null;let f=i===0?[]:q.toArray(u.matchcap.subarray(0,i));return Bo.push(u),f}},bd=class{constructor(n){this.sparse=new Uint32Array(n),this.dense=new Uint32Array(n),this.size=0,this.nextIndex=0}empty(){return this.nextIndex>=this.size}next(){return this.dense[this.nextIndex++]}clear(){this.size=0,this.nextIndex=0}contains(n){return n<this.sparse.length&&this.sparse[n]<this.size&&this.dense[this.sparse[n]]===n}insert(n){this.contains(n)||this.insertNew(n)}insertNew(n){n>=this.sparse.length||(this.sparse[n]=this.size,this.dense[this.size]=n,this.size++)}},DD=(n,e,t,r)=>{let s=n.length,i=e.length,a=0,u=0,c=[],l=[],f=!0,C=-1,A=R=>{let _=R?n:e,L=R?a:u,G=R?t:r;return C>0&&_[L]<=c[C]?!1:(c.push(_[L],_[L+1]),R?a+=2:u+=2,C+=2,l.push(G),!0)};for(;a<s||u<i;)if(u>=i?f=A(!0):a>=s||e[u]<n[a]?f=A(!1):f=A(!0),!f)return null;return{merged:c,next:l}},yD=class{constructor(n){this.start=n.start,this.numCap=n.numCap,this.inst=new Array(n.inst.length);for(let e=0;e<n.inst.length;e++){let t=n.inst[e],r=new x(t.op);r.out=t.out,r.arg=t.arg,r.runes=t.runes?new Int32Array(t.runes):new Int32Array(0),r.next=null,this.inst[e]=r}}},wD=n=>{let e=new yD(n);for(let t=0;t<e.inst.length;t++){let r=e.inst[t];if(r.op!==x.ALT&&r.op!==x.ALT_MATCH)continue;let s="out",i="arg",a=e.inst[r[i]];if(a.op!==x.ALT&&a.op!==x.ALT_MATCH&&(s="arg",i="out",a=e.inst[r[i]],a.op!==x.ALT&&a.op!==x.ALT_MATCH))continue;let u=e.inst[r[s]];if(u.op===x.ALT||u.op===x.ALT_MATCH)continue;let c="out",l="arg",f=!1;a.out===t?f=!0:a.arg===t&&(f=!0,c="arg",l="out"),f&&(a[c]=r[s]),r[s]===a[c]&&(r[i]=a[l])}return e},ID=n=>{if(n.inst.length>=1e3)return null;let e=new bd(n.inst.length),t=new bd(n.inst.length),r=new Array(n.inst.length),s=new Array(n.inst.length).fill(!1),i=a=>{let u=!0,c=n.inst[a];if(t.contains(a))return!0;switch(t.insert(a),c.op){case x.ALT:case x.ALT_MATCH:{u=i(c.out)&&i(c.arg);let l=s[c.out],f=s[c.arg];if(l&&f)return!1;if(f){let _=c.out;c.out=c.arg,c.arg=_;let L=l;l=f,f=L}l&&(s[a]=!0,c.op=x.ALT_MATCH);let C=r[c.out]||[],A=r[c.arg]||[],R=DD(C,A,c.out,c.arg);if(!R)return!1;r[a]=new Int32Array(R.merged),c.next=new Uint32Array(R.next);break}case x.CAPTURE:case x.EMPTY_WIDTH:case x.NOP:u=i(c.out),s[a]=s[c.out],r[a]=r[c.out]?new Int32Array(r[c.out]):new Int32Array(0),c.next=new Uint32Array(Math.floor(r[a].length/2)+1).fill(c.out);break;case x.MATCH:case x.FAIL:s[a]=c.op===x.MATCH;break;case x.RUNE:{if(s[a]=!1,c.next&&c.next.length>0)break;if(e.insert(c.out),!c.runes||c.runes.length===0){r[a]=new Int32Array(0),c.next=new Uint32Array([c.out]);break}let l=[];if(c.runes.length===1&&c.arg&P.FOLD_CASE){let f=c.runes[0];l.push(f,f);for(let C=J.simpleFold(f);C!==f;C=J.simpleFold(C))l.push(C,C);l.sort((C,A)=>C-A)}else for(let f=0;f<c.runes.length;f++)l.push(c.runes[f]);r[a]=new Int32Array(l),c.next=new Uint32Array(Math.floor(l.length/2)+1).fill(c.out),c.op=x.RUNE;break}case x.RUNE1:{if(s[a]=!1,c.next&&c.next.length>0)break;e.insert(c.out);let l=[];if(c.arg&P.FOLD_CASE){let f=c.runes[0];l.push(f,f);for(let C=J.simpleFold(f);C!==f;C=J.simpleFold(C))l.push(C,C);l.sort((C,A)=>C-A)}else l.push(c.runes[0],c.runes[0]);r[a]=new Int32Array(l),c.next=new Uint32Array(Math.floor(l.length/2)+1).fill(c.out),c.op=x.RUNE;break}case x.RUNE_ANY:if(s[a]=!1,c.next&&c.next.length>0)break;e.insert(c.out),r[a]=new Int32Array([0,J.MAX_RUNE]),c.next=new Uint32Array([c.out]);break;case x.RUNE_ANY_NOT_NL:if(s[a]=!1,c.next&&c.next.length>0)break;e.insert(c.out),r[a]=new Int32Array([0,9,11,J.MAX_RUNE]),c.next=new Uint32Array(Math.floor(r[a].length/2)+1).fill(c.out)}return u};for(e.clear(),e.insert(n.start);!e.empty();)if(t.clear(),!i(e.next()))return null;for(let a=0;a<n.inst.length;a++)r[a]&&(n.inst[a].runes=r[a]);return n},TD=(n,e)=>{for(let t=0;t<e.inst.length;t++){let r=e.inst[t];switch(r.op){case x.ALT:case x.ALT_MATCH:case x.RUNE:break;case x.CAPTURE:case x.EMPTY_WIDTH:case x.NOP:case x.MATCH:case x.FAIL:n.inst[t].next=null;break;case x.RUNE1:case x.RUNE_ANY:case x.RUNE_ANY_NOT_NL:n.inst[t].next=null,n.inst[t].op=r.op,n.inst[t].runes=r.runes?new Int32Array(r.runes):new Int32Array(0)}}},Ad=class oC{static compile(e){if(e.start===0||e.numLb>0)return null;let t=e.inst[e.start];if(t.op!==x.EMPTY_WIDTH||!(t.arg&q.EMPTY_BEGIN_TEXT))return null;let r=!1;for(let i=0;i<e.inst.length;i++)if(e.inst[i].op===x.ALT||e.inst[i].op===x.ALT_MATCH){r=!0;break}for(let i=0;i<e.inst.length;i++){let a=e.inst[i],u=e.inst[a.out].op;switch(a.op){case x.ALT:case x.ALT_MATCH:if(u===x.MATCH||e.inst[a.arg].op===x.MATCH)return null;break;case x.EMPTY_WIDTH:if(u===x.MATCH){if((a.arg&q.EMPTY_END_TEXT)===q.EMPTY_END_TEXT)continue;return null}break;default:if(u===x.MATCH&&r)return null}}let s=wD(e);return s=ID(s),s!==null&&TD(s,e),s}static next(e,t){let r=e.matchRunePos(t);return r>=0?e.next[r]:e.op===x.ALT_MATCH?e.out:0}static execute(e,t,r,s,i){let a=e.onepass;if(!a)return null;let u=new Int32Array(i).fill(-1),c=!1,l=t.step(r),f=l>>3,C=l&7,A=nt.EOF(),R=-1,_=0;l!==nt.EOF()&&(A=t.step(r+C),A!==nt.EOF()&&(R=A>>3,_=A&7));let L=r===0?q.emptyOpContext(-1,f):t.context(r),G=a.start,z;for(;;){switch(z=a.inst[G],G=z.out,z.op){case x.MATCH:return s===P.ANCHOR_BOTH&&r!==t.endPos()?null:(c=!0,u.length>0&&(u[0]=0,u[1]=r),i===0?[]:q.toArray(u));case x.RUNE:if(!z.matchRune(f))return null;break;case x.RUNE1:if(f!==z.runes[0])return null;break;case x.RUNE_ANY:break;case x.RUNE_ANY_NOT_NL:if(f===10)return null;break;case x.ALT:case x.ALT_MATCH:G=oC.next(z,f);continue;case x.FAIL:return null;case x.NOP:continue;case x.EMPTY_WIDTH:if(z.arg&~L)return null;continue;case x.CAPTURE:z.arg<u.length&&(u[z.arg]=r);continue;default:throw new po("bad inst")}if(C===0)break;L=q.emptyOpContext(f,R),r+=C,f=R,C=_,f!==-1&&(A=t.step(r+C),A!==nt.EOF()?(R=A>>3,_=A&7):(R=-1,_=0))}return c?i===0?[]:q.toArray(u):null}},Y,y=(Y=class{static isPseudoOp(e){return e>=Y.Op.LEFT_PAREN}static emptySubs(){return[]}static quoteIfHyphen(e){return e===F.CODES["-"]?"\\":""}static fromRegexp(e){let t=new Y(e.op);return t.flags=e.flags,t.subs=e.subs,t.runes=e.runes,t.cap=e.cap,t.min=e.min,t.max=e.max,t.name=e.name,t.namedGroups=e.namedGroups,t.lb=e.lb,t}constructor(e){this.op=e,this.flags=0,this.subs=Y.emptySubs(),this.runes=new Int32Array(0),this.min=0,this.max=0,this.cap=0,this.name=null,this.namedGroups=Object.create(null),this.lb=0}reinit(){this.flags=0,this.subs=Y.emptySubs(),this.runes=new Int32Array(0),this.cap=0,this.min=0,this.max=0,this.name=null,this.namedGroups=Object.create(null),this.lb=0}toString(){return this.appendTo()}appendTo(){let e="";switch(this.op){case Y.Op.NO_MATCH:e+="[^\\x00-\\x{10FFFF}]";break;case Y.Op.EMPTY_MATCH:e+="(?:)";break;case Y.Op.STAR:case Y.Op.PLUS:case Y.Op.QUEST:case Y.Op.REPEAT:{let t=this.subs[0];switch(t.op>Y.Op.CAPTURE||t.op===Y.Op.LITERAL&&t.runes.length>1?e+=`(?:${t.appendTo()})`:e+=t.appendTo(),this.op){case Y.Op.STAR:e+="*";break;case Y.Op.PLUS:e+="+";break;case Y.Op.QUEST:e+="?";break;case Y.Op.REPEAT:e+=`{${this.min}`,this.min!==this.max&&(e+=",",this.max>=0&&(e+=this.max)),e+="}"}this.flags&P.NON_GREEDY&&(e+="?");break}case Y.Op.CONCAT:for(let t of this.subs)t.op===Y.Op.ALTERNATE?e+=`(?:${t.appendTo()})`:e+=t.appendTo();break;case Y.Op.ALTERNATE:{let t="";for(let r of this.subs)e+=t,t="|",e+=r.appendTo();break}case Y.Op.LITERAL:this.flags&P.FOLD_CASE&&(e+="(?i:");for(let t of this.runes)e+=q.escapeRune(t);this.flags&P.FOLD_CASE&&(e+=")");break;case Y.Op.ANY_CHAR_NOT_NL:e+="(?-s:.)";break;case Y.Op.ANY_CHAR:e+="(?s:.)";break;case Y.Op.PLB:e+=`(?<=${this.subs[0].appendTo()})`;break;case Y.Op.NLB:e+=`(?<!${this.subs[0].appendTo()})`;break;case Y.Op.CAPTURE:this.name===null||this.name.length===0?e+="(":e+=`(?P<${this.name}>`,this.subs[0].op!==Y.Op.EMPTY_MATCH&&(e+=this.subs[0].appendTo()),e+=")";break;case Y.Op.BEGIN_TEXT:e+="\\A";break;case Y.Op.END_TEXT:this.flags&P.WAS_DOLLAR?e+="(?-m:$)":e+="\\z";break;case Y.Op.BEGIN_LINE:e+="^";break;case Y.Op.END_LINE:e+="$";break;case Y.Op.WORD_BOUNDARY:e+="\\b";break;case Y.Op.NO_WORD_BOUNDARY:e+="\\B";break;case Y.Op.CHAR_CLASS:if(this.runes.length%2!==0){e+="[invalid char class]";break}if(e+="[",this.runes.length===0)e+="^\\x00-\\x{10FFFF}";else if(this.runes[0]===0&&this.runes[this.runes.length-1]===J.MAX_RUNE){e+="^";for(let t=1;t<this.runes.length-1;t+=2){let r=this.runes[t]+1,s=this.runes[t+1]-1;e+=Y.quoteIfHyphen(r),e+=q.escapeRune(r),r!==s&&(e+="-",e+=Y.quoteIfHyphen(s),e+=q.escapeRune(s))}}else for(let t=0;t<this.runes.length;t+=2){let r=this.runes[t],s=this.runes[t+1];e+=Y.quoteIfHyphen(r),e+=q.escapeRune(r),r!==s&&(e+="-",e+=Y.quoteIfHyphen(s),e+=q.escapeRune(s))}e+="]";break;default:e+=this.op}return e}maxCap(){let e=0;if(this.op===Y.Op.CAPTURE&&(e=this.cap),this.subs!==null)for(let t of this.subs){let r=t.maxCap();e<r&&(e=r)}return e}equals(e){if(!(e!==null&&e instanceof Y)||this.op!==e.op)return!1;switch(this.op){case Y.Op.END_TEXT:if((this.flags&P.WAS_DOLLAR)!==(e.flags&P.WAS_DOLLAR))return!1;break;case Y.Op.LITERAL:case Y.Op.CHAR_CLASS:if((this.flags&P.FOLD_CASE)!==(e.flags&P.FOLD_CASE))return!1;if(this.runes===null&&e.runes===null)break;if(this.runes===null||e.runes===null||this.runes.length!==e.runes.length)return!1;for(let t=0;t<this.runes.length;t++)if(this.runes[t]!==e.runes[t])return!1;break;case Y.Op.ALTERNATE:case Y.Op.CONCAT:if(this.subs.length!==e.subs.length)return!1;for(let t=0;t<this.subs.length;++t)if(!this.subs[t].equals(e.subs[t]))return!1;break;case Y.Op.STAR:case Y.Op.PLUS:case Y.Op.QUEST:if((this.flags&P.NON_GREEDY)!==(e.flags&P.NON_GREEDY)||!this.subs[0].equals(e.subs[0]))return!1;break;case Y.Op.REPEAT:if((this.flags&P.NON_GREEDY)!==(e.flags&P.NON_GREEDY)||this.min!==e.min||this.max!==e.max||!this.subs[0].equals(e.subs[0]))return!1;break;case Y.Op.CAPTURE:if(this.cap!==e.cap||(this.name===null?e.name!==null:this.name!==e.name)||!this.subs[0].equals(e.subs[0]))return!1;break;case Y.Op.PLB:case Y.Op.NLB:if(this.lb!==e.lb||!this.subs[0].equals(e.subs[0]))return!1}return!0}},V(Y,"Op",nC(["NO_MATCH","EMPTY_MATCH","LITERAL","CHAR_CLASS","ANY_CHAR_NOT_NL","ANY_CHAR","BEGIN_LINE","END_LINE","BEGIN_TEXT","END_TEXT","WORD_BOUNDARY","NO_WORD_BOUNDARY","CAPTURE","STAR","PLUS","QUEST","REPEAT","CONCAT","ALTERNATE","PLB","NLB","LEFT_PAREN","VERTICAL_BAR"])),Y),zu=class{static walk(n,e){let t=[],r=n,s;for(;;){if(r.subs.length===0)s=e.leaf(r);else{let i=e.enter(r);if(i.result===void 0){t.push({re:r,state:i,i:0}),r=r.subs[0];continue}s=i.result}for(;;){if(t.length===0)return s;let i=t[t.length-1];if(e.child(i.re,i.state,s,i.i),i.i++,i.state.result===void 0&&i.i<i.re.subs.length){r=i.re.subs[i.i];break}t.pop(),s=i.state.result!==void 0?i.state.result:e.leave(i.re,i.state)}}}},vd=class{constructor(n,e){let t=new Map,r=[0],s=[0],i=[0],a=[0];for(let _ of n){let L=0;for(let G=0;G<_.length;G++){let z=L*e+_[G],W=t.get(z);W===void 0&&(W=r.length,t.set(z,W),r.push(L),s.push(_[G]),i.push(i[L]+1),a.push(0)),L=W}a[L]=1}let u=r.length,c=new Int32Array(u-1);for(let _=1;_<u;_++)c[_-1]=_;c.sort((_,L)=>r[_]-r[L]||s[_]-s[L]);let l=new Int32Array(u+1);for(let _=1;_<u;_++)l[r[_]+1]++;for(let _=0;_<u;_++)l[_+1]+=l[_];let f=new Int32Array(u-1);for(let _=0;_<c.length;_++)f[_]=s[c[_]];this.childStart=l,this.childUnit=f,this.childNode=c;let C=new Int32Array(u);for(let _=0;_<u;_++)C[_]=_;C.sort((_,L)=>i[_]-i[L]);let A=new Int32Array(u),R=Uint8Array.from(a);for(let _=1;_<u;_++){let L=C[_],G=r[L];if(G!==0){let z=A[G],W=this.next(z,s[L]);for(;W<0&&z!==0;)z=A[z],W=this.next(z,s[L]);A[L]=W>=0?W:0}R[L]|=R[A[L]]}this.fail=A,this.match=R}next(n,e){let t=this.childStart[n],r=this.childStart[n+1],s=this.childUnit;for(;t<r;){let i=t+r>>1,a=s[i];if(a===e)return this.childNode[i];a<e?t=i+1:r=i}return-1}advance(n,e){for(;;){let t=this.next(n,e);if(t>=0)return t;if(n===0)return 0;n=this.fail[n]}}searchUTF16(n,e,t){let r=0;for(let s=e;s<t;s++)if(r=this.advance(r,n.charCodeAt(s)),this.match[r]===1)return!0;return!1}searchUTF8(n,e,t){let r=0;for(let s=e;s<t;s++)if(r=this.advance(r,n[s]),this.match[r]===1)return!0;return!1}},dt,se=(dt=class{constructor(e){this.type=e,this.subs=[],this.str="",this.bytes=null,this.cost=e===dt.Type.EXACT?1:0,this.allExact=!1,this.ac16=null,this.ac8=null}automaton16(){if(this.ac16===null){let e=this.subs.map(t=>{let r=new Array(t.str.length);for(let s=0;s<t.str.length;s++)r[s]=t.str.charCodeAt(s);return r});this.ac16=new vd(e,65536)}return this.ac16}automaton8(){return this.ac8===null&&(this.ac8=new vd(this.subs.map(e=>e.bytes),256)),this.ac8}eval(e,t){switch(this.type){case dt.Type.NONE:return!0;case dt.Type.EXACT:return e.hasString(this,t);case dt.Type.AND:for(let r=0;r<this.subs.length;r++)if(!this.subs[r].eval(e,t))return!1;return!0;case dt.Type.OR:if(this.allExact)return e.hasAnyString(this,t);for(let r=0;r<this.subs.length;r++)if(this.subs[r].eval(e,t))return!0;return!1;default:return!0}}},V(dt,"Type",{NONE:0,EXACT:1,AND:2,OR:3}),V(dt,"MAX_SCANS",32),V(dt,"MAX_AC_UNITS",1<<18),dt),St,bD=(St=class{static build(e){return e?zu.walk(e,St.WALKER):new se(se.Type.NONE)}static leaf(e){if(e.op!==y.Op.LITERAL)return new se(se.Type.NONE);if(e.runes.length===0||e.flags&P.FOLD_CASE)return new se(se.Type.NONE);let t="";for(let s=0;s<e.runes.length;s++){if(J.isUnsearchable(e.runes[s]))return new se(se.Type.NONE);t+=String.fromCodePoint(e.runes[s])}let r=new se(se.Type.EXACT);return r.str=t,r.bytes=q.stringToUtf8ByteArray(r.str),r}static enter(e){switch(e.op){case y.Op.CAPTURE:case y.Op.PLUS:return{sub:null};case y.Op.REPEAT:return e.min>=1?{sub:null}:{result:new se(se.Type.NONE)};case y.Op.CONCAT:return{pf:new se(se.Type.AND),subs:[]};case y.Op.ALTERNATE:return{pf:new se(se.Type.OR),subs:[]};default:return{result:new se(se.Type.NONE)}}}static child(e,t,r){if(t.subs===void 0){t.sub=r;return}if(t.pf.type===se.Type.AND){if(r.type===se.Type.NONE)return;if(r.type===se.Type.AND){for(let s=0;s<r.subs.length;s++)t.subs.push(r.subs[s]);return}t.subs.push(r);return}if(r.type===se.Type.NONE){t.result=new se(se.Type.NONE);return}if(r.type===se.Type.OR){for(let s=0;s<r.subs.length;s++)t.subs.push(r.subs[s]);return}t.subs.push(r)}static leave(e,t){if(t.subs===void 0)return t.sub;let r=t.pf,s=new Set,i=[];for(let l of t.subs){if(l.type===se.Type.EXACT){if(s.has(l.str))continue;s.add(l.str)}i.push(l)}if(r.type===se.Type.AND){let l=[],f=0;for(let C of i)f+C.cost>se.MAX_SCANS||(l.push(C),f+=C.cost);return l.length===0?new se(se.Type.NONE):l.length===1?l[0]:(r.subs=l,r.cost=f,r)}if(i.length===0)return new se(se.Type.NONE);if(i.length===1)return i[0];r.subs=i;let a=!0,u=0,c=0;for(let l of i)l.type!==se.Type.EXACT?a=!1:c+=l.bytes.length,u+=l.cost;return a?c>se.MAX_AC_UNITS?new se(se.Type.NONE):(r.allExact=!0,r.cost=1,r):u>se.MAX_SCANS?new se(se.Type.NONE):(r.cost=u,r)}},V(St,"WALKER",{leaf:e=>St.leaf(e),enter:e=>St.enter(e),child:(e,t,r)=>St.child(e,t,r),leave:(e,t)=>St.leave(e,t)}),St),gt=class{constructor(n=0,e=0){this.head=n,this.tail=e}},AD=class{constructor(){this.inst=[],this.start=0,this.numCap=2,this.lbStarts=[],this.numLb=0,this.lbInst=null}getInst(n){return this.inst[n]}numInst(){return this.inst.length}addInst(n){this.inst.push(new x(n))}markLookbehindInsts(){let n=new Uint8Array(this.inst.length),e=this.lbStarts.slice();for(;e.length>0;){let t=e.pop();if(t===0||n[t]===1)continue;n[t]=1;let r=this.inst[t];switch(r.op){case x.ALT:case x.ALT_MATCH:e.push(r.out,r.arg);break;case x.MATCH:case x.FAIL:break;default:e.push(r.out)}}this.lbInst=n}skipNop(n){let e=this.inst[n];for(;e.op===x.NOP||e.op===x.CAPTURE;)e=this.inst[n],n=e.out;return e}prefix(){let n="",e=this.skipNop(this.start);if(!x.isRuneOp(e.op)||e.runes.length!==1)return[e.op===x.MATCH,n];for(;x.isRuneOp(e.op)&&e.runes.length===1&&!(e.arg&P.FOLD_CASE)&&!J.isUnsearchable(e.runes[0]);)n+=String.fromCodePoint(e.runes[0]),e=this.skipNop(e.out);return[e.op===x.MATCH,n]}startCond(){let n=0,e=this.start;e:for(;;){let t=this.inst[e];switch(t.op){case x.EMPTY_WIDTH:n|=t.arg;break;case x.FAIL:return-1;case x.CAPTURE:case x.NOP:break;default:break e}e=t.out}return n}patch(n,e){let t=n.head;for(;t!==0;){let r=this.inst[t>>1];t&1?(t=r.arg,r.arg=e):(t=r.out,r.out=e)}}append(n,e){if(n.head===0)return e;if(e.head===0)return n;let t=this.inst[n.tail>>1];return n.tail&1?t.arg=e.head:t.out=e.head,new gt(n.head,e.tail)}toString(){let n="";for(let e=0;e<this.inst.length;e++){let t=n.length;n+=e,e===this.start&&(n+="*"),n+="        ".substring(n.length-t),n+=this.inst[e],n+=`
+`}return n}},vD=new Int32Array([0,F.CODES[`
+`]-1,F.CODES[`
+`]+1,J.MAX_RUNE]),Sd=new Int32Array([0,J.MAX_RUNE]),ho=class{constructor(n=0,e=new gt,t=!1){this.i=n,this.out=e,this.nullable=t}},aC=class ju{static compileRegexp(e){let t=new ju,r=t.compile(e);return t.prog.patch(r.out,t.newInst(x.MATCH).i),t.prog.start=r.i,t.prog.markLookbehindInsts(),t.prog}static compileSet(e){let t=new ju;if(e.length===0)return t.prog.start=t.newInst(x.FAIL).i,t.prog.markLookbehindInsts(),t.prog;let r=[];for(let i=0;i<e.length;i++){t.lbOffset=t.prog.numLb;let a=t.compile(e[i]),u=t.newInst(x.MATCH);t.prog.getInst(u.i).arg=i,t.prog.patch(a.out,u.i),r.push(a.i)}let s=r[0];for(let i=1;i<r.length;i++){let a=t.newInst(x.ALT),u=t.prog.getInst(a.i);u.out=s,u.arg=r[i],s=a.i}return t.prog.start=s,t.prog.markLookbehindInsts(),t.prog}constructor(){this.prog=new AD,this.newInst(x.FAIL),this.lbOffset=0,this.runeCache=new Map,this.walker={leaf:e=>this.leaf(e),enter:e=>this.enter(e),child:(e,t,r)=>this.child(e,t,r),leave:(e,t)=>this.leave(e,t)}}newInst(e){return this.prog.addInst(e),new ho(this.prog.numInst()-1,new gt,!0)}nop(){let e=this.newInst(x.NOP);return e.out=new gt(e.i<<1,e.i<<1),e}fail(){return new ho}cap(e){let t=this.newInst(x.CAPTURE);return t.out=new gt(t.i<<1,t.i<<1),this.prog.getInst(t.i).arg=e,this.prog.numCap<e+1&&(this.prog.numCap=e+1),t}cat(e,t){return e.i===0||t.i===0?(this.prog.patch(e.out,0),this.prog.patch(t.out,0),this.fail()):(this.prog.patch(e.out,t.i),new ho(e.i,t.out,e.nullable&&t.nullable))}alt(e,t){if(e.i===0)return t;if(t.i===0)return e;let r=this.newInst(x.ALT),s=this.prog.getInst(r.i);return s.out=e.i,s.arg=t.i,r.out=this.prog.append(e.out,t.out),r.nullable=e.nullable||t.nullable,r}loop(e,t){let r=this.newInst(x.ALT),s=this.prog.getInst(r.i);return t?(s.arg=e.i,r.out=new gt(r.i<<1,r.i<<1)):(s.out=e.i,r.out=new gt(r.i<<1|1,r.i<<1|1)),this.prog.patch(e.out,r.i),r}quest(e,t){if(e.i===0)return this.nop();let r=this.newInst(x.ALT),s=this.prog.getInst(r.i);return t?(s.arg=e.i,r.out=new gt(r.i<<1,r.i<<1)):(s.out=e.i,r.out=new gt(r.i<<1|1,r.i<<1|1)),r.out=this.prog.append(r.out,e.out),r}star(e,t){return e.i===0?this.nop():e.nullable?this.quest(this.plus(e,t),t):this.loop(e,t)}plus(e,t){return e.i===0?this.fail():new ho(e.i,this.loop(e,t).out,e.nullable)}empty(e){let t=this.newInst(x.EMPTY_WIDTH);return this.prog.getInst(t.i).arg=e,t.out=new gt(t.i<<1,t.i<<1),t}rune(e,t){let r=this.newInst(x.RUNE);r.nullable=!1;let s=this.prog.getInst(r.i);return s.runes=e,t&=P.FOLD_CASE,(e.length!==1||J.simpleFold(e[0])===e[0])&&(t&=~P.FOLD_CASE),s.arg=t,r.out=new gt(r.i<<1,r.i<<1),!(t&P.FOLD_CASE)&&e.length===1||e.length===2&&e[0]===e[1]?s.op=x.RUNE1:e.length===2&&e[0]===0&&e[1]===J.MAX_RUNE?s.op=x.RUNE_ANY:e.length===4&&e[0]===0&&e[1]===F.CODES[`
+`]-1&&e[2]===F.CODES[`
+`]+1&&e[3]===J.MAX_RUNE&&(s.op=x.RUNE_ANY_NOT_NL),r}lookBehind(e,t){let r=Math.sign(t)*(Math.abs(t)+this.lbOffset),s=this.newInst(x.LB_WRITE);this.prog.getInst(s.i).arg=r;let i=this.rune(Sd,0),a=this.star(i,!0),u=this.cat(a,e);this.prog.patch(u.out,s.i);let c=this.newInst(x.LB_CHECK);return this.prog.getInst(c.i).arg=r,this.prog.lbStarts.push(u.i),Math.abs(r)>this.prog.numLb&&(this.prog.numLb=Math.abs(r)),c.out=new gt(c.i<<1,c.i<<1),c}compile(e){return zu.walk(e,this.walker)}leaf(e){switch(e.op){case y.Op.NO_MATCH:return this.fail();case y.Op.EMPTY_MATCH:return this.nop();case y.Op.LITERAL:{if(e.runes.length===0)return this.nop();let t=null;for(let r of e.runes){let s=this.runeCache.get(r);s===void 0&&(s=new Int32Array([r]),this.runeCache.set(r,s));let i=this.rune(s,e.flags);t=t===null?i:this.cat(t,i)}return t}case y.Op.CHAR_CLASS:return this.rune(e.runes,e.flags);case y.Op.ANY_CHAR_NOT_NL:return this.rune(vD,0);case y.Op.ANY_CHAR:return this.rune(Sd,0);case y.Op.BEGIN_LINE:return this.empty(q.EMPTY_BEGIN_LINE);case y.Op.END_LINE:return this.empty(q.EMPTY_END_LINE);case y.Op.BEGIN_TEXT:return this.empty(q.EMPTY_BEGIN_TEXT);case y.Op.END_TEXT:return this.empty(q.EMPTY_END_TEXT);case y.Op.WORD_BOUNDARY:return this.empty(q.EMPTY_WORD_BOUNDARY);case y.Op.NO_WORD_BOUNDARY:return this.empty(q.EMPTY_NO_WORD_BOUNDARY);case y.Op.CONCAT:case y.Op.ALTERNATE:return this.nop();default:throw new ks("regexp: unhandled case in compile")}}enter(e){switch(e.op){case y.Op.PLB:case y.Op.NLB:case y.Op.STAR:case y.Op.PLUS:case y.Op.QUEST:return{sub:null};case y.Op.CAPTURE:return{bra:this.cap(e.cap<<1),sub:null};case y.Op.CONCAT:case y.Op.ALTERNATE:return{f:null};default:throw new ks("regexp: unhandled case in compile")}}child(e,t,r){e.op===y.Op.CONCAT?t.f=t.f===null?r:this.cat(t.f,r):e.op===y.Op.ALTERNATE?t.f=t.f===null?r:this.alt(t.f,r):t.sub=r}leave(e,t){switch(e.op){case y.Op.PLB:case y.Op.NLB:return this.lookBehind(t.sub,e.lb);case y.Op.CAPTURE:{let r=this.cap(e.cap<<1|1);return this.cat(this.cat(t.bra,t.sub),r)}case y.Op.STAR:return this.star(t.sub,(e.flags&P.NON_GREEDY)!==0);case y.Op.PLUS:return this.plus(t.sub,(e.flags&P.NON_GREEDY)!==0);case y.Op.QUEST:return this.quest(t.sub,(e.flags&P.NON_GREEDY)!==0);case y.Op.CONCAT:case y.Op.ALTERNATE:return t.f;default:throw new ks("regexp: unhandled case in compile")}}},ve,uC=(ve=class{static simplify(e){return e===null?null:zu.walk(e,ve.WALKER)}static leaf(e){if(e.op===y.Op.CHAR_CLASS){if(e.runes===null)return e;if(e.runes.length===0)return new y(y.Op.NO_MATCH);if(e.runes.length===2&&e.runes[0]===0&&e.runes[1]===J.MAX_RUNE)return new y(y.Op.ANY_CHAR);if(e.runes.length===4&&e.runes[0]===0&&e.runes[1]===F.CODES[`
+`]-1&&e.runes[2]===F.CODES[`
+`]+1&&e.runes[3]===J.MAX_RUNE)return new y(y.Op.ANY_CHAR_NOT_NL)}return e}static enter(e){switch(e.op){case y.Op.PLB:case y.Op.NLB:case y.Op.CAPTURE:case y.Op.STAR:case y.Op.PLUS:case y.Op.QUEST:return{sub:null};case y.Op.CONCAT:case y.Op.ALTERNATE:return{subs:[],changed:!1};case y.Op.REPEAT:return e.min===0&&e.max===0?{result:new y(y.Op.EMPTY_MATCH)}:{sub:null};default:return{result:e}}}static child(e,t,r,s){if(t.subs===void 0){t.sub=r;return}if(r!==e.subs[s]&&(t.changed=!0),e.op===y.Op.CONCAT){if(r.op===y.Op.NO_MATCH){t.result=new y(y.Op.NO_MATCH);return}if(r.op===y.Op.EMPTY_MATCH){t.changed=!0;return}if(r.op===y.Op.CONCAT){t.changed=!0;for(let i=0;i<r.subs.length;i++)t.subs.push(r.subs[i]);return}}else{if(r.op===y.Op.NO_MATCH){t.changed=!0;return}if(r.op===y.Op.ALTERNATE){t.changed=!0;for(let i=0;i<r.subs.length;i++)t.subs.push(r.subs[i]);return}}t.subs.push(r)}static leave(e,t){switch(e.op){case y.Op.PLB:case y.Op.NLB:case y.Op.CAPTURE:{let r=t.sub;if(r!==e.subs[0]){let s=y.fromRegexp(e);return s.runes=new Int32Array(0),s.subs=[r],s}return e}case y.Op.CONCAT:case y.Op.ALTERNATE:if(t.changed){let r=t.subs;if(r.length===0)return new y(e.op===y.Op.CONCAT?y.Op.EMPTY_MATCH:y.Op.NO_MATCH);if(r.length===1)return r[0];let s=y.fromRegexp(e);return s.runes=new Int32Array(0),s.subs=r,s}return e;case y.Op.STAR:case y.Op.PLUS:case y.Op.QUEST:return ve.simplify1(e.op,e.flags,t.sub,e);case y.Op.REPEAT:return ve.simplifyRepeat(e,t.sub);default:return e}}static simplifyRepeat(e,t){if(e.max===-1){if(e.min===0)return ve.simplify1(y.Op.STAR,e.flags,t,null);if(e.min===1)return ve.simplify1(y.Op.PLUS,e.flags,t,null);let s=[];for(let i=0;i<e.min-1;i++)s.push(t);return s.push(ve.simplify1(y.Op.PLUS,e.flags,t,null)),ve.concat(s)}if(e.min===1&&e.max===1)return t;let r=null;if(e.min>0){r=[];for(let s=0;s<e.min;s++)r.push(t)}if(e.max>e.min){let s=ve.simplify1(y.Op.QUEST,e.flags,t,null);for(let i=e.min+1;i<e.max;i++)s=ve.simplify1(y.Op.QUEST,e.flags,ve.concat([t,s]),null);if(r===null)return s;r.push(s)}return r!==null?ve.concat(r):new y(y.Op.NO_MATCH)}static concat(e){let t=[];for(let s=0;s<e.length;s++){let i=e[s];if(i.op===y.Op.NO_MATCH)return new y(y.Op.NO_MATCH);if(i.op!==y.Op.EMPTY_MATCH){if(i.op===y.Op.CONCAT){for(let a=0;a<i.subs.length;a++)t.push(i.subs[a]);continue}t.push(i)}}if(t.length===0)return new y(y.Op.EMPTY_MATCH);if(t.length===1)return t[0];let r=new y(y.Op.CONCAT);return r.subs=t,r}static simplify1(e,t,r,s){if(r.op===y.Op.EMPTY_MATCH)return r;if(r.op===y.Op.NO_MATCH)return e===y.Op.PLUS?r:new y(y.Op.EMPTY_MATCH);if(e===r.op&&(t&P.NON_GREEDY)===(r.flags&P.NON_GREEDY))return r;if(s!==null&&s.op===e&&(s.flags&P.NON_GREEDY)===(t&P.NON_GREEDY)&&r===s.subs[0])return s;let i=new y(e);return i.flags=t,i.subs=[r],i}},V(ve,"WALKER",{leaf:e=>ve.leaf(e),enter:e=>ve.enter(e),child:(e,t,r,s)=>ve.child(e,t,r,s),leave:(e,t)=>ve.leave(e,t)}),ve),ue=class{constructor(n,e){this.sign=n,this.cls=e}},Rd=[48,57],Nd=[9,10,12,13,32,32],xd=[48,57,65,90,95,95,97,122],Od=new Map([["\\d",new ue(1,Rd)],["\\D",new ue(-1,Rd)],["\\s",new ue(1,Nd)],["\\S",new ue(-1,Nd)],["\\w",new ue(1,xd)],["\\W",new ue(-1,xd)]]),Pd=[48,57,65,90,97,122],Fd=[65,90,97,122],Ld=[0,127],Vd=[9,9,32,32],kd=[0,31,127,127],Md=[48,57],Gd=[33,126],Hd=[97,122],Ud=[32,126],qd=[33,47,58,64,91,96,123,126],jd=[9,13,32,32],Jd=[65,90],Kd=[48,57,65,90,95,95,97,122],zd=[48,57,65,70,97,102],Qd=new Map([["[:alnum:]",new ue(1,Pd)],["[:^alnum:]",new ue(-1,Pd)],["[:alpha:]",new ue(1,Fd)],["[:^alpha:]",new ue(-1,Fd)],["[:ascii:]",new ue(1,Ld)],["[:^ascii:]",new ue(-1,Ld)],["[:blank:]",new ue(1,Vd)],["[:^blank:]",new ue(-1,Vd)],["[:cntrl:]",new ue(1,kd)],["[:^cntrl:]",new ue(-1,kd)],["[:digit:]",new ue(1,Md)],["[:^digit:]",new ue(-1,Md)],["[:graph:]",new ue(1,Gd)],["[:^graph:]",new ue(-1,Gd)],["[:lower:]",new ue(1,Hd)],["[:^lower:]",new ue(-1,Hd)],["[:print:]",new ue(1,Ud)],["[:^print:]",new ue(-1,Ud)],["[:punct:]",new ue(1,qd)],["[:^punct:]",new ue(-1,qd)],["[:space:]",new ue(1,jd)],["[:^space:]",new ue(-1,jd)],["[:upper:]",new ue(1,Jd)],["[:^upper:]",new ue(-1,Jd)],["[:word:]",new ue(1,Kd)],["[:^word:]",new ue(-1,Kd)],["[:xdigit:]",new ue(1,zd)],["[:^xdigit:]",new ue(-1,zd)]]),Hn=class fo{static charClassToString(e,t){let r="[";for(let s=0;s<t;s+=2){s>0&&(r+=" ");let i=e[s],a=e[s+1];i===a?r+=`0x${i.toString(16)}`:r+=`0x${i.toString(16)}-0x${a.toString(16)}`}return r+="]",r}static sortRanges(e,t){let r=t>>1,s=new Array(r);for(let a=0;a<r;a++)s[a]=a;s.sort((a,u)=>e[2*a]-e[2*u]||e[2*u+1]-e[2*a+1]);let i=e.slice(0,t);for(let a=0;a<r;a++)e[2*a]=i[2*s[a]],e[2*a+1]=i[2*s[a]+1]}constructor(e=q.emptyInts()){this.r=e,this.len=e.length}toArray(){return this.r instanceof Int32Array?this.len===this.r.length?this.r:this.r.subarray(0,this.len):new Int32Array(this.len===this.r.length?this.r:this.r.slice(0,this.len))}toGrowableArray(){return Array.isArray(this.r)?(this.r.length=this.len,this.r):Array.from(this.r.subarray(0,this.len))}cleanClass(){if(this.len<4)return this;fo.sortRanges(this.r,this.len);let e=2;for(let t=2;t<this.len;t+=2){let r=this.r[t],s=this.r[t+1];if(r<=this.r[e-1]+1){s>this.r[e-1]&&(this.r[e-1]=s);continue}this.r[e]=r,this.r[e+1]=s,e+=2}return this.len=e,this}appendLiteral(e,t){return t&P.FOLD_CASE?this.appendFoldedRange(e,e):this.appendRange(e,e)}appendRange(e,t){if(this.len>0){for(let r=2;r<=4;r+=2)if(this.len>=r){let s=this.r[this.len-r],i=this.r[this.len-r+1];if(e<=i+1&&s<=t+1)return e<s&&(this.r[this.len-r]=e),t>i&&(this.r[this.len-r+1]=t),this}}return this.r[this.len++]=e,this.r[this.len++]=t,this}appendFoldedRange(e,t){if(e<=J.MIN_FOLD&&t>=J.MAX_FOLD)return this.appendRange(e,t);if(t<J.MIN_FOLD||e>J.MAX_FOLD)return this.appendRange(e,t);e<J.MIN_FOLD&&(this.appendRange(e,J.MIN_FOLD-1),e=J.MIN_FOLD),t>J.MAX_FOLD&&(this.appendRange(J.MAX_FOLD+1,t),t=J.MAX_FOLD);for(let r=e;r<=t;r++){this.appendRange(r,r);for(let s=J.simpleFold(r);s!==r;s=J.simpleFold(s))this.appendRange(s,s)}return this}appendClass(e){for(let t=0;t<e.length;t+=2)this.appendRange(e[t],e[t+1]);return this}appendFoldedClass(e){for(let t=0;t<e.length;t+=2)this.appendFoldedRange(e[t],e[t+1]);return this}appendNegatedClass(e){let t=0;for(let r=0;r<e.length;r+=2){let s=e[r],i=e[r+1];t<=s-1&&this.appendRange(t,s-1),t=i+1}return t<=J.MAX_RUNE&&this.appendRange(t,J.MAX_RUNE),this}appendTable(e){for(let t=0;t<e.length;++t){let r=e.getLo(t),s=e.getHi(t),i=e.getStride(t);if(i===1){this.appendRange(r,s);continue}for(let a=r;a<=s;a+=i)this.appendRange(a,a)}return this}appendNegatedTable(e){let t=0;for(let r=0;r<e.length;++r){let s=e.getLo(r),i=e.getHi(r),a=e.getStride(r);if(a===1){t<=s-1&&this.appendRange(t,s-1),t=i+1;continue}for(let u=s;u<=i;u+=a)t<=u-1&&this.appendRange(t,u-1),t=u+1}return t<=J.MAX_RUNE&&this.appendRange(t,J.MAX_RUNE),this}appendTableWithSign(e,t){return t<0?this.appendNegatedTable(e):this.appendTable(e)}negateClass(){let e=0,t=0;for(let r=0;r<this.len;r+=2){let s=this.r[r],i=this.r[r+1];e<=s-1&&(this.r[t]=e,this.r[t+1]=s-1,t+=2),e=i+1}return this.len=t,e<=J.MAX_RUNE&&(this.r[this.len++]=e,this.r[this.len++]=J.MAX_RUNE),this}appendClassWithSign(e,t){return t<0?this.appendNegatedClass(e):this.appendClass(e)}appendGroup(e,t){let r=e.cls;return t&&(r=new fo().appendFoldedClass(r).cleanClass().toArray()),this.appendClassWithSign(r,e.sign)}toString(){return fo.charClassToString(this.r,this.len)}},SD=class{constructor(n){this.str=n,this.position=0}pos(){return this.position}rewindTo(n){this.position=n}more(){return this.position<this.str.length}peek(){return this.str.codePointAt(this.position)}skip(n){this.position+=n}skipString(n){this.position+=n.length}pop(){let n=this.str.codePointAt(this.position);return this.position+=q.charCount(n),n}lookingAt(n){return this.str.startsWith(n,this.position)}rest(){return this.str.substring(this.position)}from(n){return this.str.substring(n,this.position)}toString(){return this.rest()}},H,Vs=(H=class{static unicodeTable(e){return e==="Any"?{tab:H.ANY_TABLE,fold:H.ANY_TABLE,sign:1}:e==="Ascii"?{tab:H.ASCII_TABLE,fold:H.ASCII_FOLD_TABLE,sign:1}:e==="Assigned"?{tab:ft.CATEGORIES.get("Cn"),fold:ft.CATEGORIES.get("Cn"),sign:-1}:e==="Lc"?{tab:ft.CATEGORIES.get("LC"),fold:ft.FOLD_CATEGORIES.get("LC"),sign:1}:ft.CATEGORIES.has(e)?{tab:ft.CATEGORIES.get(e),fold:ft.FOLD_CATEGORIES.get(e),sign:1}:ft.SCRIPTS.has(e)?{tab:ft.SCRIPTS.get(e),fold:ft.FOLD_SCRIPT.get(e),sign:1}:null}static minFoldRune(e){if(e<J.MIN_FOLD||e>J.MAX_FOLD)return e;let t=e,r=e;for(e=J.simpleFold(e);e!==r;e=J.simpleFold(e))t>e&&(t=e);return t}static leadingRegexp(e){if(e.op===y.Op.EMPTY_MATCH)return null;if(e.op===y.Op.CONCAT&&e.subs.length>0){let t=e.subs[0];return t.op===y.Op.EMPTY_MATCH?null:t}return e}static literalRegexp(e,t){let r=new y(y.Op.LITERAL);return r.flags=t,r.runes=q.stringToRunes(e),r}static parse(e,t){return new H(e,t).parseInternal()}static parseRepeat(e){let t=e.pos();if(!e.more()||!e.lookingAt("{"))return-1;e.skip(1);let r=H.parseInt(e);if(r===-1||!e.more())return-1;let s;if(!e.lookingAt(","))s=r;else{if(e.skip(1),!e.more())return-1;if(e.lookingAt("}"))s=-1;else if((s=H.parseInt(e))===-1)return-1}if(!e.more()||!e.lookingAt("}"))return-1;if(e.skip(1),r<0||r>1e3||s===-2||s>1e3||s>=0&&r>s)throw new Ce(H.ERR_INVALID_REPEAT_SIZE,e.from(t));return r<<16|s&J.MAX_BMP}static isValidCaptureName(e){if(e.length===0)return!1;for(let t=0;t<e.length;t++){let r=e.codePointAt(t);if(r!==F.CODES._&&!q.isalnum(r))return!1}return!0}static parseInt(e){let t=e.pos();for(;e.more()&&e.peek()>=F.CODES[0]&&e.peek()<=F.CODES[9];)e.skip(1);let r=e.from(t);return r.length===0||r.length>1&&r.codePointAt(0)===F.CODES[0]?-1:r.length>8?-2:parseInt(r,10)}static isCharClass(e){return e.op===y.Op.LITERAL&&e.runes.length===1||e.op===y.Op.CHAR_CLASS||e.op===y.Op.ANY_CHAR_NOT_NL||e.op===y.Op.ANY_CHAR}static matchRune(e,t){switch(e.op){case y.Op.LITERAL:return e.runes.length===1&&e.runes[0]===t;case y.Op.CHAR_CLASS:for(let r=0;r<e.runes.length;r+=2)if(e.runes[r]<=t&&t<=e.runes[r+1])return!0;return!1;case y.Op.ANY_CHAR_NOT_NL:return t!==F.CODES[`
+`];case y.Op.ANY_CHAR:return!0}return!1}static mergeCharClass(e,t){switch(e.op){case y.Op.ANY_CHAR:break;case y.Op.ANY_CHAR_NOT_NL:H.matchRune(t,F.CODES[`
+`])&&(e.op=y.Op.ANY_CHAR);break;case y.Op.CHAR_CLASS:{let r=new Hn(Array.isArray(e.runes)?e.runes:Array.from(e.runes));t.op===y.Op.LITERAL?r.appendLiteral(t.runes[0],t.flags):r.appendClass(t.runes),e.runes=r.toGrowableArray();break}case y.Op.LITERAL:if(t.runes[0]===e.runes[0]&&t.flags===e.flags)break;e.op=y.Op.CHAR_CLASS,e.runes=new Hn().appendLiteral(e.runes[0],e.flags).appendLiteral(t.runes[0],t.flags).toGrowableArray()}}static parseEscape(e){let t=e.pos();if(e.skip(1),!e.more())throw new Ce(H.ERR_TRAILING_BACKSLASH);let r=e.pop();e:switch(r){case F.CODES[1]:case F.CODES[2]:case F.CODES[3]:case F.CODES[4]:case F.CODES[5]:case F.CODES[6]:case F.CODES[7]:if(!e.more()||e.peek()<F.CODES[0]||e.peek()>F.CODES[7])break;case F.CODES[0]:{let s=r-F.CODES[0];for(let i=1;i<3&&!(!e.more()||e.peek()<F.CODES[0]||e.peek()>F.CODES[7]);i++)s=s*8+e.peek()-F.CODES[0],e.skip(1);return s}case F.CODES.x:{if(!e.more())break;if(r=e.pop(),r===F.CODES["{"]){let a=0,u=0;for(;;){if(!e.more())break e;if(r=e.pop(),r===F.CODES["}"])break;let c=q.unhex(r);if(c<0||(u=u*16+c,u>J.MAX_RUNE))break e;a++}if(a===0)break e;return u}let s=q.unhex(r);if(!e.more())break;r=e.pop();let i=q.unhex(r);if(s<0||i<0)break;return s*16+i}case F.CODES.a:return F.CODES["\x07"];case F.CODES.f:return F.CODES["\f"];case F.CODES.n:return F.CODES[`
+`];case F.CODES.r:return F.CODES["\r"];case F.CODES.t:return F.CODES["	"];case F.CODES.v:return F.CODES["\v"];default:if(r<=J.MAX_ASCII&&!q.isalnum(r))return r}throw new Ce(H.ERR_INVALID_ESCAPE,e.from(t))}static parseClassChar(e,t){if(!e.more())throw new Ce(H.ERR_MISSING_BRACKET,e.from(t));return e.lookingAt("\\")?H.parseEscape(e):e.pop()}static hasCapture(e){if(e===null)return!1;if(e.op===y.Op.CAPTURE)return!0;if(e.subs){for(let t of e.subs)if(H.hasCapture(t))return!0}return!1}constructor(e,t=0){this.wholeRegexp=e,this.flags=t,this.numCap=0,this.namedGroups=Object.create(null),this.stack=[],this.free=null,this.numRegexp=0,this.numRunes=0,this.repeats=0,this.height=null,this.size=null,this.nlb=0}newRegexp(e){let t=this.free;return t!==null&&t.subs!==null&&t.subs.length>0?(this.free=t.subs[0],t.reinit(),t.op=e):(t=new y(e),this.numRegexp+=1),t}reuse(e){this.height!==null&&this.height.has(e)&&this.height.delete(e),e.subs!==null&&e.subs.length>0&&(e.subs[0]=this.free),this.free=e}checkLimits(e){if(this.numRunes>H.MAX_RUNES)throw new Ce(H.ERR_LARGE);this.checkSize(e),this.checkHeight(e)}checkSize(e){if(this.size===null){if(this.repeats===0&&(this.repeats=1),e.op===y.Op.REPEAT){let t=e.max;t===-1&&(t=e.min),t<=0&&(t=1),t>Math.floor(H.MAX_SIZE/this.repeats)?this.repeats=H.MAX_SIZE:this.repeats*=t}if(this.numRegexp<Math.floor(H.MAX_SIZE/this.repeats))return;this.size=new Map;for(let t of this.stack)this.checkSize(t)}if(this.calcSize(e,!0)>H.MAX_SIZE)throw new Ce(H.ERR_LARGE)}calcSize(e,t=!1){if(!t&&this.size!==null&&this.size.has(e))return this.size.get(e);let r=0;switch(e.op){case y.Op.LITERAL:r=e.runes.length;break;case y.Op.PLB:case y.Op.NLB:case y.Op.CAPTURE:case y.Op.STAR:r=2+this.calcSize(e.subs[0]);break;case y.Op.PLUS:case y.Op.QUEST:r=1+this.calcSize(e.subs[0]);break;case y.Op.CONCAT:for(let s of e.subs)r=r+this.calcSize(s);break;case y.Op.ALTERNATE:for(let s of e.subs)r=r+this.calcSize(s);e.subs.length>1&&(r=r+e.subs.length-1);break;case y.Op.REPEAT:{let s=this.calcSize(e.subs[0]);if(e.max===-1){e.min===0?r=2+s:r=1+e.min*s;break}r=e.max*s+(e.max-e.min);break}}return r=Math.max(1,r),this.size===null&&(this.size=new Map),this.size.set(e,r),r}checkHeight(e){if(!(this.numRegexp<H.MAX_HEIGHT)){if(this.height===null){this.height=new Map;for(let t of this.stack)this.checkHeight(t)}if(this.calcHeight(e,!0)>H.MAX_HEIGHT)throw new Ce(H.ERR_NESTING_DEPTH)}}calcHeight(e,t=!1){if(!t&&this.height!==null&&this.height.has(e))return this.height.get(e);let r=1;for(let s of e.subs){let i=this.calcHeight(s);r<1+i&&(r=1+i)}return this.height===null&&(this.height=new Map),this.height.set(e,r),r}pop(){return this.stack.pop()}popToPseudo(){let e=this.stack.length,t=e;for(;t>0&&!y.isPseudoOp(this.stack[t-1].op);)t--;return this.stack.splice(t,e-t)}push(e){if(this.numRunes+=e.runes.length,e.op===y.Op.CHAR_CLASS&&e.runes.length===2&&e.runes[0]===e.runes[1]){if(this.maybeConcat(e.runes[0],this.flags&~P.FOLD_CASE))return null;e.op=y.Op.LITERAL,e.runes=[e.runes[0]],e.flags=this.flags&~P.FOLD_CASE}else if(e.op===y.Op.CHAR_CLASS&&e.runes.length===4&&e.runes[0]===e.runes[1]&&e.runes[2]===e.runes[3]&&J.simpleFold(e.runes[0])===e.runes[2]&&J.simpleFold(e.runes[2])===e.runes[0]||e.op===y.Op.CHAR_CLASS&&e.runes.length===2&&e.runes[0]+1===e.runes[1]&&J.simpleFold(e.runes[0])===e.runes[1]&&J.simpleFold(e.runes[1])===e.runes[0]){if(this.maybeConcat(e.runes[0],this.flags|P.FOLD_CASE))return null;e.op=y.Op.LITERAL,e.runes=[e.runes[0]],e.flags=this.flags|P.FOLD_CASE}else this.maybeConcat(-1,0);return this.stack.push(e),this.checkLimits(e),e}maybeConcat(e,t){let r=this.stack.length;if(r<2)return!1;let s=this.stack[r-1],i=this.stack[r-2];if(s.op!==y.Op.LITERAL||i.op!==y.Op.LITERAL||(s.flags&P.FOLD_CASE)!==(i.flags&P.FOLD_CASE))return!1;Array.isArray(i.runes)||(i.runes=Array.from(i.runes));for(let a=0;a<s.runes.length;a++)i.runes.push(s.runes[a]);return e>=0?(s.runes=[e],s.flags=t,!0):(this.pop(),this.reuse(s),!1)}newLiteral(e,t){let r=this.newRegexp(y.Op.LITERAL);return r.flags=t,t&P.FOLD_CASE&&(e=H.minFoldRune(e)),r.runes=[e],r}literal(e){this.push(this.newLiteral(e,this.flags))}op(e){let t=this.newRegexp(e);return t.flags=this.flags,this.push(t)}repeat(e,t,r,s,i,a){let u=this.flags;if(u&P.PERL_X&&(i.more()&&i.lookingAt("?")&&(i.skip(1),u^=P.NON_GREEDY),a!==-1))throw new Ce(H.ERR_INVALID_REPEAT_OP,i.from(a));let c=this.stack.length;if(c===0)throw new Ce(H.ERR_MISSING_REPEAT_ARGUMENT,i.from(s));let l=this.stack[c-1];if(y.isPseudoOp(l.op))throw new Ce(H.ERR_MISSING_REPEAT_ARGUMENT,i.from(s));let f=this.newRegexp(e);if(f.min=t,f.max=r,f.flags=u,f.subs=[l],this.stack[c-1]=f,this.checkLimits(f),e===y.Op.REPEAT&&(t>=2||r>=2)&&!this.repeatIsValid(f,1e3))throw new Ce(H.ERR_INVALID_REPEAT_SIZE,i.from(s))}repeatIsValid(e,t){if(e.op===y.Op.REPEAT){let r=e.max;if(r===0)return!0;if(r<0&&(r=e.min),r>t)return!1;r>0&&(t=Math.trunc(t/r))}for(let r of e.subs)if(!this.repeatIsValid(r,t))return!1;return!0}concat(){this.maybeConcat(-1,0);let e=this.popToPseudo();return e.length===0?this.push(this.newRegexp(y.Op.EMPTY_MATCH)):this.push(this.collapse(e,y.Op.CONCAT))}alternate(){let e=this.popToPseudo();return e.length>0&&this.cleanAlt(e[e.length-1]),e.length===0?this.push(this.newRegexp(y.Op.NO_MATCH)):this.push(this.collapse(e,y.Op.ALTERNATE))}cleanAlt(e){e.op===y.Op.CHAR_CLASS&&(e.runes=new Hn(Array.from(e.runes)).cleanClass().toArray(),e.runes.length===2&&e.runes[0]===0&&e.runes[1]===J.MAX_RUNE?(e.runes=new Int32Array(0),e.op=y.Op.ANY_CHAR):e.runes.length===4&&e.runes[0]===0&&e.runes[1]===F.CODES[`
+`]-1&&e.runes[2]===F.CODES[`
+`]+1&&e.runes[3]===J.MAX_RUNE&&(e.runes=new Int32Array(0),e.op=y.Op.ANY_CHAR_NOT_NL))}collapse(e,t){if(e.length===1)return e[0];let r=0;for(let u of e)r+=u.op===t?u.subs.length:1;let s=new Array(r).fill(null),i=0;for(let u of e)if(u.op===t){for(let c=0;c<u.subs.length;c++)s[i++]=u.subs[c];this.reuse(u)}else s[i++]=u;let a=this.newRegexp(t);if(a.subs=s,t===y.Op.ALTERNATE&&(a.subs=this.factor(a.subs),a.subs.length===1)){let u=a;a=a.subs[0],this.reuse(u)}return a}factor(e){if(e.length<2)return e;let t=0,r=e.length,s=0,i=null,a=0,u=0,c=0;for(let f=0;f<=r;f++){let C=null,A=0,R=0;if(f<r){let _=e[t+f];if(_.op===y.Op.CONCAT&&_.subs.length>0&&(_=_.subs[0]),_.op===y.Op.LITERAL&&(C=_.runes,A=_.runes.length,R=_.flags&P.FOLD_CASE),R===u){let L=0;for(;L<a&&L<A&&i[L]===C[L];)L++;if(L>0){a=L;continue}}}if(f!==c)if(f===c+1)e[s++]=e[t+c];else{let _=this.newRegexp(y.Op.LITERAL);_.flags=u,_.runes=i.slice(0,a);for(let z=c;z<f;z++)e[t+z]=this.removeLeadingString(e[t+z],a),this.checkLimits(e[t+z]);let L=this.collapse(e.slice(t+c,t+f),y.Op.ALTERNATE),G=this.newRegexp(y.Op.CONCAT);G.subs=[_,L],e[s++]=G}c=f,i=C,a=A,u=R}r=s,t=0,c=0,s=0;let l=null;for(let f=0;f<=r;f++){let C=null;if(!(f<r&&(C=H.leadingRegexp(e[t+f]),l!==null&&l.equals(C)&&(H.isCharClass(l)||l.op===y.Op.REPEAT&&l.min===l.max&&H.isCharClass(l.subs[0]))))){if(f!==c)if(f===c+1)e[s++]=e[t+c];else{let A=l;for(let L=c;L<f;L++){let G=L!==c;e[t+L]=this.removeLeadingRegexp(e[t+L],G),this.checkLimits(e[t+L])}let R=this.collapse(e.slice(t+c,t+f),y.Op.ALTERNATE),_=this.newRegexp(y.Op.CONCAT);_.subs=[A,R],e[s++]=_}c=f,l=C}}r=s,t=0,c=0,s=0;for(let f=0;f<=r;f++)if(!(f<r&&H.isCharClass(e[t+f]))){if(f!==c)if(f===c+1)e[s++]=e[t+c];else{let C=c;for(let R=c+1;R<f;R++){let _=e[t+C],L=e[t+R];(_.op<L.op||_.op===L.op&&(_.runes!==null?_.runes.length:0)<(L.runes!==null?L.runes.length:0))&&(C=R)}let A=e[t+c];e[t+c]=e[t+C],e[t+C]=A;for(let R=c+1;R<f;R++)H.mergeCharClass(e[t+c],e[t+R]),this.reuse(e[t+R]);this.cleanAlt(e[t+c]),e[s++]=e[t+c]}f<r&&(e[s++]=e[t+f]),c=f+1}r=s,t=0,c=0,s=0;for(let f=0;f<r;++f)f+1<r&&e[t+f].op===y.Op.EMPTY_MATCH&&e[t+f+1].op===y.Op.EMPTY_MATCH||(e[s++]=e[t+f]);return r=s,t=0,e.slice(t,r)}removeLeadingString(e,t){if(e.op===y.Op.CONCAT&&e.subs.length>0){let r=this.removeLeadingString(e.subs[0],t);if(e.subs[0]=r,r.op===y.Op.EMPTY_MATCH)switch(this.reuse(r),e.subs.length){case 0:case 1:e.op=y.Op.EMPTY_MATCH,e.subs=y.emptySubs();break;case 2:{let s=e;e=e.subs[1],this.reuse(s);break}default:e.subs=e.subs.slice(1,e.subs.length)}return e}return e.op===y.Op.LITERAL&&(e.runes=e.runes.slice(t,e.runes.length),e.runes.length===0&&(e.op=y.Op.EMPTY_MATCH)),e}removeLeadingRegexp(e,t){if(e.op===y.Op.CONCAT&&e.subs.length>0){switch(t&&this.reuse(e.subs[0]),e.subs=e.subs.slice(1,e.subs.length),e.subs.length){case 0:e.op=y.Op.EMPTY_MATCH,e.subs=y.emptySubs();break;case 1:{let r=e;e=e.subs[0],this.reuse(r);break}}return e}return t&&this.reuse(e),this.newRegexp(y.Op.EMPTY_MATCH)}parseInternal(){if(this.flags&P.LITERAL)return H.literalRegexp(this.wholeRegexp,this.flags);let e=-1,t=-1,r=-1,s=new SD(this.wholeRegexp);for(;s.more();){let i=-1;e:switch(s.peek()){case F.CODES["("]:if(this.flags&P.LOOKBEHIND){if(s.lookingAt("(?<=")){this.parsePosLookBehind(),s.skip(4);break}if(s.lookingAt("(?<!")){this.parseNegLookBehind(),s.skip(4);break}}if(this.flags&P.PERL_X&&s.lookingAt("(?")){this.parsePerlFlags(s);break}this.op(y.Op.LEFT_PAREN).cap=++this.numCap,s.skip(1);break;case F.CODES["|"]:this.parseVerticalBar(),s.skip(1);break;case F.CODES[")"]:this.parseRightParen(),s.skip(1);break;case F.CODES["^"]:this.flags&P.ONE_LINE?this.op(y.Op.BEGIN_TEXT):this.op(y.Op.BEGIN_LINE),s.skip(1);break;case F.CODES.$:this.flags&P.ONE_LINE?this.op(y.Op.END_TEXT).flags|=P.WAS_DOLLAR:this.op(y.Op.END_LINE),s.skip(1);break;case F.CODES["."]:this.flags&P.DOT_NL?this.op(y.Op.ANY_CHAR):this.op(y.Op.ANY_CHAR_NOT_NL),s.skip(1);break;case F.CODES["["]:this.parseClass(s);break;case F.CODES["*"]:case F.CODES["+"]:case F.CODES["?"]:{i=s.pos();let a=null;switch(s.pop()){case F.CODES["*"]:a=y.Op.STAR;break;case F.CODES["+"]:a=y.Op.PLUS;break;case F.CODES["?"]:a=y.Op.QUEST}this.repeat(a,t,r,i,s,e);break}case F.CODES["{"]:{let a=s.pos(),u=H.parseRepeat(s);if(u<0){s.rewindTo(a),this.literal(s.pop());break}i=a,t=u>>16,r=(u&J.MAX_BMP)<<16>>16,this.repeat(y.Op.REPEAT,t,r,i,s,e);break}case F.CODES["\\"]:{let a=s.pos();if(s.skip(1),this.flags&P.PERL_X&&s.more())switch(s.pop()){case F.CODES.A:this.op(y.Op.BEGIN_TEXT);break e;case F.CODES.b:this.op(y.Op.WORD_BOUNDARY);break e;case F.CODES.B:this.op(y.Op.NO_WORD_BOUNDARY);break e;case F.CODES.C:throw new Ce(H.ERR_INVALID_ESCAPE,"\\C");case F.CODES.Q:{let l=s.rest(),f=l.indexOf("\\E");f>=0?(l=l.substring(0,f),s.skipString(l),s.skipString("\\E")):s.skipString(l);let C=0;for(;C<l.length;){let A=l.codePointAt(C);this.literal(A),C+=q.charCount(A)}break e}case F.CODES.z:this.op(y.Op.END_TEXT);break e;default:s.rewindTo(a)}else s.rewindTo(a);let u=this.newRegexp(y.Op.CHAR_CLASS);if(u.flags=this.flags,s.lookingAt("\\p")||s.lookingAt("\\P")){let l=new Hn;if(this.parseUnicodeClass(s,l)){u.runes=l.toArray(),this.push(u);break e}}let c=new Hn;if(this.parsePerlClassEscape(s,c)){u.runes=c.toArray(),this.push(u);break e}s.rewindTo(a),this.reuse(u),this.literal(H.parseEscape(s));break}default:this.literal(s.pop())}e=i}if(this.concat(),this.swapVerticalBar()&&this.pop(),this.alternate(),this.stack.length!==1)throw new Ce(H.ERR_MISSING_PAREN,this.wholeRegexp);return this.stack[0].namedGroups=this.namedGroups,this.stack[0]}parsePerlFlags(e){let t=e.pos(),r=e.rest();if(r.startsWith("(?P<")||r.startsWith("(?<")){let u=r.charAt(2)==="P"?4:3,c=r.indexOf(">");if(c<0)throw new Ce(H.ERR_INVALID_NAMED_CAPTURE,r);let l=r.substring(u,c);if(e.skipString(l),e.skip(u+1),!H.isValidCaptureName(l))throw new Ce(H.ERR_INVALID_NAMED_CAPTURE,r.substring(0,c+1));let f=this.op(y.Op.LEFT_PAREN);if(f.cap=++this.numCap,this.namedGroups[l])throw new Ce(H.ERR_DUPLICATE_NAMED_CAPTURE,l);this.namedGroups[l]=this.numCap,f.name=l;return}e.skip(2);let s=this.flags,i=1,a=!1;e:for(;e.more();){let u=e.pop();switch(u){case F.CODES.i:s|=P.FOLD_CASE,a=!0;break;case F.CODES.m:s&=~P.ONE_LINE,a=!0;break;case F.CODES.s:s|=P.DOT_NL,a=!0;break;case F.CODES.U:s|=P.NON_GREEDY,a=!0;break;case F.CODES["-"]:if(i<0)break e;i=-1,s=~s,a=!1;break;case F.CODES[":"]:case F.CODES[")"]:if(i<0){if(!a)break e;s=~s}u===F.CODES[":"]&&this.op(y.Op.LEFT_PAREN),this.flags=s;return;default:break e}}throw new Ce(H.ERR_INVALID_PERL_OP,e.from(t))}parsePosLookBehind(){let e=this.newRegexp(y.Op.LEFT_PAREN);return e.flags=this.flags,e.lb=++this.nlb,this.push(e)}parseNegLookBehind(){let e=this.newRegexp(y.Op.LEFT_PAREN);return e.flags=this.flags,e.lb=-++this.nlb,this.push(e)}parseVerticalBar(){this.concat(),this.swapVerticalBar()||this.op(y.Op.VERTICAL_BAR)}swapVerticalBar(){let e=this.stack.length;if(e>=3&&this.stack[e-2].op===y.Op.VERTICAL_BAR&&H.isCharClass(this.stack[e-1])&&H.isCharClass(this.stack[e-3])){let t=this.stack[e-1],r=this.stack[e-3];if(t.op>r.op){let s=r;r=t,t=s,this.stack[e-3]=r}return H.mergeCharClass(r,t),this.reuse(t),this.pop(),!0}if(e>=2){let t=this.stack[e-1],r=this.stack[e-2];if(r.op===y.Op.VERTICAL_BAR)return e>=3&&this.cleanAlt(this.stack[e-3]),this.stack[e-2]=t,this.stack[e-1]=r,!0}return!1}parseRightParen(){if(this.concat(),this.swapVerticalBar()&&this.pop(),this.alternate(),this.stack.length<2)throw new Ce(H.ERR_UNEXPECTED_PAREN,this.wholeRegexp);let e=this.pop(),t=this.pop();if(t.op!==y.Op.LEFT_PAREN)throw new Ce(H.ERR_UNEXPECTED_PAREN,this.wholeRegexp);if(this.flags=t.flags,t.lb!==0){if(H.hasCapture(e))throw new Ce(H.ERR_INVALID_CAPTURE_IN_LOOKBEHIND,this.wholeRegexp);t.lb>0?t.op=y.Op.PLB:t.op=y.Op.NLB,t.subs=[e],this.push(t);return}t.cap===0?this.push(e):(t.op=y.Op.CAPTURE,t.subs=[e],this.push(t))}parsePerlClassEscape(e,t){let r=e.pos();if(!(this.flags&P.PERL_X)||!e.more()||e.pop()!==F.CODES["\\"]||!e.more())return!1;e.pop();let s=e.from(r),i=Od.has(s)?Od.get(s):null;return i===null?!1:(t.appendGroup(i,(this.flags&P.FOLD_CASE)!==0),!0)}parseNamedClass(e,t){let r=e.rest(),s=r.indexOf(":]");if(s<0)return!1;let i=r.substring(0,s+2);e.skipString(i);let a=Qd.has(i)?Qd.get(i):null;if(a===null)throw new Ce(H.ERR_INVALID_CHAR_RANGE,i);return t.appendGroup(a,(this.flags&P.FOLD_CASE)!==0),!0}parseUnicodeClass(e,t){let r=e.pos();if(!(this.flags&P.UNICODE_GROUPS)||!e.lookingAt("\\p")&&!e.lookingAt("\\P"))return!1;e.skip(1);let s=1,i=e.pop();if(i===F.CODES.P&&(s=-1),!e.more())throw e.rewindTo(r),new Ce(H.ERR_INVALID_CHAR_RANGE,e.rest());i=e.pop();let a;if(i!==F.CODES["{"])a=q.runeToString(i);else{let f=e.rest(),C=f.indexOf("}");if(C<0)throw e.rewindTo(r),new Ce(H.ERR_INVALID_CHAR_RANGE,e.rest());a=f.substring(0,C),e.skipString(a),e.skip(1)}a.length!==0&&a.codePointAt(0)===F.CODES["^"]&&(s=0-s,a=a.substring(1));let u=H.unicodeTable(a);if(u===null)throw new Ce(H.ERR_INVALID_CHAR_RANGE,e.from(r));u.sign<0&&(s=0-s);let c=u.tab,l=u.fold;if(!(this.flags&P.FOLD_CASE)||l===null)t.appendTableWithSign(c,s);else{let f=new Hn().appendTable(c).appendTable(l).cleanClass().toArray();t.appendClassWithSign(Array.from(f),s)}return!0}parseClass(e){let t=e.pos();e.skip(1);let r=this.newRegexp(y.Op.CHAR_CLASS);r.flags=this.flags;let s=new Hn,i=1;e.more()&&e.lookingAt("^")&&(i=-1,e.skip(1),this.flags&P.CLASS_NL||s.appendRange(F.CODES[`
+`],F.CODES[`
+`]));let a=!0;for(;!e.more()||e.peek()!==F.CODES["]"]||a;){if(e.more()&&e.lookingAt("-")&&!(this.flags&P.PERL_X)&&!a){let f=e.rest();if(f==="-"||!f.startsWith("-]"))throw e.rewindTo(t),new Ce(H.ERR_INVALID_CHAR_RANGE,e.rest())}a=!1;let u=e.pos();if(e.lookingAt("[:")){if(this.parseNamedClass(e,s))continue;e.rewindTo(u)}if(this.parseUnicodeClass(e,s)||this.parsePerlClassEscape(e,s))continue;e.rewindTo(u);let c=H.parseClassChar(e,t),l=c;if(e.more()&&e.lookingAt("-")){if(e.skip(1),e.more()&&e.lookingAt("]"))e.skip(-1);else if(l=H.parseClassChar(e,t),l<c)throw new Ce(H.ERR_INVALID_CHAR_RANGE,e.from(u))}this.flags&P.FOLD_CASE?s.appendFoldedRange(c,l):s.appendRange(c,l)}e.skip(1),s.cleanClass(),i<0&&s.negateClass(),r.runes=s.toArray(),this.push(r)}},V(H,"ERR_INTERNAL_ERROR","regexp/syntax: internal error"),V(H,"ERR_INVALID_CHAR_RANGE","invalid character class range"),V(H,"ERR_INVALID_ESCAPE","invalid escape sequence"),V(H,"ERR_INVALID_NAMED_CAPTURE","invalid named capture"),V(H,"ERR_INVALID_PERL_OP","invalid or unsupported Perl syntax"),V(H,"ERR_INVALID_REPEAT_OP","invalid nested repetition operator"),V(H,"ERR_INVALID_REPEAT_SIZE","invalid repeat count"),V(H,"ERR_MISSING_BRACKET","missing closing ]"),V(H,"ERR_MISSING_PAREN","missing closing )"),V(H,"ERR_MISSING_REPEAT_ARGUMENT","missing argument to repetition operator"),V(H,"ERR_TRAILING_BACKSLASH","trailing backslash at end of expression"),V(H,"ERR_DUPLICATE_NAMED_CAPTURE","duplicate capture group name"),V(H,"ERR_UNEXPECTED_PAREN","unexpected )"),V(H,"ERR_NESTING_DEPTH","expression nests too deeply"),V(H,"ERR_LARGE","expression too large"),V(H,"ERR_INVALID_CAPTURE_IN_LOOKBEHIND","invalid capture in lookbehind"),V(H,"MAX_HEIGHT",1e3),V(H,"MAX_SIZE",1398101),V(H,"MAX_RUNES",33554432),V(H,"ANY_TABLE",new p(new Uint32Array([0,J.MAX_RUNE,1]))),V(H,"ASCII_TABLE",new p(new Uint32Array([0,127,1]))),V(H,"ASCII_FOLD_TABLE",new p(new Uint32Array([0,127,1,383,383,1,8490,8490,1]))),H),RD=class Un{static initTest(e){let t=Un.compile(e),r=new Un(t.expr,t.prog,t.numSubexp,t.longest);return r.cond=t.cond,r.prefix=t.prefix,r.prefixUTF8=t.prefixUTF8,r.prefixComplete=t.prefixComplete,r.prefixRune=t.prefixRune,r.prefilter=t.prefilter,r.namedGroups=t.namedGroups,r}static compile(e){return Un.compileImpl(e,P.PERL,!1)}static compilePOSIX(e){return Un.compileImpl(e,P.POSIX,!0)}static compileImpl(e,t,r){let s=Vs.parse(e,t),i=s.maxCap(),a=s.namedGroups;s=uC.simplify(s);let u=bD.build(s),c=aC.compileRegexp(s),l=new Un(e,c,i,r);l.prefilter=u.type===se.Type.NONE?null:u;let[f,C]=c.prefix();return l.prefixComplete=f,l.prefix=C,l.prefixUTF8=q.stringToUtf8ByteArray(l.prefix),l.prefix.length>0&&(l.prefixRune=l.prefix.codePointAt(0)),l.namedGroups=a,l}static match(e,t){return Un.compile(e).match(t)}constructor(e,t,r=0,s=0){this.expr=e,this.prog=t,this.numSubexp=r,this.longest=s,this.cond=t.startCond(),this.prefix=null,this.prefixUTF8=null,this.prefixComplete=!1,this.prefixRune=0,this.namedGroups=Object.create(null),this.machinePool=[],this.lazyDFA=null,this.onepass=Ad.compile(this.prog),this.prefilter=null}get dfa(){return this.lazyDFA===null&&(this.lazyDFA=new Ku(this.prog)),this.lazyDFA}matchPrefixComplete(e,t,r,s){if((r===P.ANCHOR_START||r===P.ANCHOR_BOTH)&&t!==0)return null;let i=-1,a=-1,u=e.prefixLength(this);if(r===P.UNANCHORED){let c=e.index(this,t);if(c<0)return null;i=t+c,a=i+u}else if(r===P.ANCHOR_BOTH){if(e.endPos()!==u||e.index(this,0)!==0)return null;i=0,a=u}else if(r===P.ANCHOR_START){if(e.index(this,0)!==0)return null;i=0,a=u}if(i<0)return null;if(s>0){let c=new Int32Array(s).fill(-1);return c[0]=i,c[1]=a,Array.from(c)}return[]}createLookbehindState(){return this.prog.numLb>0?new CD(this.prog):null}executeEngine(e,t,r,s,i=null){if(this.prefixComplete&&(s===0||this.numSubexp===0))return this.matchPrefixComplete(e,t,r,s);if(this.prefilter!==null&&r===P.UNANCHORED&&!this.prefilter.eval(e,t))return null;if(this.onepass!==null)return Ad.execute(this,e,t,r,s);if(s>0)return this.prog.numLb===0&&e.endPos()<=lo.maxBitStateLen(this.prog)?lo.execute(this,e,t,r,s):this.doExecuteNFA(e,t,r,s,i);if(this.prog.numLb===0){let a=this.dfa.match(e,t,r);if(a!==null)return a?[]:null;if(e.endPos()<=lo.maxBitStateLen(this.prog))return lo.execute(this,e,t,r,s)}return this.doExecuteNFA(e,t,r,s,i)}numberOfCapturingGroups(){return this.numSubexp}numberOfInstructions(){return this.prog.numInst()}get(){return this.machinePool.length>0?this.machinePool.pop():null}reset(){this.machinePool.length=0}put(e){this.machinePool.push(e)}toString(){return this.expr}doExecuteNFA(e,t,r,s,i=null){let a=this.get();a||(a=rC.fromRE2(this)),a.init(s);let u=a.match(e,t,r,i)?a.submatches():null;return this.put(a),u}match(e){return this.executeEngine(me.fromUTF16(e),0,P.UNANCHORED,0)!==null}matchWithGroup(e,t,r,s,i,a=null){return e instanceof Kn||(q.isByteArray(e)?e=qn.utf8(e):e=qn.utf16(e)),this.matchMachineInput(e,t,r,s,i,a)}matchMachineInput(e,t,r,s,i,a=null){if(t>r)return[!1,null];let u=e.isUTF16Encoding()?me.fromUTF16(e.asCharSequence(),0,r):me.fromUTF8(e.asBytes(),0,r),c=this.executeEngine(u,t,s,2*i,a);return c===null?[!1,null]:[!0,c]}matchUTF8(e){return this.executeEngine(me.fromUTF8(e),0,P.UNANCHORED,0)!==null}replaceAll(e,t){return this.replaceAllFunc(e,()=>t,2*e.length+1)}replaceFirst(e,t){return this.replaceAllFunc(e,()=>t,1)}replaceAllFunc(e,t,r){let s=0,i=0,a="",u=me.fromUTF16(e),c=this.createLookbehindState(),l=0;for(;i<=e.length;){let f=this.executeEngine(u,i,P.UNANCHORED,2,c);if(f===null||f.length===0)break;a+=e.substring(s,f[0]),(f[1]>s||f[0]===0)&&(a+=t(e.substring(f[0],f[1])),l++),s=f[1];let C=u.step(i)&7;if(i+C>f[1]?i+=C:i+1>f[1]?i++:i=f[1],l>=r)break}return a+=e.substring(s),a}pad(e){if(e===null)return null;let t=(1+this.numSubexp)*2;if(e.length<t){let r=new Array(t).fill(-1);for(let s=0;s<e.length;s++)r[s]=e[s];e=r}return e}allMatches(e,t,r=s=>s){let s=[],i=e.endPos();t<0&&(t=i+1);let a=0,u=0,c=-1,l=this.createLookbehindState();for(;u<t&&a<=i;){let f=this.executeEngine(e,a,P.UNANCHORED,this.prog.numCap,l);if(f===null||f.length===0)break;let C=!0;if(f[1]===a){f[0]===c&&(C=!1);let A=e.step(a);A<0?a=i+1:a+=A&7}else a=f[1];c=f[1],C&&(s.push(r(this.pad(f))),u++)}return s}findUTF8(e){let t=this.executeEngine(me.fromUTF8(e),0,P.UNANCHORED,2);return t===null?null:e.slice(t[0],t[1])}findUTF8Index(e){let t=this.executeEngine(me.fromUTF8(e),0,P.UNANCHORED,2);return t===null?null:t.slice(0,2)}find(e){let t=this.executeEngine(me.fromUTF16(e),0,P.UNANCHORED,2);return t===null?"":e.substring(t[0],t[1])}findIndex(e){return this.executeEngine(me.fromUTF16(e),0,P.UNANCHORED,2)}findUTF8Submatch(e){let t=this.executeEngine(me.fromUTF8(e),0,P.UNANCHORED,this.prog.numCap);if(t===null)return null;let r=new Array(1+this.numSubexp).fill(null);for(let s=0;s<r.length;s++)2*s<t.length&&t[2*s]>=0&&(r[s]=e.slice(t[2*s],t[2*s+1]));return r}findUTF8SubmatchIndex(e){return this.pad(this.executeEngine(me.fromUTF8(e),0,P.UNANCHORED,this.prog.numCap))}findSubmatch(e){let t=this.executeEngine(me.fromUTF16(e),0,P.UNANCHORED,this.prog.numCap);if(t===null)return null;let r=new Array(1+this.numSubexp).fill(null);for(let s=0;s<r.length;s++)2*s<t.length&&t[2*s]>=0&&(r[s]=e.substring(t[2*s],t[2*s+1]));return r}findSubmatchIndex(e){return this.pad(this.executeEngine(me.fromUTF16(e),0,P.UNANCHORED,this.prog.numCap))}findAllUTF8(e,t){let r=this.allMatches(me.fromUTF8(e),t,s=>e.slice(s[0],s[1]));return r.length===0?null:r}findAllUTF8Index(e,t){let r=this.allMatches(me.fromUTF8(e),t,s=>s.slice(0,2));return r.length===0?null:r}findAll(e,t){let r=this.allMatches(me.fromUTF16(e),t,s=>e.substring(s[0],s[1]));return r.length===0?null:r}findAllIndex(e,t){let r=this.allMatches(me.fromUTF16(e),t,s=>s.slice(0,2));return r.length===0?null:r}findAllUTF8Submatch(e,t){let r=this.allMatches(me.fromUTF8(e),t,s=>{let i=new Array(s.length/2|0).fill(null);for(let a=0;a<i.length;a++)s[2*a]>=0&&(i[a]=e.slice(s[2*a],s[2*a+1]));return i});return r.length===0?null:r}findAllUTF8SubmatchIndex(e,t){let r=this.allMatches(me.fromUTF8(e),t);return r.length===0?null:r}findAllSubmatch(e,t){let r=this.allMatches(me.fromUTF16(e),t,s=>{let i=new Array(s.length/2|0).fill(null);for(let a=0;a<i.length;a++)s[2*a]>=0&&(i[a]=e.substring(s[2*a],s[2*a+1]));return i});return r.length===0?null:r}findAllSubmatchIndex(e,t){let r=this.allMatches(me.fromUTF16(e),t);return r.length===0?null:r}},ut,N0=(ut=class{constructor(e=ut.UNANCHORED,t=0,r=8388608){if(![ut.UNANCHORED,ut.ANCHOR_START,ut.ANCHOR_BOTH].includes(e))throw new eC("The anchor should be RE2Set.UNANCHORED, RE2Set.ANCHOR_START or RE2Set.ANCHOR_BOTH");q.checkFlags(t),this.anchor=e,this.jsFlags=t,this.maxMem=r;let s=P.PERL;t&qe.DISABLE_UNICODE_GROUPS&&(s&=~P.UNICODE_GROUPS),t&qe.LOOKBEHINDS&&(s|=P.LOOKBEHIND),this.re2Flags=s,this.regexps=[],this.prog=null,this.dfa=null,this.dummyRe2=null}add(e){if(this.prog)throw new ks("Cannot add patterns after compile");q.checkPattern(e);let t=e;this.jsFlags&qe.CASE_INSENSITIVE&&(t=`(?i)${t}`),this.jsFlags&qe.DOTALL&&(t=`(?s)${t}`),this.jsFlags&qe.MULTILINE&&(t=`(?m)${t}`);let r=Vs.parse(t,this.re2Flags);return this.regexps.push(uC.simplify(r)),this.regexps.length-1}compile(){if(this.prog)return;let e=aC.compileSet(this.regexps);if(e.numInst()>Vs.MAX_SIZE)throw new ks(`${Vs.ERR_LARGE}: the set compiles to ${e.numInst()} instructions, more than ${Vs.MAX_SIZE}`);this.prog=e,this.dfa=new Ku(this.prog,this.maxMem),this.dummyRe2={prog:this.prog,cond:this.prog.startCond(),prefix:"",prefixRune:0,longest:!1}}match(e){this.prog||this.compile();let t=q.isByteArray(e)?me.fromUTF8(e):me.fromUTF16(e),r=P.UNANCHORED;this.anchor===ut.ANCHOR_START?r=P.ANCHOR_START:this.anchor===ut.ANCHOR_BOTH&&(r=P.ANCHOR_BOTH);let s=this.dfa.matchSet(t,0,r);if(s!==null)return s;let i=rC.fromRE2(this.dummyRe2);return i.init(0),i.matchSet(t,0,r)}},V(ut,"UNANCHORED",P.UNANCHORED),V(ut,"ANCHOR_START",P.ANCHOR_START),V(ut,"ANCHOR_BOTH",P.ANCHOR_BOTH),ut),cC=[[9,13],[32,32],[160,160],[5760,5760],[8192,8202],[8232,8233],[8239,8239],[8287,8287],[12288,12288],[65279,65279]],ND=n=>{let e=[],t=0;for(let[r,s]of n)r>t&&e.push([t,r-1]),t=s+1;return t<=J.MAX_RUNE&&e.push([t,J.MAX_RUNE]),e},Co=n=>`\\x{${n.toString(16).toUpperCase()}}`,BC=n=>n.map(([e,t])=>e===t?Co(e):`${Co(e)}-${Co(t)}`).join(""),$d=BC(cC),xD=BC(ND(cC)),OD="[^\\n\\r\\x{2028}\\x{2029}]",PD="unsupported named backreference",Wd="unsupported class set syntax of the v flag",FD=class Qt{static isHexadecimal(e){return"0"<=e&&e<="9"||"A"<=e&&e<="F"||"a"<=e&&e<="f"}static unicodeEscapeAt(e,t){if(e[t]!=="\\"||e[t+1]!=="u"||t+5>=e.length)return-1;for(let r=t+2;r<t+6;r++)if(!Qt.isHexadecimal(e[r]))return-1;return parseInt(e.substring(t+2,t+6),16)}static dotAllInGroup(e,t,r){let s=r,i=!0;for(let a=t;a<e.length;a++){let u=e[a];if(u===":")return s;if(u==="-"&&i)i=!1;else if(u==="s")s=i;else if(u!=="i"&&u!=="m")break}return r}static translate(e){let t="",r=!1,s=!1,i=!1;if(Object.prototype.toString.call(e)==="[object RegExp]"&&(e.ignoreCase&&(t+="i"),e.multiline&&(t+="m"),e.dotAll&&(t+="s"),r=!0,s=e.dotAll===!0,i=e.unicodeSets===!0,e=e.source),typeof e!="string")return e;let a="",u=!1,c=e.length;c===0&&(a="(?:)",u=!0);let l=!1,f=0,C=[],A=!1,R=null,_=0;for(;_<c;){let G=e[_];if(G==="\\"){if(_+1<c)switch(G=e[_+1],G){case"\\":a+="\\\\",_+=2;continue;case"c":if(_+2<c){let $=e[_+2].charCodeAt(0);if($>=65&&$<=90||$>=97&&$<=122){let ne=$%32;a+="\\x",a+=(ne>>4).toString(16).toUpperCase(),a+=(ne&15).toString(16).toUpperCase(),_+=3,u=!0;continue}}a+="c",_+=2,u=!0;continue;case"u":if(_+2<c)if(e[_+2]==="{"){let $=_+3,ne=!1,Ne=!1;for(;$<c;){let _e=e[$];if(_e==="}"){Ne=!0;break}if(!Qt.isHexadecimal(_e))break;ne=!0,$++}if(Ne&&ne){a+="\\x",_+=2,u=!0;continue}}else{let $=Qt.unicodeEscapeAt(e,_);if($>=0){let ne=$>=55296&&$<=56319?Qt.unicodeEscapeAt(e,_+6):-1;ne>=56320&&ne<=57343?(a+=Co(($-55296<<10)+(ne-56320)+65536),_+=12):(a+="\\x{"+e.substring(_+2,_+6)+"}",_+=6),u=!0;continue}}a+="u",_+=2,u=!0;continue;case"x":{let $=!1;if(_+2<c&&e[_+2]==="{"){let ne=_+3,Ne=!1,_e=!1;for(;ne<c;){let I=e[ne];if(I==="}"){_e=!0;break}if(!Qt.isHexadecimal(I))break;Ne=!0,ne++}_e&&Ne&&($=!0)}else _+3<c&&Qt.isHexadecimal(e[_+2])&&Qt.isHexadecimal(e[_+3])&&($=!0);$?(a+="\\x",_+=2):(a+="x",_+=2,u=!0);continue}case"s":case"S":{l?(a+=G==="s"?$d:xD,_+=2,e[_]==="-"&&!i&&(a+="\\-",_+=1)):(a+=(G==="s"?"[":"[^")+$d+"]",_+=2),u=!0;continue}case"k":if(!l&&R===null){let $=e[_+2]==="<"?e.indexOf(">",_+3):-1;R=$<0?"\\k":e.substring(_,$+1)}a+="k",_+=2,u=!0;continue;case"n":case"r":case"t":case"a":case"f":case"v":case"d":case"D":case"w":case"W":case"b":case"B":case"p":case"P":case"A":case"z":case"Q":case"E":case"0":case"1":case"2":case"3":case"4":case"5":case"6":case"7":a+="\\"+G,_+=2;continue;default:{if(G==="q"&&l&&i)throw new Ce(Wd,e.substring(f));let $=e.codePointAt(_+1);if($>=48&&$<=57||$>=65&&$<=90||$>=97&&$<=122){let ne=q.charCount($);a+=e.substring(_+1,_+1+ne),_+=ne+1,u=!0}else{a+="\\";let ne=q.charCount($);a+=e.substring(_+1,_+1+ne),_+=ne+1}continue}}}else if(G==="/"){a+="\\/",_+=1,u=!0;continue}else if(G==="."&&!l&&r&&!s){a+=OD,_+=1,u=!0;continue}else{if(l&&i&&(G==="["||(G==="-"||G==="&")&&e[_+1]===G))throw new Ce(Wd,e.substring(f));if(l&&G==="-"&&e[_+1]==="\\"&&(e[_+2]==="s"||e[_+2]==="S")){a+="\\-",_+=1,u=!0;continue}else if(G==="["){if(!l&&e[_+1]==="]"){a+="[^\\x00-\\x{10FFFF}]",_+=2,u=!0;continue}if(!l&&e[_+1]==="^"&&e[_+2]==="]"){a+="[\\x00-\\x{10FFFF}]",_+=3,u=!0;continue}l||(f=_),l=!0}else if(G==="]")l=!1;else if(!l&&G==="("){if(C.push(s),e[_+1]==="?"){if(e[_+2]==="<"&&_+3<c&&!"=!>)".includes(e[_+3])){A=!0,a+="(?P<",_+=3,u=!0;continue}s=Qt.dotAllInGroup(e,_+2,s)}}else!l&&G===")"&&C.length>0&&(s=C.pop())}let z=e.codePointAt(_),W=q.charCount(z);a+=e.substring(_,_+W),_+=W}if(A&&R!==null)throw new Ce(PD,R);let L=u?a:e;return t.length>0?`(?${t})${L}`:L}},Yd=(n,e)=>{let t=n.matchArray();return t.index=n.start(0),t.input=e,t.groups=n.namedGroupsObject(),t},xe,go=(xe=class{static quote(e){return q.quoteMeta(e)}static quoteReplacement(e,t=!1){return yd.quoteReplacement(e,t)}static translateRegExp(e){return FD.translate(e)}static compile(e,t=0){q.checkPattern(e),q.checkFlags(t);let r=e;t&xe.CASE_INSENSITIVE&&(r=`(?i)${r}`),t&xe.DOTALL&&(r=`(?s)${r}`),t&xe.MULTILINE&&(r=`(?m)${r}`);let s=P.PERL;t&xe.DISABLE_UNICODE_GROUPS&&(s&=~P.UNICODE_GROUPS),t&xe.LOOKBEHINDS&&(s|=P.LOOKBEHIND);let i=new xe(e,t);return i.re2Input=RD.compileImpl(r,s,(t&xe.LONGEST_MATCH)!==0),i}static matches(e,t){return xe.compile(e).testExact(t)}static initTest(e,t,r){if(e==null)throw new Error("pattern is null");if(r==null)throw new Error("re2 is null");let s=new xe(e,t);return s.re2Input=r,s}constructor(e,t){this.patternInput=e,this.flagsInput=t,this.re2Input=null}reset(){this.re2Input.reset()}flags(){return this.flagsInput}pattern(){return this.patternInput}re2(){return this.re2Input}matches(e){return this.testExact(e)}matcher(e){return q.isByteArray(e)&&(e=qn.utf8(e)),new yd(this,e)}test(e){return q.isByteArray(e)?this.re2Input.matchUTF8(e):this.re2Input.match(e)}testExact(e){let t=q.isByteArray(e)?me.fromUTF8(e):me.fromUTF16(e);return this.re2Input.executeEngine(t,0,P.ANCHOR_BOTH,0)!==null}exec(e){let t=this.matcher(e);return t.find()?Yd(t,e):null}split(e,t=0){let r=this.matcher(e),s=[],i=0,a=0;for(;r.find();){if(a===0&&r.end()===0){a=r.end();continue}if(t>0&&s.length===t-1)break;if(a===r.start()){if(t===0){i+=1,a=r.end();continue}}else for(;i>0;)s.push(""),i-=1;s.push(r.substring(a,r.start())),a=r.end()}if(t===0&&a!==r.inputLength()){for(;i>0;)s.push(""),i-=1;s.push(r.substring(a,r.inputLength()))}return(t!==0||s.length===0&&!(a===r.inputLength()&&a>0))&&s.push(r.substring(a,r.inputLength())),s}*matchAll(e){let t=this.matcher(e);for(;t.find();)yield Yd(t,e)}toString(){return this.patternInput}programSize(){return this.re2Input.numberOfInstructions()}groupCount(){return this.re2Input.numberOfCapturingGroups()}namedGroups(){return this.re2Input.namedGroups}equals(e){return this===e?!0:e===null||this.constructor!==e.constructor?!1:this.flagsInput===e.flagsInput&&this.patternInput===e.patternInput}},V(xe,"CASE_INSENSITIVE",qe.CASE_INSENSITIVE),V(xe,"DOTALL",qe.DOTALL),V(xe,"MULTILINE",qe.MULTILINE),V(xe,"DISABLE_UNICODE_GROUPS",qe.DISABLE_UNICODE_GROUPS),V(xe,"LONGEST_MATCH",qe.LONGEST_MATCH),V(xe,"LOOKBEHINDS",qe.LOOKBEHINDS),xe);var cs="13.3.0";function KC(n){cs=n}var Zn=new Er("@firebase/firestore");function br(){return Zn.logLevel}function Q(n,...e){if(Zn.logLevel<=oe.DEBUG){let t=e.map(Rl);Zn.debug(`Firestore (${cs}): ${n}`,...t)}}function er(n,...e){if(Zn.logLevel<=oe.ERROR){let t=e.map(Rl);Zn.error(`Firestore (${cs}): ${n}`,...t)}}function Gt(n,...e){if(Zn.logLevel<=oe.WARN){let t=e.map(Rl);Zn.warn(`Firestore (${cs}): ${n}`,...t)}}function Rl(n){if(typeof n=="string")return n;try{return function(t){return JSON.stringify(t)}(n)}catch{return n}}function ee(n,e,t){let r="Unexpected state";typeof e=="string"?r=e:t=e,zC(n,r,t)}function zC(n,e,t){let r=`FIRESTORE (${cs}) INTERNAL ASSERTION FAILED: ${e} (ID: ${n.toString(16)})`;if(t!==void 0)try{r+=" CONTEXT: "+JSON.stringify(t)}catch{r+=" CONTEXT: "+t}throw er(r),new Error(r)}function X(n,e,t,r){let s="Unexpected state";typeof t=="string"?s=t:r=t,n||zC(e,s,r)}function De(n,e){return n}function LD(n){let e=typeof self<"u"&&(self.crypto||self.msCrypto),t=new Uint8Array(n);if(e&&typeof e.getRandomValues=="function")e.getRandomValues(t);else for(let r=0;r<n;r++)t[r]=Math.floor(256*Math.random());return t}var Fr=class{static newId(){let e="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",t=62*Math.floor(4.129032258064516),r="";for(;r.length<20;){let s=LD(40);for(let i=0;i<s.length;++i)r.length<20&&s[i]<t&&(r+=e.charAt(s[i]%62))}return r}};function Be(n,e){return n<e?-1:n>e?1:0}function $s(n,e){let t=Math.min(n.length,e.length);for(let r=0;r<t;r++){let s=n.charAt(r),i=e.charAt(r);if(s!==i)return Qu(s)===Qu(i)?Be(s,i):Qu(s)?1:-1}return Be(n.length,e.length)}var VD=55296,kD=57343;function Qu(n){let e=n.charCodeAt(0);return e>=VD&&e<=kD}function Lr(n,e,t){return n.length===e.length&&n.every((r,s)=>t(r,e[s]))}var pt=class n{constructor(e,t){this.comparator=e,this.root=t||Mt.EMPTY}insert(e,t){return new n(this.comparator,this.root.insert(e,t,this.comparator).copy(null,null,Mt.BLACK,null,null))}remove(e){return new n(this.comparator,this.root.remove(e,this.comparator).copy(null,null,Mt.BLACK,null,null))}get(e){let t=this.root;for(;!t.isEmpty();){let r=this.comparator(e,t.key);if(r===0)return t.value;r<0?t=t.left:r>0&&(t=t.right)}return null}indexOf(e){let t=0,r=this.root;for(;!r.isEmpty();){let s=this.comparator(e,r.key);if(s===0)return t+r.left.size;s<0?r=r.left:(t+=r.left.size+1,r=r.right)}return-1}isEmpty(){return this.root.isEmpty()}get size(){return this.root.size}minKey(){return this.root.minKey()}maxKey(){return this.root.maxKey()}inorderTraversal(e){return this.root.inorderTraversal(e)}forEach(e){this.inorderTraversal((t,r)=>(e(t,r),!1))}toString(){let e=[];return this.inorderTraversal((t,r)=>(e.push(`${t}:${r}`),!1)),`{${e.join(", ")}}`}reverseTraversal(e){return this.root.reverseTraversal(e)}getIterator(){return new Sr(this.root,null,this.comparator,!1)}getIteratorFrom(e){return new Sr(this.root,e,this.comparator,!1)}getReverseIterator(){return new Sr(this.root,null,this.comparator,!0)}getReverseIteratorFrom(e){return new Sr(this.root,e,this.comparator,!0)}},Sr=class{constructor(e,t,r,s){this.isReverse=s,this.nodeStack=[];let i=1;for(;!e.isEmpty();)if(i=t?r(e.key,t):1,t&&s&&(i*=-1),i<0)e=this.isReverse?e.left:e.right;else{if(i===0){this.nodeStack.push(e);break}this.nodeStack.push(e),e=this.isReverse?e.right:e.left}}getNext(){let e=this.nodeStack.pop(),t={key:e.key,value:e.value};if(this.isReverse)for(e=e.left;!e.isEmpty();)this.nodeStack.push(e),e=e.right;else for(e=e.right;!e.isEmpty();)this.nodeStack.push(e),e=e.left;return t}hasNext(){return this.nodeStack.length>0}peek(){if(this.nodeStack.length===0)return null;let e=this.nodeStack[this.nodeStack.length-1];return{key:e.key,value:e.value}}},Mt=class n{constructor(e,t,r,s,i){this.key=e,this.value=t,this.color=r??n.RED,this.left=s??n.EMPTY,this.right=i??n.EMPTY,this.size=this.left.size+1+this.right.size}copy(e,t,r,s,i){return new n(e??this.key,t??this.value,r??this.color,s??this.left,i??this.right)}isEmpty(){return!1}inorderTraversal(e){return this.left.inorderTraversal(e)||e(this.key,this.value)||this.right.inorderTraversal(e)}reverseTraversal(e){return this.right.reverseTraversal(e)||e(this.key,this.value)||this.left.reverseTraversal(e)}min(){return this.left.isEmpty()?this:this.left.min()}minKey(){return this.min().key}maxKey(){return this.right.isEmpty()?this.key:this.right.maxKey()}insert(e,t,r){let s=this,i=r(e,s.key);return s=i<0?s.copy(null,null,null,s.left.insert(e,t,r),null):i===0?s.copy(null,t,null,null,null):s.copy(null,null,null,null,s.right.insert(e,t,r)),s.fixUp()}removeMin(){if(this.left.isEmpty())return n.EMPTY;let e=this;return e.left.isRed()||e.left.left.isRed()||(e=e.moveRedLeft()),e=e.copy(null,null,null,e.left.removeMin(),null),e.fixUp()}remove(e,t){let r,s=this;if(t(e,s.key)<0)s.left.isEmpty()||s.left.isRed()||s.left.left.isRed()||(s=s.moveRedLeft()),s=s.copy(null,null,null,s.left.remove(e,t),null);else{if(s.left.isRed()&&(s=s.rotateRight()),s.right.isEmpty()||s.right.isRed()||s.right.left.isRed()||(s=s.moveRedRight()),t(e,s.key)===0){if(s.right.isEmpty())return n.EMPTY;r=s.right.min(),s=s.copy(r.key,r.value,null,null,s.right.removeMin())}s=s.copy(null,null,null,null,s.right.remove(e,t))}return s.fixUp()}isRed(){return this.color}fixUp(){let e=this;return e.right.isRed()&&!e.left.isRed()&&(e=e.rotateLeft()),e.left.isRed()&&e.left.left.isRed()&&(e=e.rotateRight()),e.left.isRed()&&e.right.isRed()&&(e=e.colorFlip()),e}moveRedLeft(){let e=this.colorFlip();return e.right.left.isRed()&&(e=e.copy(null,null,null,null,e.right.rotateRight()),e=e.rotateLeft(),e=e.colorFlip()),e}moveRedRight(){let e=this.colorFlip();return e.left.left.isRed()&&(e=e.rotateRight(),e=e.colorFlip()),e}rotateLeft(){let e=this.copy(null,null,n.RED,null,this.right.left);return this.right.copy(null,null,this.color,e,null)}rotateRight(){let e=this.copy(null,null,n.RED,this.left.right,null);return this.left.copy(null,null,this.color,null,e)}colorFlip(){let e=this.left.copy(null,null,!this.left.color,null,null),t=this.right.copy(null,null,!this.right.color,null,null);return this.copy(null,null,!this.color,e,t)}checkMaxDepth(){let e=this.check();return Math.pow(2,e)<=this.size+1}check(){if(this.isRed()&&this.left.isRed())throw ee(43730,{key:this.key,value:this.value});if(this.right.isRed())throw ee(14113,{key:this.key,value:this.value});let e=this.left.check();if(e!==this.right.check())throw ee(27949);return e+(this.isRed()?0:1)}};Mt.EMPTY=null,Mt.RED=!0,Mt.BLACK=!1;Mt.EMPTY=new class{constructor(){this.size=0}get key(){throw ee(57766)}get value(){throw ee(16141)}get color(){throw ee(16727)}get left(){throw ee(29726)}get right(){throw ee(36894)}copy(e,t,r,s,i){return this}insert(e,t,r){return new Mt(e,t)}remove(e,t){return this}isEmpty(){return!0}inorderTraversal(e){return!1}reverseTraversal(e){return!1}minKey(){return null}maxKey(){return null}isRed(){return!1}checkMaxDepth(){return!0}check(){return 0}};var Je=class n{constructor(e){this.comparator=e,this.data=new pt(this.comparator)}has(e){return this.data.get(e)!==null}first(){return this.data.minKey()}last(){return this.data.maxKey()}get size(){return this.data.size}indexOf(e){return this.data.indexOf(e)}forEach(e){this.data.inorderTraversal((t,r)=>(e(t),!1))}forEachInRange(e,t){let r=this.data.getIteratorFrom(e[0]);for(;r.hasNext();){let s=r.getNext();if(this.comparator(s.key,e[1])>=0)return;t(s.key)}}forEachWhile(e,t){let r;for(r=t!==void 0?this.data.getIteratorFrom(t):this.data.getIterator();r.hasNext();)if(!e(r.getNext().key))return}firstAfterOrEqual(e){let t=this.data.getIteratorFrom(e);return t.hasNext()?t.getNext().key:null}getIterator(){return new vo(this.data.getIterator())}getIteratorFrom(e){return new vo(this.data.getIteratorFrom(e))}add(e){return this.copy(this.data.remove(e).insert(e,!0))}delete(e){return this.has(e)?this.copy(this.data.remove(e)):this}isEmpty(){return this.data.isEmpty()}unionWith(e){let t=this;return t.size<e.size&&(t=e,e=this),e.forEach(r=>{t=t.add(r)}),t}isEqual(e){if(!(e instanceof n)||this.size!==e.size)return!1;let t=this.data.getIterator(),r=e.data.getIterator();for(;t.hasNext();){let s=t.getNext().key,i=r.getNext().key;if(this.comparator(s,i)!==0)return!1}return!0}toArray(){let e=[];return this.forEach(t=>{e.push(t)}),e}toString(){let e=[];return this.forEach(t=>e.push(t)),"SortedSet("+e.toString()+")"}copy(e){let t=new n(this.comparator);return t.data=e,t}},vo=class{constructor(e){this.iter=e}getNext(){return this.iter.getNext().key}hasNext(){return this.iter.hasNext()}};var k={OK:"ok",CANCELLED:"cancelled",UNKNOWN:"unknown",INVALID_ARGUMENT:"invalid-argument",DEADLINE_EXCEEDED:"deadline-exceeded",NOT_FOUND:"not-found",ALREADY_EXISTS:"already-exists",PERMISSION_DENIED:"permission-denied",UNAUTHENTICATED:"unauthenticated",RESOURCE_EXHAUSTED:"resource-exhausted",FAILED_PRECONDITION:"failed-precondition",ABORTED:"aborted",OUT_OF_RANGE:"out-of-range",UNIMPLEMENTED:"unimplemented",INTERNAL:"internal",UNAVAILABLE:"unavailable",DATA_LOSS:"data-loss"},K=class extends wt{constructor(e,t){super(e,t),this.code=e,this.message=t,this.toString=()=>`${this.name}: [code=${this.code}]: ${this.message}`}};var Vr="__name__",So=class n{constructor(e,t,r){t===void 0?t=0:t>e.length&&ee(637,{offset:t,range:e.length}),r===void 0?r=e.length-t:r>e.length-t&&ee(1746,{length:r,range:e.length-t}),this.segments=e,this.offset=t,this.len=r}get length(){return this.len}isEqual(e){return n.comparator(this,e)===0}child(e){let t=this.segments.slice(this.offset,this.limit());return e instanceof n?e.forEach(r=>{t.push(r)}):t.push(e),this.construct(t)}limit(){return this.offset+this.length}popFirst(e){return e=e===void 0?1:e,this.construct(this.segments,this.offset+e,this.length-e)}popLast(){return this.construct(this.segments,this.offset,this.length-1)}firstSegment(){return this.segments[this.offset]}lastSegment(){return this.get(this.length-1)}get(e){return this.segments[this.offset+e]}isEmpty(){return this.length===0}isPrefixOf(e){if(e.length<this.length)return!1;for(let t=0;t<this.length;t++)if(this.get(t)!==e.get(t))return!1;return!0}isImmediateParentOf(e){if(this.length+1!==e.length)return!1;for(let t=0;t<this.length;t++)if(this.get(t)!==e.get(t))return!1;return!0}forEach(e){for(let t=this.offset,r=this.limit();t<r;t++)e(this.segments[t])}toArray(){return this.segments.slice(this.offset,this.limit())}static comparator(e,t){let r=Math.min(e.length,t.length);for(let s=0;s<r;s++){let i=n.compareSegments(e.get(s),t.get(s));if(i!==0)return i}return Be(e.length,t.length)}static compareSegments(e,t){let r=n.isNumericId(e),s=n.isNumericId(t);return r&&!s?-1:!r&&s?1:r&&s?n.extractNumericId(e).compare(n.extractNumericId(t)):$s(e,t)}static isNumericId(e){return e.startsWith("__id")&&e.endsWith("__")}static extractNumericId(e){return so.fromString(e.substring(4,e.length-2))}},Ie=class n extends So{construct(e,t,r){return new n(e,t,r)}canonicalString(){return this.toArray().join("/")}toString(){return this.canonicalString()}toStringWithLeadingSlash(){return`/${this.canonicalString()}`}toUriEncodedString(){return this.toArray().map(encodeURIComponent).join("/")}static fromString(...e){let t=[];for(let r of e){if(r.indexOf("//")>=0)throw new K(k.INVALID_ARGUMENT,`Invalid segment (${r}). Paths must not contain // in them.`);t.push(...r.split("/").filter(s=>s.length>0))}return new n(t)}static emptyPath(){return new n([])}},MD=/^[_a-zA-Z][_a-zA-Z0-9]*$/,ct=class Ar extends So{construct(e,t,r){return new Ar(e,t,r)}static isValidIdentifier(e){return MD.test(e)}canonicalString(){return this.toArray().map(e=>(e=e.replace(/\\/g,"\\\\").replace(/`/g,"\\`"),Ar.isValidIdentifier(e)||(e="`"+e+"`"),e)).join(".")}toString(){return this.canonicalString()}isKeyField(){return this.length===1&&this.get(0)===Vr}static keyField(){return new Ar([Vr])}static fromServerFormat(e){let t=[],r="",s=0,i=()=>{if(r.length===0)throw new K(k.INVALID_ARGUMENT,`Invalid field path (${e}). Paths must not be empty, begin with '.', end with '.', or contain '..'`);t.push(r),r=""},a=!1;for(;s<e.length;){let u=e[s];if(u==="\\"){if(s+1===e.length)throw new K(k.INVALID_ARGUMENT,"Path has trailing escape character: "+e);let c=e[s+1];if(c!=="\\"&&c!=="."&&c!=="`")throw new K(k.INVALID_ARGUMENT,"Path has invalid escape sequence: "+e);r+=c,s+=2}else u==="`"?(a=!a,s++):u!=="."||a?(r+=u,s++):(i(),s++)}if(i(),a)throw new K(k.INVALID_ARGUMENT,"Unterminated ` in path: "+e);return new Ar(t)}static emptyPath(){return new Ar([])}};var Lt=class n{constructor(e){this.fields=e,e.sort(ct.comparator)}static empty(){return new n([])}unionWith(e){let t=new Je(ct.comparator);for(let r of this.fields)t=t.add(r);for(let r of e)t=t.add(r);return new n(t.toArray())}covers(e){for(let t of this.fields)if(t.isPrefixOf(e))return!0;return!1}isEqual(e){return Lr(this.fields,e.fields,(t,r)=>t.isEqual(r))}};function tr(n){let e=0;for(let t in n)Object.prototype.hasOwnProperty.call(n,t)&&e++;return e}function Bs(n,e){for(let t in n)Object.prototype.hasOwnProperty.call(n,t)&&e(t,n[t])}function QC(n,e){let t=[];for(let r in n)Object.prototype.hasOwnProperty.call(n,r)&&t.push(e(n[r],r,n));return t}function $C(n){for(let e in n)if(Object.prototype.hasOwnProperty.call(n,e))return!1;return!0}var te=class n{constructor(e){this.path=e}static fromPath(e){return new n(Ie.fromString(e))}static fromName(e){return new n(Ie.fromString(e).popFirst(5))}static empty(){return new n(Ie.emptyPath())}get collectionGroup(){return this.path.popLast().lastSegment()}hasCollectionId(e){return this.path.length>=2&&this.path.get(this.path.length-2)===e}getCollectionGroup(){return this.path.get(this.path.length-2)}getCollectionPath(){return this.path.popLast()}isEqual(e){return e!==null&&Ie.comparator(this.path,e.path)===0}toString(){return this.path.toString()}static comparator(e,t){return Ie.comparator(e.path,t.path)}static isDocumentKey(e){return e.length%2==0}static fromSegments(e){return new n(new Ie(e.slice()))}};function GD(n,e,t){if(!t)throw new K(k.INVALID_ARGUMENT,`Function ${n}() cannot be called with an empty ${e}.`)}function WC(n,e,t,r){if(e===!0&&r===!0)throw new K(k.INVALID_ARGUMENT,`${n} and ${t} cannot be used together.`)}function lC(n){if(!te.isDocumentKey(n))throw new K(k.INVALID_ARGUMENT,`Invalid document reference. Document references must have an even number of segments, but ${n} has ${n.length}.`)}function bi(n){return typeof n=="object"&&n!==null&&(Object.getPrototypeOf(n)===Object.prototype||Object.getPrototypeOf(n)===null)}function da(n){if(n===void 0)return"undefined";if(n===null)return"null";if(typeof n=="string")return n.length>20&&(n=`${n.substring(0,20)}...`),JSON.stringify(n);if(typeof n=="number"||typeof n=="boolean")return""+n;if(typeof n=="object"){if(n instanceof Array)return"an array";{let e=function(r){return r.constructor?r.constructor.name:null}(n);return e?`a custom ${e} object`:"an object"}}return typeof n=="function"?"a function":ee(12329,{type:typeof n})}function Ai(n,e){if("_delegate"in n&&(n=n._delegate),!(n instanceof e)){if(e.name===n.constructor.name)throw new K(k.INVALID_ARGUMENT,"Type does not match the expected instance. Did you pass a reference from a different Firestore SDK?");{let t=da(n);throw new K(k.INVALID_ARGUMENT,`Expected type '${e.name}', but it was: ${t}`)}}return n}function Re(n,e){let t={typeString:n};return e&&(t.value=e),t}function vi(n,e){if(!bi(n))throw new K(k.INVALID_ARGUMENT,"JSON must be an object");let t;for(let r in e)if(e[r]){let s=e[r].typeString,i="value"in e[r]?{value:e[r].value}:void 0,a=e[r].optional;if(!(r in n)){if(a)continue;t=`JSON missing required field: '${r}'`;break}let u=n[r];if(s&&typeof u!==s){t=`JSON field '${r}' must be a ${s}.`;break}if(i!==void 0&&u!==i.value){t=`Expected '${r}' field to equal '${i.value}'`;break}}if(t)throw new K(k.INVALID_ARGUMENT,t);return!0}var hC=-62135596800,fC=1e6,Ae=class n{static now(){return n.fromMillis(Date.now())}static fromDate(e){return n.fromMillis(e.getTime())}static fromMillis(e){let t=Math.floor(e/1e3),r=Math.floor((e-1e3*t)*fC);return new n(t,r)}static fromInstant(e){if(!e||typeof e.t!="bigint")throw new K(k.INVALID_ARGUMENT,"Invalid Temporal.Instant object provided.");return n._fromEpochNanoseconds(e.t)}static _fromEpochNanoseconds(e){let t,r;if(e>=0n)t=Number(e/1000000000n),r=Number(e%1000000000n);else{let s=e%1000000000n;s===0n?(t=Number(e/1000000000n),r=0):(t=Number(e/1000000000n-1n),r=Number(s+1000000000n))}return new n(t,r)}constructor(e,t){if(this.seconds=e,this.nanoseconds=t,t<0)throw new K(k.INVALID_ARGUMENT,"Timestamp nanoseconds out of range: "+t);if(t>=1e9)throw new K(k.INVALID_ARGUMENT,"Timestamp nanoseconds out of range: "+t);if(e<hC)throw new K(k.INVALID_ARGUMENT,"Timestamp seconds out of range: "+e);if(e>=253402300800)throw new K(k.INVALID_ARGUMENT,"Timestamp seconds out of range: "+e)}toDate(){return new Date(this.toMillis())}toMillis(){return 1e3*this.seconds+this.nanoseconds/fC}toInstant(){if(typeof Temporal>"u"||!Temporal.Instant)throw new K(k.FAILED_PRECONDITION,"The Temporal object is not available in the current environment.");let e=1000000000n*BigInt(this.seconds)+BigInt(this.nanoseconds);return Temporal.Instant.__PRIVATE_fromEpochNanoseconds(e)}_compareTo(e){return this.seconds===e.seconds?Be(this.nanoseconds,e.nanoseconds):Be(this.seconds,e.seconds)}isEqual(e){return e.seconds===this.seconds&&e.nanoseconds===this.nanoseconds}toString(){return"Timestamp(seconds="+this.seconds+", nanoseconds="+this.nanoseconds+")"}toJSON(){return{type:n._jsonSchemaVersion,seconds:this.seconds,nanoseconds:this.nanoseconds}}static fromJSON(e){if(vi(e,n._jsonSchema))return new n(e.seconds,e.nanoseconds)}valueOf(){let e=this.seconds-hC;return String(e).padStart(12,"0")+"."+String(this.nanoseconds).padStart(9,"0")}};Ae._jsonSchemaVersion="firestore/timestamp/1.0",Ae._jsonSchema={type:Re("string",Ae._jsonSchemaVersion),seconds:Re("number"),nanoseconds:Re("number")};var Zu=class extends Error{constructor(){super(...arguments),this.name="Base64DecodeError"}};var Ye=class n{constructor(e){this.binaryString=e}static fromBase64String(e){let t=function(s){try{return atob(s)}catch(i){throw typeof DOMException<"u"&&i instanceof DOMException?new Zu("Invalid base64 string: "+i):i}}(e);return new n(t)}static fromUint8Array(e){let t=function(s){let i="";for(let a=0;a<s.length;++a)i+=String.fromCharCode(s[a]);return i}(e);return new n(t)}[Symbol.iterator](){let e=0;return{next:()=>e<this.binaryString.length?{value:this.binaryString.charCodeAt(e++),done:!1}:{value:void 0,done:!0}}}toBase64(){return function(t){return btoa(t)}(this.binaryString)}toUint8Array(){return function(t){let r=new Uint8Array(t.length);for(let s=0;s<t.length;s++)r[s]=t.charCodeAt(s);return r}(this.binaryString)}approximateByteSize(){return 2*this.binaryString.length}compareTo(e){return Be(this.binaryString,e.binaryString)}isEqual(e){return this.binaryString===e.binaryString}};Ye.EMPTY_BYTE_STRING=new Ye("");var HD=new RegExp(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.(\d+))?Z$/);function _n(n){if(X(!!n,39018),typeof n=="string"){let e=0,t=HD.exec(n);if(X(!!t,46558,{timestamp:n}),t[1]){let s=t[1];s=(s+"000000000").substr(0,9),e=Number(s)}let r=new Date(n);return{seconds:Math.floor(r.getTime()/1e3),nanos:e}}return{seconds:be(n.seconds),nanos:be(n.nanos)}}function be(n){return typeof n=="number"?n:typeof n=="string"?Number(n):0}function hn(n){return typeof n=="string"?Ye.fromBase64String(n):Ye.fromUint8Array(n)}var YC="server_timestamp",XC="__type__",ZC="__previous_value__",ep="__local_write_time__";function Ca(n){return(n?.mapValue?.fields||{})[XC]?.stringValue===YC}function pa(n){let e=n.mapValue.fields[ZC];return Ca(e)?pa(e):e}function Ws(n){let e=_n(n.mapValue.fields[ep].timestampValue);return new Ae(e.seconds,e.nanos)}var ec=class{constructor(e,t,r,s,i,a,u,c,l,f,C,A,R){this.databaseId=e,this.appId=t,this.persistenceKey=r,this.host=s,this.ssl=i,this.forceLongPolling=a,this.autoDetectLongPolling=u,this.longPollingOptions=c,this.useFetchStreams=l,this.isUsingEmulator=f,this.apiKey=C,this._customHeaders=A,this.grpcFlowControlWindow=R}},Ro="(default)",No=class n{constructor(e,t){this.projectId=e,this.database=t||Ro}static empty(){return new n("","")}get isDefaultDatabase(){return this.database===Ro}isEqual(e){return e instanceof n&&e.projectId===this.projectId&&e.database===this.database}};function tp(n,e){if(!Object.prototype.hasOwnProperty.apply(n.options,["projectId"]))throw new K(k.INVALID_ARGUMENT,'"projectId" not provided in firebase.initializeApp.');return new No(n.options.projectId,e)}var Se=class n{constructor(){this.exponent=0,this.i=0n,this.o=0n,this.u=new Array(4).fill(0n),this.l=new Array(6).fill(0n),this.h=new Array(6).fill(0n),this.T=new Array(6).fill(0n),this.P=new Array(12).fill(0n)}static I(e,t){let r=new n;return r.parse(e,t),r}parse(e,t){t+=e.length-1,this.exponent=0,this.i=0n,this.o=0n;let r=this.T,s=this.R(e,r);if(s==0&&this.isEmpty(r)||(t+=s)<n.A)return;if(t>n.V)return void(this.exponent=Number(n.m));let i=this.p(t,r);this.S(t,i,r)}R(e,t){for(let i=0;i<6;i++)t[i]=0n;let r=0;for(;r<e.length&&e[r]==0;)r+=1;if(r==e.length)return 0;let s=-r;if(e.length-r>n.v){let i=e[n.v]>=5,a=new Array(n.v).fill(0);for(let u=0;u<n.v;u++)a[u]=e[u+r];i&&(s+=this.D(a)),e=a,r=0}for(let i=e.length-1;i>=r;i--)t[0]|=BigInt(e[i])<<32n,this.C(t);return s}C(e){let t=e.length;for(let r=0;r<t;r++){let s=e[r]%10n;e[r]=e[r]/10n,r+1<t&&(e[r+1]+=s<<32n)}}isEmpty(e){for(let t=0;t<e.length;t++)if(e[t]!=0n)return!1;return!0}D(e){for(let t=e.length-1;t>=0;t--){if(e[t]!=9)return e[t]=e[t]+1,0;e[t]=0}return e[0]=1,1}p(e,t){let r=t[0]<<31n|t[1]>>1n,s=Number(r)/n.F;return Math.floor(Number(e)*n.O+this.log2(s))}log2(e){return n.M*Math.log(e)}S(e,t,r){let s=this.u;this.N(-t,s);let i=this.P;this.B(r,s,i),this.L(i),BigInt(s[0])!=BigInt(-e)&&this.L(i),t+=this.$(i),(t+=n.U)<=0||(t+=this.k(i),BigInt(t)>=n.m?this.exponent=Number(n.m):(this.exponent=Number(t),this.i=(i[0]<<32n)+i[1]&0xffffffffffffffffn,this.o=(i[2]<<32n)+i[3]&0xffffffffffffffffn))}N(e,t){if(e==0)return void this.q(n.K[0],t);let r=n.K;e<0&&(e=-e,r=n.W);let s=n.G,i=32,a=!0;for(;e>0;)e>=s&&(a?(this.q(r[i],t),a=!1):this.j(t,r[i],t),e-=s),i-=1,s*=.5}q(e,t){for(let r=0;r<t.length;r++)t[r]=e[r]}j(e,t,r){this.H(e,t,this.P);let s=this.J(this.P);this.Y(this.P,r),r[0]=e[0]+t[0]+BigInt(s)}H(e,t,r){for(let s=0;s<r.length;s++)r[s]=0n;this.Z(e,this.l),this.Z(t,this.h);for(let s=5;s>=0;s--)for(let i=5;i>=0;i--){let a=this.l[s]*this.h[i];r[i+s+1]=r[i+s+1]+(a&n.X)&0xffffffffffffffffn,r[i+s]=r[i+s]+(a>>32n)&0xffffffffffffffffn}for(let s=11;s>=1;s--)r[s-1]=r[s-1]+(r[s]>>32n)&0xffffffffffffffffn,r[s]&=n.X}J(e){let t=0;for(;this.ee(e);)this.L(e),t-=1;return t}ee(e){if(e[0]<0x19999999n)return!0;if(e[0]>0x19999999n)return!1;for(let t=1;t<e.length;t++){if(e[t]<0x99999999n)return!0;if(e[t]>0x99999999n)return!1}return!1}B(e,t,r){for(let a=0;a<r.length;a++)r[a]=0n;let s=this.h;this.Z(t,s);let i=e.length;for(let a=i-1;a>=0;a--)for(let u=i-1;u>=0;u--){let c=e[a]*s[u];r[u+a+1]=r[u+a+1]+(c&n.X)&0xffffffffffffffffn,r[u+a]=r[u+a]+(c>>32n)&0xffffffffffffffffn}for(let a=11;a>=1;a--)r[a-1]=r[a-1]+(r[a]>>32n)&0xffffffffffffffffn,r[a]&=n.X}L(e){let t=e.length-1;e[0]&=n.X,e[t]*=10n;for(let r=t-1;r>=0;r--)e[r]=10n*e[r]+(e[r+1]>>32n)&0xffffffffffffffffn,e[r+1]&=n.X}$(e){let t=31-n.te(e[0]);return t!=0&&this.ne(e,t),t}k(e){return this.re(e,5,100n),this.re(e,4,0x80000000n),(e[0]&n.ie<<1n)!=0n?(this.ne(e,1),1):0}Y(e,t){t[1]=(e[0]<<32n)+e[1],t[2]=(e[2]<<32n)+e[3],t[3]=(e[4]<<32n)+e[5]}Z(e,t){t[0]=e[1]>>32n,t[1]=e[1]&n.X,t[2]=e[2]>>32n,t[3]=e[2]&n.X,t[4]=e[3]>>32n,t[5]=e[3]&n.X}ne(e,t){let r=e.length-1,s=BigInt(32-Math.abs(t));if(t>0){let i=BigInt(t);for(let a=r+1-1;a>=1;a--)e[a]=e[a]>>i|e[a-1]<<s&n.X;e[0]=e[0]>>i}else if(t<0){let i=BigInt(-t);e[0]=0xffffffffffffffffn&(e[0]<<i|e[1]>>s);for(let a=1;a<r;a++)e[a]=0xffffffffffffffffn&(e[a]<<i&n.X|e[a+1]>>s);e[r]=e[r]<<i&n.X}}re(e,t,r){let s=t;e[s]=e[s]+r&0xffffffffffffffffn;for(let i=s+1-1;i>=1&&(e[i]&n.ie)!=0n;i--)e[i]&=n.X,e[i-1]+=1n}static te(e){let t=Number(e>>32n);return t==0?32+Math.clz32(Number(BigInt.asUintN(32,e))):Math.clz32(t)}};var Ge,Rr,tc,yo,wo,qs;Se.v=59,Se.V=646456993,Se.A=-646457032,Se.F=0xccccccccccccd00,Se.se=0x8000000000000000n,Se.G=2147483648,Se.X=0x00000000ffffffffn,Se.ie=0xffffffff00000000n,Se.O=Math.log(10)/Math.log(2),Se.M=1/Math.log(2),Se.U=2147483647,Se.m=0xffffffffn,Se.K=[[1n,0x1999999999999999n,0x9999999999999999n,0x999999999999999an],[1n,0x3333333333333333n,0x3333333333333333n,0x3333333333333334n],[1n,0x6666666666666666n,0x6666666666666666n,0x6666666666666667n],[2n,0x28f5c28f5c28f5c2n,0x8f5c28f5c28f5c28n,0xf5c28f5c28f5c290n],[3n,0x4189374bc6a7ef9dn,0xb22d0e5604189374n,0xbc6a7ef9db22d0e6n],[5n,0xa7c5ac471b478423n,0x0fcf80dc33721d53n,0xcddd6e04c0592104n],[10n,0x6df37f675ef6eadfn,0x5ab9a2072d44268dn,0x97df837e6748956en],[20n,0x2f394219248446ban,0xa23d2ec729af3d61n,0x0607aa0167dd94cbn],[39n,0x571cbec554b60dbbn,0xd5f64baf0506840dn,0x451db70d5904029bn],[78n,0x1da48ce468e7c702n,0x6520247d3556476dn,0x1469caf6db224cfan],[155n,0x2252f0e5b39769dcn,0x9ae2eea30ca3ade0n,0xeeaa3c08dfe84e30n],[309n,0x2e055c9a3f6ba793n,0x16583a816eb60a59n,0x22c4b0826cf1ebf7n],[617n,0x52bb45e9cf23f17fn,0x7688c07606e50364n,0xb34479aa9d449a57n],[1234n,0x1abc81c8ff5f846cn,0x8f5e3c9853e38c97n,0x45060097f3bf9296n],[2467n,0x1bec53b510daa7b4n,0x48369ed77dbb0eb1n,0x3b05587b2187b41en],[4933n,0x1e75063a5ba91326n,0x8abfb8e460016ae3n,0x28008702d29e8a3cn],[9865n,0x243c5d8bb5c5fa55n,0x40c6d248c5881915n,0x4c0fd99fd5befc22n],[19729n,0x334a5570c3f4ef3cn,0xa13c36c43f979c90n,0xda7ac473555fb7a8n],[39457n,0x66c304445dd98f3bn,0xa8c293a20e47a41bn,0x4c5b03dc12604964n],[78914n,0x293ffbf5fb028cc4n,0x89d3e5ff44238406n,0x369a339e1bfe8c9bn],[157827n,0x427792fbb68e5d20n,0x7b297cd9fc154b62n,0xf09142114aa9a20cn],[315653n,0xac92bc65ad5c08fcn,0x00beeb115a566c19n,0x4ba882d8a4622437n],[631306n,0x745581440f92e80en,0x4da822cf7f896f41n,0x509d598678164ecdn],[1262612n,0x34dd99b4c69523a5n,0x64bc2e8f0d8b1044n,0xb03b1c96da5dd349n],[2525223n,0x6d2bbea9d6d25a08n,0xa0a4606a88e96b70n,0x182063bbc2fe8520n],[5050446n,0x2e8e47d63bfdd6e3n,0x2b55fa8976eaa3e9n,0x1a6b9d3086412a73n],[10100891n,0x54aa68efa1d719dfn,0xd8505806612c5c8fn,0xad068837fee8b43an],[20201782n,0x1c00464ccb7bae77n,0x9e3877784c77982cn,0xd94af3b61717404fn],[40403563n,0x1ea099c8be2b6cd0n,0x8bfb6d539fa50466n,0x6d3bc37e69a84218n],[80807125n,0x24a457f466ce8d18n,0xf2c8f3b81bc6bb59n,0xa78c757692e02d49n],[161614249n,0x347256677aba6b53n,0x3fbf90d30611a67cn,0x1e039d87e0bdb32bn],[323228497n,0x6b727daf0fd3432an,0x71f71121f9e4200fn,0x8fcd9942d486c10cn],[646456994n,0x2d18e84484d91f78n,0x4079bfe7829dec6fn,0x21551643e365abc6n]],Se.W=[[1n,0x1999999999999999n,0x9999999999999999n,0x999999999999999an],[0n,0x8000000000000000n,0x0000000000000000n,0x0000000000000000n],[0n,0x4000000000000000n,0x0000000000000000n,0x0000000000000001n],[-1n,0xa000000000000000n,0x0000000000000000n,0x0000000000000000n],[-2n,0x6400000000000000n,0x0000000000000000n,0x0000000000000000n],[-4n,0x2710000000000000n,0x0000000000000000n,0x0000000000000001n],[-9n,0x3b9aca0000000000n,0x0000000000000000n,0x0000000000000001n],[-19n,0x8ac7230489e80000n,0x0000000000000000n,0x0000000000000000n],[-38n,0x4b3b4ca85a86c47an,0x098a224000000000n,0x0000000000000001n],[-77n,0xdd15fe86affad912n,0x49ef0eb713f39eben,0xaa987b6e6fd2a002n],[-154n,0xbeeefb584aff8603n,0xaafb550ffacfd8fan,0x5ca47e4f88d45371n],[-308n,0x8e679c2f5e44ff8fn,0x570f09eaa7ea7648n,0x5961db50c6d2b888n],[-616n,0x4f371b3399fc2ab0n,0x8170041c9feb05aan,0xc7c343447c75bcf6n],[-1233n,0xf51e928179013fd3n,0xde4bd12cde4d985cn,0x4a573ca6f94bff14n],[-2466n,0xeab388127bccaff7n,0x1667639142b9fbaen,0x775ec9995e1039fbn],[-4932n,0xd72cb2a95c7ef6ccn,0xe81bf1e825ba7515n,0xc2feb521d6cb5dcdn],[-9864n,0xb4dc1be6604502dcn,0xd491079b8eef6535n,0x578d3965d24de84dn],[-19728n,0x7fc6447bee60ea43n,0x2548da5c8b125b27n,0x5f42d1142f41d349n],[-39456n,0x3fc65180f88af8fbn,0x6a6915f383349413n,0x063c3708b6ceb291n],[-78913n,0x9ee0197c8dcd55bfn,0x2b2b9b942c38f4a2n,0x0f8ba634e9c706aen],[-157826n,0x629963a25b8b2d79n,0xd00b9d2286f70876n,0xe97004700c3644fcn],[-315652n,0x25f9cc308ceef4f3n,0x40f19543911a4546n,0xa2cd389452cfc366n],[-631305n,0x385597b0d47e76b8n,0x1b9f67e103bf2329n,0xc3119848595985f7n],[-1262611n,0x7bf795d276c12f66n,0x66a61d62a446659an,0xa1a4d73bebf093d5n],[-2525222n,0x3c07d96ab1ed7799n,0xcb7355c22cc05ac0n,0x4ffc0ab73b1f6a49n],[-5050445n,0x8cc4cd8c3edefb9an,0x6c8ff86a90a97e0cn,0x166cfddbf98b71bfn],[-10100890n,0x4d67d81cc88e1228n,0x1d7cfb06666b79b3n,0x7b916728aaa4e70dn],[-20201781n,0xea0c55494e7a552dn,0xb88cb9484bb86c61n,0x8d44893c610bb7dfn],[-40403562n,0xd5fa8c821ec0c24an,0xa80e46e764e0f8b0n,0xa7276bfa432fac7en],[-80807124n,0xb2dae307426f6791n,0xc970b82f58b12918n,0x0472592f7f39190en],[-161614248n,0x7cf51edd8a15f1c9n,0x656dab3498f8e697n,0x12daa2a80e53c807n],[-323228496n,0x3cfe609ab5883c50n,0xbec8b5d22b198871n,0xe18477703b4622b4n],[-646456993n,0x9152447b9d7cda9an,0x3b4d3f6110d77aadn,0xfa81bad1c394adb4n]];var pe=class n{constructor(e,t,r,s){this.negative=e,this._e=t,this.i=r,this.o=s}exponent(){return this._e-Se.U}oe(){return this._e===0&&this.i===0n&&this.o===0n}ae(){return this._e===Me(n,Ge,"f",Rr)&&this.i===0n&&this.o===0n}isNaN(){return this._e===Me(n,Ge,"f",Rr)&&!(this.i===0n&&this.o===0n)}compareTo(e){if(this.isNaN())return e.isNaN()?0:1;if(e.isNaN())return-1;let t,r;if(this.negative){if(!e.negative)return-1;t=1,r=-1}else{if(e.negative)return 1;t=-1,r=1}return this._e<e._e?t:this._e>e._e?r:this.i<e.i?t:this.i>e.i?r:this.o<e.o?t:this.o>e.o?r:0}debug(){return(this.negative?"+":"-")+Me(n,Ge,"m",tc).call(n,this.i)+Me(n,Ge,"m",tc).call(n,this.o)+"*2^"+this.exponent()}static fromNumber(e){if(isNaN(e))return n.NaN;if(!isFinite(e))return e<0?n.ue:n.ce;if(e===0)return Math.sign(1/e)>0?n.le:n.Ee;let t=new DataView(new ArrayBuffer(8));t.setFloat64(0,e);let r=t.getBigUint64(0),s=BigInt.asUintN(64,r<<12n),i=2047&Number(r>>52n);if(i===0){let a=Se.te(s);s=a<63?s<<BigInt(a+1):0n,i=-a}return new n(e<0,Me(n,Ge,"m",qs).call(n,i-1023),s,0n)}static fromString(e){if(e==="NaN")return n.NaN;if(e==="-Infinity")return n.ue;if(e==="Infinity"||e==="+Infinity")return n.ce;let t=new Array(e.length).fill(0),r=0,s=0,i=0,a=!1;for(e[r]==="-"?(a=!0,r++):e[r]==="+"&&r++;Me(n,Ge,"m",yo).call(n,e,r);)t[s++]=Me(n,Ge,"m",wo).call(n,e,r++);if(e[r]==="."){let c=++r;for(;Me(n,Ge,"m",yo).call(n,e,r);)t[s++]=Me(n,Ge,"m",wo).call(n,e,r++);i=c-r}if(e[r]==="e"||e[r]==="E"){let c=0;r++;let l=1;e[r]==="-"?(l=-1,r++):e[r]==="+"&&r++;let f=r;for(;Me(n,Ge,"m",yo).call(n,e,r);)if(c=10*c+Me(n,Ge,"m",wo).call(n,e,r++),r-f>9)throw new Error("Exponent too large "+e);if(r===f)throw new Error("Invalid number "+e);i+=c*l}if(s===0||r!==e.length)throw new Error("Invalid number "+e);let u=Se.I(t.slice(0,s),i);return new n(a,u.exponent,u.i,u.o)}};Ge=pe,tc=function(e){return e.toString(16).padStart(16,"0")},yo=function(e,t){let r=e.codePointAt(t);return r!==void 0&&r>=48&&r<=57},wo=function(e,t){return e.codePointAt(t)-48},qs=function(e){return e+Se.U},Rr={value:Number(Se.m)},pe.le=new pe(!1,0,0n,0n),pe.Ee=new pe(!0,0,0n,0n),pe.NaN=new pe(!1,Me(pe,Ge,"f",Rr),1n<<63n,0n),pe.ue=new pe(!0,Me(pe,Ge,"f",Rr),0n,0n),pe.ce=new pe(!1,Me(pe,Ge,"f",Rr),0n,0n),new pe(!0,Me(pe,Ge,"m",qs).call(pe,63),0n,0n),new pe(!1,Me(pe,Ge,"m",qs).call(pe,0),0n,0n),new pe(!0,Me(pe,Ge,"m",qs).call(pe,0),0n,0n);var Nl=-1;function xl(n){return n==null}function kr(n){return n===0&&1/n==-1/0}function UD(n){return typeof n=="number"&&Number.isInteger(n)&&!kr(n)&&n<=Number.MAX_SAFE_INTEGER&&n>=Number.MIN_SAFE_INTEGER}function nc(n){return typeof n=="string"}var ga="__type__",ma="__vector__",Mr="value",qD="server_timestamp",Ol="__min__",Si="__max__",fn="__regex__",Ys="pattern",Xs="options",Gr="__oid__",Cr="__int__",Dn="__decimal128__",dn="__request_timestamp__",xo="seconds",Oo="increment",Zs="__binary__",Hr={nullValue:"NULL_VALUE"},mo={mapValue:{fields:{__type__:{stringValue:Si}}}},mI={mapValue:{fields:{[ga]:{stringValue:ma},[Mr]:{arrayValue:{}}}}},EI={mapValue:{fields:{[Ol]:{nullValue:"NULL_VALUE"}}}},_I={mapValue:{fields:{[Si]:{nullValue:"NULL_VALUE"}}}},DI={mapValue:{fields:{[Gr]:{stringValue:""}}}},yI={mapValue:{fields:{[dn]:{mapValue:{fields:{[xo]:{integerValue:0},[Oo]:{integerValue:0}}}}}}},wI={mapValue:{fields:{[fn]:{mapValue:{fields:{[Ys]:{stringValue:""},[Xs]:{stringValue:""}}}}}}},ie,mt;(mt=ie||(ie={})).he="regexValue",mt.Te="bsonObjectIdValue",mt.Pe="int32Value",mt.Ie="decimal128Value",mt.Re="bsonTimestampValue",mt.Ae="bsonBinaryValue",mt.Ve="minKeyValue",mt.de="maxKeyValue",mt.fe="maxValue",mt.me="vectorValue",mt.pe="serverTimestampValue",mt.ge="regularMapValue";var dC={[ma]:ie.me,[Si]:ie.fe,[qD]:ie.pe},np={[fn]:ie.he,[Gr]:ie.Te,[Cr]:ie.Pe,[Dn]:ie.Ie,[dn]:ie.Re,[Zs]:ie.Ae,[Ol]:ie.Ve,[Si]:ie.de},jD=new Set(Object.values(np)),Bt={booleanValue:!0},Ue={booleanValue:!1};function Ve(n){if("nullValue"in n)return 0;if("booleanValue"in n)return 2;if("integerValue"in n||"doubleValue"in n)return 3;if("timestampValue"in n)return 4;if("stringValue"in n)return 7;if("bytesValue"in n)return 8;if("referenceValue"in n)return 9;if("geoPointValue"in n)return 11;if("arrayValue"in n)return 13;if(!("mapValue"in n))return ee(28295,{value:n});switch(Pl(n)){case ie.pe:return 6;case ie.fe:return 9007199254740991;case ie.me:return 14;case ie.he:return 12;case ie.Te:return 10;case ie.Pe:case ie.Ie:return 3;case ie.Re:return 5;case ie.Ae:return 8;case ie.Ve:return 1;case ie.de:return 16;default:return 15}}function yt(n,e,t){if(n===e)return!0;let r=Ve(n);if(r!==Ve(e))return!1;switch(r){case 0:case 9007199254740991:case 16:case 1:return!0;case 2:return n.booleanValue===e.booleanValue;case 6:return Ws(n).isEqual(Ws(e));case 4:return function(i,a){if(typeof i.timestampValue=="string"&&typeof a.timestampValue=="string"&&i.timestampValue.length===a.timestampValue.length)return i.timestampValue===a.timestampValue;let u=_n(i.timestampValue),c=_n(a.timestampValue);return u.seconds===c.seconds&&u.nanos===c.nanos}(n,e);case 7:return n.stringValue===e.stringValue;case 8:return function(i,a){return op(i,a)===0}(n,e);case 9:return n.referenceValue===e.referenceValue;case 11:return function(i,a){return be(i.geoPointValue.latitude)===be(a.geoPointValue.latitude)&&be(i.geoPointValue.longitude)===be(a.geoPointValue.longitude)}(n,e);case 3:return function(i,a,u){if(Nt(i)&&Nt(a))return sp(i,a)===0;if("integerValue"in i&&"integerValue"in a||nr(i)&&nr(a))return ti(i)===ti(a);let c,l;if("doubleValue"in i&&"doubleValue"in a)c=be(i.doubleValue),l=be(a.doubleValue);else{if(!u?.ye)return!1;c=be(i.integerValue??i.doubleValue),l=be(a.integerValue??a.doubleValue)}return c===l?!!u?.we||kr(c)===kr(l):!!(u===void 0||u.be)&&isNaN(c)&&isNaN(l)}(n,e,t);case 13:return Lr(n.arrayValue.values||[],e.arrayValue.values||[],(s,i)=>yt(s,i,t));case 14:case 15:return function(i,a,u){let c=i.mapValue.fields||{},l=a.mapValue.fields||{};if(tr(c)!==tr(l))return!1;for(let f in c)if(c.hasOwnProperty(f)&&(l[f]===void 0||!yt(c[f],l[f],u)))return!1;return!0}(n,e,t);case 5:return ip(n,e)===0;case 12:return ap(n,e)===0;case 10:return up(n,e)===0;default:return ee(52216,{left:n})}}function ei(n,e){return(n.values||[]).find(t=>yt(t,e))!==void 0}function lt(n,e){if(n===e)return 0;let t=Ve(n),r=Ve(e);if(t!==r)return Be(t,r);switch(t){case 0:case 1:case 16:case 9007199254740991:return 0;case 2:return Be(n.booleanValue,e.booleanValue);case 3:return ni(n,e);case 4:return pC(n.timestampValue,e.timestampValue);case 6:return pC(Ws(n),Ws(e));case 7:return $s(n.stringValue,e.stringValue);case 8:return op(n,e);case 9:return function(i,a){let u=i.split("/"),c=a.split("/");for(let l=0;l<u.length&&l<c.length;l++){let f=Be(u[l],c[l]);if(f!==0)return f}return Be(u.length,c.length)}(n.referenceValue,e.referenceValue);case 11:return function(i,a){let u=Be(be(i.latitude),be(a.latitude));return u!==0?u:Be(be(i.longitude),be(a.longitude))}(n.geoPointValue,e.geoPointValue);case 13:return gC(n.arrayValue,e.arrayValue);case 14:return function(i,a){let u=i.fields||{},c=a.fields||{},l=u[Mr]?.arrayValue,f=c[Mr]?.arrayValue,C=Be(l?.values?.length||0,f?.values?.length||0);return C!==0?C:gC(l,f)}(n.mapValue,e.mapValue);case 15:return function(i,a){if(i===mo.mapValue&&a===mo.mapValue)return 0;if(i===mo.mapValue)return 1;if(a===mo.mapValue)return-1;let u=i.fields||{},c=Object.keys(u),l=a.fields||{},f=Object.keys(l);c.sort(),f.sort();for(let C=0;C<c.length&&C<f.length;++C){let A=$s(c[C],f[C]);if(A!==0)return A;let R=lt(u[c[C]],l[f[C]]);if(R!==0)return R}return Be(c.length,f.length)}(n.mapValue,e.mapValue);case 5:return ip(n,e);case 12:return ap(n,e);case 10:return up(n,e);default:throw ee(23264,{Se:t})}}function ti(n){let e;return e=nr(n)?n.mapValue.fields[Cr].integerValue:n.integerValue||n.doubleValue,be(e)}function rp(n){return n.mapValue.fields[Dn].stringValue}function ni(n,e){if(Nt(n)||Nt(e))return sp(n,e);let t=ti(n),r=ti(e);return isNaN(t)?isNaN(r)?0:-1:isNaN(r)?1:Be(t,r)}function sp(n,e){let t=CC(n),r=CC(e);return t.oe()&&r.oe()?0:t.isNaN()?r.isNaN()?0:-1:r.isNaN()?1:t.compareTo(r)}function CC(n){return Nt(n)?pe.fromString(rp(n)):pe.fromNumber(ti(n))}function pC(n,e){if(typeof n=="string"&&typeof e=="string"&&n.length===e.length)return Be(n,e);let t=_n(n),r=_n(e),s=Be(t.seconds,r.seconds);return s!==0?s:Be(t.nanos,r.nanos)}function gC(n,e){let t=n.values||[],r=e.values||[];for(let s=0;s<t.length&&s<r.length;++s){let i=lt(t[s],r[s]);if(i!==void 0&&i!==0)return i}return Be(t.length,r.length)}function ip(n,e){let t=n.mapValue.fields?.[dn].mapValue?.fields?.[xo],r=e.mapValue.fields?.[dn].mapValue?.fields?.[xo],s=n.mapValue.fields?.[dn].mapValue?.fields?.[Oo],i=e.mapValue.fields?.[dn].mapValue?.fields?.[Oo],a=ni(t,r);return a!==0?a:ni(s,i)}function mC(n){if("bytesValue"in n)return{subtype:0,bytes:hn(n.bytesValue)};let e=n.mapValue?.fields,t=e?.[Zs],r=t?.bytesValue;if(!r)throw new Error("Received incorrect value for BsonBinaryData");let s=hn(r).toUint8Array();if(s.length===0)throw new Error("Received empty bytesValue for BsonBinaryData");let i=s[0],a=s.slice(1);return{subtype:i,bytes:Ye.fromUint8Array(a)}}function op(n,e){let t=mC(n),r=mC(e);return t.subtype!==r.subtype?t.subtype<r.subtype?-1:1:t.bytes.compareTo(r.bytes)}function ap(n,e){let t=n.mapValue.fields,r=t?.[fn]?.mapValue?.fields?.[Ys]?.stringValue??"",s=t?.[fn]?.mapValue?.fields?.[Xs]?.stringValue??"",i=e.mapValue.fields,a=i?.[fn]?.mapValue?.fields?.[Ys]?.stringValue??"",u=i?.[fn]?.mapValue?.fields?.[Xs]?.stringValue??"",c=$s(r,a);return c!==0?c:Be(s,u)}function up(n,e){return $s(n.mapValue.fields?.[Gr]?.stringValue??"",e.mapValue.fields?.[Gr]?.stringValue??"")}function Ur(n){return rc(n)}function rc(n){return"nullValue"in n?"null":"booleanValue"in n?""+n.booleanValue:"integerValue"in n?""+n.integerValue:"doubleValue"in n?""+n.doubleValue:"timestampValue"in n?function(t){let r=_n(t);return`time(${r.seconds},${r.nanos})`}(n.timestampValue):"stringValue"in n?n.stringValue:"bytesValue"in n?function(t){return hn(t).toBase64()}(n.bytesValue):"referenceValue"in n?function(t){return te.fromName(t).toString()}(n.referenceValue):"geoPointValue"in n?function(t){return`geo(${t.latitude},${t.longitude})`}(n.geoPointValue):"arrayValue"in n?function(t){let r="[",s=!0;for(let i of t.values||[])s?s=!1:r+=",",r+=rc(i);return r+"]"}(n.arrayValue):"mapValue"in n?function(t){let r=Object.keys(t.fields||{}).sort(),s="{",i=!0;for(let a of r)i?i=!1:s+=",",s+=`${a}:${rc(t.fields[a])}`;return s+"}"}(n.mapValue):ee(61005,{value:n})}function Po(n){switch(Ve(n)){case 0:case 2:return 4;case 3:return Nt(n)?16:8;case 4:case 11:return 16;case 6:let e=pa(n);return e?16+Po(e):16;case 7:return 2*n.stringValue.length;case 8:return"bytesValue"in n?hn(n.bytesValue).approximateByteSize():EC(n.mapValue);case 9:return n.referenceValue.length;case 13:return function(r){return(r.values||[]).reduce((s,i)=>s+Po(i),0)}(n.arrayValue);case 14:case 15:case 12:case 10:case 5:case 1:case 16:return EC(n.mapValue);default:throw ee(13486,{value:n})}}function EC(n){let e=0;return Bs(n.fields,(t,r)=>{e+=t.length+Po(r)}),e}function Vt(n){return!!n&&"integerValue"in n}function kt(n){return!!n&&"doubleValue"in n}function Nt(n){if(!n.mapValue?.fields)return!1;let e=n.mapValue.fields;return tr(e)===1&&e[Dn]&&!!e[Dn].stringValue}function nr(n){if(!n.mapValue?.fields)return!1;let e=n.mapValue.fields;return tr(e)===1&&e[Cr]?.integerValue!==void 0}function Yt(n){return Vt(n)||kt(n)||!!n&&nr(n)||!!n&&Nt(n)}function qr(n){return!!n&&"arrayValue"in n}function Rt(n){return!!n&&"nullValue"in n}function We(n){return!(!kt(n)||!isNaN(Number(n.doubleValue)))||!(!Nt(n)||rp(n)!=="NaN")}function $n(n){return!!n&&"mapValue"in n}function Pl(n){if(!n.mapValue?.fields)return ie.ge;let e=n.mapValue.fields,t=e[ga]?.stringValue;if(t&&dC[t])return dC[t];if(tr(e)===1){let r=Object.keys(e);return np[r[0]]??ie.ge}return ie.ge}function sc(n){return(n?.mapValue?.fields||{})[ga]?.stringValue===ma}function ic(n){return(n?.mapValue?.fields||{})[Mr]?.arrayValue}function js(n){if(n.geoPointValue)return{geoPointValue:{...n.geoPointValue}};if(n.timestampValue&&typeof n.timestampValue=="object")return{timestampValue:{...n.timestampValue}};if(n.mapValue){let e={mapValue:{fields:{}}};return Bs(n.mapValue.fields,(t,r)=>e.mapValue.fields[t]=js(r)),e}if(n.arrayValue){let e={arrayValue:{values:[]}};for(let t=0;t<(n.arrayValue.values||[]).length;++t)e.arrayValue.values[t]=js(n.arrayValue.values[t]);return e}return{...n}}var _t=class n{constructor(e){this.value=e}static empty(){return new n({mapValue:{}})}field(e){if(e.isEmpty())return this.value;{let t=this.value;for(let r=0;r<e.length-1;++r)if(t=(t.mapValue.fields||{})[e.get(r)],!$n(t))return null;return t=(t.mapValue.fields||{})[e.lastSegment()],t||null}}set(e,t){this.getFieldsMap(e.popLast())[e.lastSegment()]=js(t)}setAll(e){let t=ct.emptyPath(),r={},s=[];e.forEach((a,u)=>{if(!t.isImmediateParentOf(u)){let c=this.getFieldsMap(t);this.applyChanges(c,r,s),r={},s=[],t=u.popLast()}a?r[u.lastSegment()]=js(a):s.push(u.lastSegment())});let i=this.getFieldsMap(t);this.applyChanges(i,r,s)}delete(e){let t=this.field(e.popLast());$n(t)&&t.mapValue.fields&&delete t.mapValue.fields[e.lastSegment()]}isEqual(e){return yt(this.value,e.value)}getFieldsMap(e){let t=this.value;t.mapValue.fields||(t.mapValue={fields:{}});for(let r=0;r<e.length;++r){let s=t.mapValue.fields[e.get(r)];$n(s)&&s.mapValue.fields||(s={mapValue:{fields:{}}},t.mapValue.fields[e.get(r)]=s),t=s}return t.mapValue.fields}applyChanges(e,t,r){Bs(t,(s,i)=>e[s]=i);for(let s of r)delete e[s]}clone(){return new n(js(this.value))}};function cp(n){let e=[];return Bs(n.fields,(t,r)=>{let s=new ct([t]);if($n(r)&&!function(a){return jD.has(Pl(a))}(r)){let i=cp(r.mapValue).fields;if(i.length===0)e.push(s);else for(let a of i)e.push(s.child(a))}else e.push(s)}),new Lt(e)}function Fl(n,e){if(n.useProto3Json){if(isNaN(e))return{doubleValue:"NaN"};if(e===1/0)return{doubleValue:"Infinity"};if(e===-1/0)return{doubleValue:"-Infinity"}}return{doubleValue:kr(e)?"-0":e}}function Nr(n){return{integerValue:""+n}}function Ea(n,e,t){return UD(e)?Nr(e):Fl(n,e)}var jr=class{constructor(){this._=void 0}};function JD(n,e,t){return n instanceof rr?function(s,i){let a={fields:{[XC]:{stringValue:YC},[ep]:{timestampValue:{seconds:s.seconds,nanos:s.nanoseconds}}}};return i&&Ca(i)&&(i=pa(i)),i&&(a.fields[ZC]=i),{mapValue:a}}(t,e):n instanceof sr?lp(n,e):n instanceof ir?hp(n,e):n instanceof or?function(s,i){let a=Bp(s,i),u=_C(a)+_C(s.xe);return Nt(a)||Nt(s.xe)?{mapValue:{fields:{[Dn]:{stringValue:u.toString()}}}}:nr(a)?kt(s.xe)?{doubleValue:u}:Vt(s.xe)?{integerValue:u.toString()}:{mapValue:{fields:{[Cr]:Nr(u)}}}:Vt(a)&&(Vt(s.xe)||nr(s.xe))?Nr(u):Fl(s.serializer,u)}(n,e):n instanceof Jr?function(s,i){return!Yt(i)||We(s.xe)?s.xe:We(i)?i:ni(s.xe,i)<0?s.xe:i}(n,e):n instanceof Kr?function(s,i){return!Yt(i)||We(s.xe)?s.xe:We(i)?i:ni(s.xe,i)>0?s.xe:i}(n,e):void 0}function KD(n,e,t){return n instanceof sr?lp(n,e):n instanceof ir?hp(n,e):t}function Bp(n,e){return n instanceof or?Yt(e)?e:{integerValue:0}:null}var rr=class extends jr{},sr=class extends jr{constructor(e){super(),this.elements=e}};function lp(n,e){let t=fp(e);for(let r of n.elements)t.some(s=>yt(s,r))||t.push(r);return{arrayValue:{values:t}}}var ir=class extends jr{constructor(e){super(),this.elements=e}};function hp(n,e){let t=fp(e);for(let r of n.elements)t=t.filter(s=>!yt(s,r));return{arrayValue:{values:t}}}var ri=class extends jr{constructor(e,t){super(),this.serializer=e,this.xe=t}},or=class extends ri{},Jr=class extends ri{},Kr=class extends ri{};function _C(n){return Vt(n)?be(n.integerValue):kt(n)?be(n.doubleValue):nr(n)?be(n.mapValue.fields[Cr].integerValue):Nt(n)?parseFloat(n.mapValue.fields[Dn].stringValue):0}function fp(n){return qr(n)&&n.arrayValue.values?n.arrayValue.values.slice():[]}var oc=class{constructor(e,t){this.field=e,this.transform=t}};function zD(n,e){return n.field.isEqual(e.field)&&function(r,s){return r instanceof sr&&s instanceof sr||r instanceof ir&&s instanceof ir?Lr(r.elements,s.elements,yt):r instanceof or&&s instanceof or||r instanceof Jr&&s instanceof Jr||r instanceof Kr&&s instanceof Kr?yt(r.xe,s.xe):r instanceof rr&&s instanceof rr}(n.transform,e.transform)}var ac=class{constructor(e,t){this.version=e,this.transformResults=t}},$t=class n{constructor(e,t){this.updateTime=e,this.exists=t}static none(){return new n}static exists(e){return new n(void 0,e)}static updateTime(e){return new n(e)}get isNone(){return this.updateTime===void 0&&this.exists===void 0}isEqual(e){return this.exists===e.exists&&(this.updateTime?!!e.updateTime&&this.updateTime.isEqual(e.updateTime):!e.updateTime)}};function Io(n,e){return n.updateTime!==void 0?e.isFoundDocument()&&e.version.isEqual(n.updateTime):n.exists===void 0||n.exists===e.isFoundDocument()}var zr=class{};function dp(n,e){if(!n.hasLocalMutations||e&&e.fields.length===0)return null;if(e===null)return n.isNoDocument()?new Qr(n.key,$t.none()):new ar(n.key,n.data,$t.none());{let t=n.data,r=_t.empty(),s=new Je(ct.comparator);for(let i of e.fields)if(!s.has(i)){let a=t.field(i);a===null&&i.length>1&&(i=i.popLast(),a=t.field(i)),a===null?r.delete(i):r.set(i,a),s=s.add(i)}return new Xt(n.key,r,new Lt(s.toArray()),$t.none())}}function QD(n,e,t){n instanceof ar?function(s,i,a){let u=s.value.clone(),c=yC(s.fieldTransforms,i,a.transformResults);u.setAll(c),i.convertToFoundDocument(a.version,u).setHasCommittedMutations()}(n,e,t):n instanceof Xt?function(s,i,a){if(!Io(s.precondition,i))return void i.convertToUnknownDocument(a.version);let u=yC(s.fieldTransforms,i,a.transformResults),c=i.data;c.setAll(Cp(s)),c.setAll(u),i.convertToFoundDocument(a.version,c).setHasCommittedMutations()}(n,e,t):function(s,i,a){i.convertToNoDocument(a.version).setHasCommittedMutations()}(0,e,t)}function Js(n,e,t,r){return n instanceof ar?function(i,a,u,c){if(!Io(i.precondition,a))return u;let l=i.value.clone(),f=wC(i.fieldTransforms,c,a);return l.setAll(f),a.convertToFoundDocument(a.version,l).setHasLocalMutations(),null}(n,e,t,r):n instanceof Xt?function(i,a,u,c){if(!Io(i.precondition,a))return u;let l=wC(i.fieldTransforms,c,a),f=a.data;return f.setAll(Cp(i)),f.setAll(l),a.convertToFoundDocument(a.version,f).setHasLocalMutations(),u===null?null:u.unionWith(i.fieldMask.fields).unionWith(i.fieldTransforms.map(C=>C.field))}(n,e,t,r):function(i,a,u){return Io(i.precondition,a)?(a.convertToNoDocument(a.version).setHasLocalMutations(),null):u}(n,e,t)}function $D(n,e){let t=null;for(let r of n.fieldTransforms){let s=e.data.field(r.field),i=Bp(r.transform,s||null);i!=null&&(t===null&&(t=_t.empty()),t.set(r.field,i))}return t||null}function DC(n,e){return n.type===e.type&&!!n.key.isEqual(e.key)&&!!n.precondition.isEqual(e.precondition)&&!!function(r,s){return r===void 0&&s===void 0||!(!r||!s)&&Lr(r,s,(i,a)=>zD(i,a))}(n.fieldTransforms,e.fieldTransforms)&&(n.type===0?n.value.isEqual(e.value):n.type!==1||n.data.isEqual(e.data)&&n.fieldMask.isEqual(e.fieldMask))}var ar=class extends zr{constructor(e,t,r,s=[]){super(),this.key=e,this.value=t,this.precondition=r,this.fieldTransforms=s,this.type=0}getFieldMask(){return null}},Xt=class extends zr{constructor(e,t,r,s,i=[]){super(),this.key=e,this.data=t,this.fieldMask=r,this.precondition=s,this.fieldTransforms=i,this.type=1}getFieldMask(){return this.fieldMask}};function Cp(n){let e=new Map;return n.fieldMask.fields.forEach(t=>{if(!t.isEmpty()){let r=n.data.field(t);e.set(t,r)}}),e}function yC(n,e,t){let r=new Map;X(n.length===t.length,32656,{ve:t.length,De:n.length});for(let s=0;s<t.length;s++){let i=n[s],a=i.transform,u=e.data.field(i.field);r.set(i.field,KD(a,u,t[s]))}return r}function wC(n,e,t){let r=new Map;for(let s of n){let i=s.transform,a=t.data.field(s.field);r.set(s.field,JD(i,a,e))}return r}var Qr=class extends zr{constructor(e,t){super(),this.key=e,this.precondition=t,this.type=2,this.fieldTransforms=[]}getFieldMask(){return null}},uc=class extends zr{constructor(e,t){super(),this.key=e,this.precondition=t,this.type=3,this.fieldTransforms=[]}getFieldMask(){return null}};var ur=class{constructor(e,t){this.position=e,this.inclusive=t}};function IC(n,e,t){let r=0;for(let s=0;s<n.position.length;s++){let i=e[s],a=n.position[s];if(i.field.isKeyField()?r=te.comparator(te.fromName(a.referenceValue),t.key):r=lt(a,t.data.field(i.field)),i.dir==="desc"&&(r*=-1),r!==0)break}return r}function TC(n,e){if(n===null)return e===null;if(e===null||n.inclusive!==e.inclusive||n.position.length!==e.position.length)return!1;for(let t=0;t<n.position.length;t++)if(!yt(n.position[t],e.position[t]))return!1;return!0}var Fo=class{},Le=class n extends Fo{constructor(e,t,r){super(),this.field=e,this.op=t,this.value=r}static create(e,t,r){return e.isKeyField()?t==="in"||t==="not-in"?this.createKeyFieldInFilter(e,t,r):new Bc(e,t,r):t==="array-contains"?new fc(e,r):t==="in"?new dc(e,r):t==="not-in"?new Cc(e,r):t==="array-contains-any"?new pc(e,r):new n(e,t,r)}static createKeyFieldInFilter(e,t,r){return t==="in"?new lc(e,r):new hc(e,r)}matches(e){let t=e.data.field(this.field);return this.op==="!="?t!==null&&t.nullValue===void 0&&this.matchesComparison(lt(t,this.value)):t!==null&&Ve(this.value)===Ve(t)&&this.matchesComparison(lt(t,this.value))}matchesComparison(e){switch(this.op){case"<":return e<0;case"<=":return e<=0;case"==":return e===0;case"!=":return e!==0;case">":return e>0;case">=":return e>=0;default:return ee(47266,{operator:this.op})}}isInequality(){return["<","<=",">",">=","!=","not-in"].indexOf(this.op)>=0}getFlattenedFilters(){return[this]}getFilters(){return[this]}},Zt=class n extends Fo{constructor(e,t){super(),this.filters=e,this.op=t,this.Ce=null}static create(e,t){return new n(e,t)}matches(e){return pp(this)?this.filters.find(t=>!t.matches(e))===void 0:this.filters.find(t=>t.matches(e))!==void 0}getFlattenedFilters(){return this.Ce!==null||(this.Ce=this.filters.reduce((e,t)=>e.concat(t.getFlattenedFilters()),[])),this.Ce}getFilters(){return Object.assign([],this.filters)}};function pp(n){return n.op==="and"}function gp(n){return WD(n)&&pp(n)}function WD(n){for(let e of n.filters)if(e instanceof Zt)return!1;return!0}function cc(n){if(n instanceof Le)return n.field.canonicalString()+n.op.toString()+Ur(n.value);if(gp(n))return n.filters.map(e=>cc(e)).join(",");{let e=n.filters.map(t=>cc(t)).join(",");return`${n.op}(${e})`}}function mp(n,e){return n instanceof Le?function(r,s){return s instanceof Le&&r.op===s.op&&r.field.isEqual(s.field)&&yt(r.value,s.value)}(n,e):n instanceof Zt?function(r,s){return s instanceof Zt&&r.op===s.op&&r.filters.length===s.filters.length?r.filters.reduce((i,a,u)=>i&&mp(a,s.filters[u]),!0):!1}(n,e):void ee(19439)}function Ep(n){return n instanceof Le?function(t){return`${t.field.canonicalString()} ${t.op} ${Ur(t.value)}`}(n):n instanceof Zt?function(t){return t.op.toString()+" {"+t.getFilters().map(Ep).join(" ,")+"}"}(n):"Filter"}var Bc=class extends Le{constructor(e,t,r){super(e,t,r),this.key=te.fromName(r.referenceValue)}matches(e){let t=te.comparator(e.key,this.key);return this.matchesComparison(t)}},lc=class extends Le{constructor(e,t){super(e,"in",t),this.keys=_p("in",t)}matches(e){return this.keys.some(t=>t.isEqual(e.key))}},hc=class extends Le{constructor(e,t){super(e,"not-in",t),this.keys=_p("not-in",t)}matches(e){return!this.keys.some(t=>t.isEqual(e.key))}};function _p(n,e){return(e.arrayValue?.values||[]).map(t=>te.fromName(t.referenceValue))}var fc=class extends Le{constructor(e,t){super(e,"array-contains",t)}matches(e){let t=e.data.field(this.field);return qr(t)&&ei(t.arrayValue,this.value)}},dc=class extends Le{constructor(e,t){super(e,"in",t)}matches(e){let t=e.data.field(this.field);return t!==null&&ei(this.value.arrayValue,t)}},Cc=class extends Le{constructor(e,t){super(e,"not-in",t)}matches(e){if(ei(this.value.arrayValue,{nullValue:"NULL_VALUE"}))return!1;let t=e.data.field(this.field);return t!==null&&t.nullValue===void 0&&!ei(this.value.arrayValue,t)}},pc=class extends Le{constructor(e,t){super(e,"array-contains-any",t)}matches(e){let t=e.data.field(this.field);return!(!qr(t)||!t.arrayValue.values)&&t.arrayValue.values.some(r=>ei(this.value.arrayValue,r))}};var cr=class{constructor(e,t="asc"){this.field=e,this.dir=t}};function YD(n,e){return n.dir===e.dir&&n.field.isEqual(e.field)}var we=class n{static fromTimestamp(e){return new n(e)}static min(){return new n(new Ae(0,0))}static max(){return new n(new Ae(253402300799,999999999))}constructor(e){this.timestamp=e}compareTo(e){return this.timestamp._compareTo(e.timestamp)}isEqual(e){return this.timestamp.isEqual(e.timestamp)}toMicroseconds(){return 1e6*this.timestamp.seconds+this.timestamp.nanoseconds/1e3}toString(){return"SnapshotVersion("+this.timestamp.toString()+")"}toTimestamp(){return this.timestamp}};var $r=class n{constructor(e,t,r,s,i,a,u){this.key=e,this.documentType=t,this.version=r,this.readTime=s,this.createTime=i,this.data=a,this.documentState=u}static newInvalidDocument(e){return new n(e,0,we.min(),we.min(),we.min(),_t.empty(),0)}static newFoundDocument(e,t,r,s){return new n(e,1,t,we.min(),r,s,0)}static newNoDocument(e,t){return new n(e,2,t,we.min(),we.min(),_t.empty(),0)}static newUnknownDocument(e,t){return new n(e,3,t,we.min(),we.min(),_t.empty(),2)}convertToFoundDocument(e,t){return!this.createTime.isEqual(we.min())||this.documentType!==2&&this.documentType!==0||(this.createTime=e),this.version=e,this.documentType=1,this.data=t,this.documentState=0,this}convertToNoDocument(e){return this.version=e,this.documentType=2,this.data=_t.empty(),this.documentState=0,this}convertToUnknownDocument(e){return this.version=e,this.documentType=3,this.data=_t.empty(),this.documentState=2,this}setHasCommittedMutations(){return this.documentState=2,this}setHasLocalMutations(){return this.documentState=1,this.version=we.min(),this}setReadTime(e){return this.readTime=e,this}get hasLocalMutations(){return this.documentState===1}get hasCommittedMutations(){return this.documentState===2}get hasPendingWrites(){return this.hasLocalMutations||this.hasCommittedMutations}isValidDocument(){return this.documentType!==0}isFoundDocument(){return this.documentType===1}isNoDocument(){return this.documentType===2}isUnknownDocument(){return this.documentType===3}isEqual(e){return e instanceof n&&this.key.isEqual(e.key)&&this.version.isEqual(e.version)&&this.documentType===e.documentType&&this.documentState===e.documentState&&this.data.isEqual(e.data)}mutableCopy(){return new n(this.key,this.documentType,this.version,this.readTime,this.createTime,this.data.clone(),this.documentState)}toString(){return`Document(${this.key}, ${this.version}, ${JSON.stringify(this.data.value)}, {createTime: ${this.createTime}}), {documentType: ${this.documentType}}), {documentState: ${this.documentState}})`}};var si=-1,Lo=class{constructor(e,t,r,s){this.indexId=e,this.collectionGroup=t,this.fields=r,this.indexState=s}};Lo.UNKNOWN_ID=-1;function XD(n,e){let t=n.toTimestamp().seconds,r=n.toTimestamp().nanoseconds+1,s=we.fromTimestamp(r===1e9?new Ae(t+1,0):new Ae(t,r));return new Br(s,te.empty(),e)}function ZD(n){return new Br(n.readTime,n.key,si)}var Br=class n{constructor(e,t,r){this.readTime=e,this.documentKey=t,this.largestBatchId=r}static min(){return new n(we.min(),te.empty(),si)}static max(){return new n(we.max(),te.empty(),si)}};function ey(n,e){let t=n.readTime.compareTo(e.readTime);return t!==0?t:(t=te.comparator(n.documentKey,e.documentKey),t!==0?t:Be(n.largestBatchId,e.largestBatchId))}var gc=class{constructor(e,t=null,r=[],s=[],i=null,a=null,u=null){this.path=e,this.collectionGroup=t,this.orderBy=r,this.filters=s,this.limit=i,this.startAt=a,this.endAt=u,this.Fe=null}};function bC(n,e=null,t=[],r=[],s=null,i=null,a=null){return new gc(n,e,t,r,s,i,a)}function Dp(n){let e=De(n);if(e.Fe===null){let t=e.path.canonicalString();e.collectionGroup!==null&&(t+="|cg:"+e.collectionGroup),t+="|f:",t+=e.filters.map(r=>cc(r)).join(","),t+="|ob:",t+=e.orderBy.map(r=>function(i){return i.field.canonicalString()+i.dir}(r)).join(","),xl(e.limit)||(t+="|l:",t+=e.limit),e.startAt&&(t+="|lb:",t+=e.startAt.inclusive?"b:":"a:",t+=e.startAt.position.map(r=>Ur(r)).join(",")),e.endAt&&(t+="|ub:",t+=e.endAt.inclusive?"a:":"b:",t+=e.endAt.position.map(r=>Ur(r)).join(",")),e.Fe=t}return e.Fe}function yp(n,e){if(n.limit!==e.limit||n.orderBy.length!==e.orderBy.length)return!1;for(let t=0;t<n.orderBy.length;t++)if(!YD(n.orderBy[t],e.orderBy[t]))return!1;if(n.filters.length!==e.filters.length)return!1;for(let t=0;t<n.filters.length;t++)if(!mp(n.filters[t],e.filters[t]))return!1;return n.collectionGroup===e.collectionGroup&&!!n.path.isEqual(e.path)&&!!TC(n.startAt,e.startAt)&&TC(n.endAt,e.endAt)}function ty(n){return!!n.isCorePipeline}var Wr=class{constructor(e,t=null,r=[],s=[],i=null,a="F",u=null,c=null){this.path=e,this.collectionGroup=t,this.explicitOrderBy=r,this.filters=s,this.limit=i,this.limitType=a,this.startAt=u,this.endAt=c,this.Oe=null,this.Me=null,this.Ne=null,this.startAt,this.endAt}};function ny(n,e,t,r,s,i,a,u){return new Wr(n,e,t,r,s,i,a,u)}function wp(n){return new Wr(n)}function AC(n){return n.filters.length===0&&n.limit===null&&n.startAt==null&&n.endAt==null&&(n.explicitOrderBy.length===0||n.explicitOrderBy.length===1&&n.explicitOrderBy[0].field.isKeyField())}function ry(n){return te.isDocumentKey(n.path)&&n.collectionGroup===null&&n.filters.length===0}function Ip(n){return n.collectionGroup!==null}function xr(n){let e=De(n);if(e.Oe===null){e.Oe=[];let t=new Set;for(let i of e.explicitOrderBy)e.Oe.push(i),t.add(i.field.canonicalString());let r=e.explicitOrderBy.length>0?e.explicitOrderBy[e.explicitOrderBy.length-1].dir:"asc";(function(a){let u=new Je(ct.comparator);return a.filters.forEach(c=>{c.getFlattenedFilters().forEach(l=>{l.isInequality()&&(u=u.add(l.field))})}),u})(e).forEach(i=>{t.has(i.canonicalString())||i.isKeyField()||e.Oe.push(new cr(i,r))}),t.has(ct.keyField().canonicalString())||e.Oe.push(new cr(ct.keyField(),r))}return e.Oe}function Wn(n){let e=De(n);return e.Me||(e.Me=sy(e,xr(n))),e.Me}function sy(n,e){if(n.limitType==="F")return bC(n.path,n.collectionGroup,e,n.filters,n.limit,n.startAt,n.endAt);{e=e.map(s=>{let i=s.dir==="desc"?"asc":"desc";return new cr(s.field,i)});let t=n.endAt?new ur(n.endAt.position,n.endAt.inclusive):null,r=n.startAt?new ur(n.startAt.position,n.startAt.inclusive):null;return bC(n.path,n.collectionGroup,e,n.filters,n.limit,t,r)}}function Vo(n,e,t){return new Wr(n.path,n.collectionGroup,n.explicitOrderBy.slice(),n.filters.slice(),e,t,n.startAt,n.endAt)}function iy(n,e){return yp(Wn(n),Wn(e))&&n.limitType===e.limitType}function To(n){return`Query(target=${function(t){let r=t.path.canonicalString();return t.collectionGroup!==null&&(r+=" collectionGroup="+t.collectionGroup),t.filters.length>0&&(r+=`, filters: [${t.filters.map(s=>Ep(s)).join(", ")}]`),xl(t.limit)||(r+=", limit: "+t.limit),t.orderBy.length>0&&(r+=`, orderBy: [${t.orderBy.map(s=>function(a){return`${a.field.canonicalString()} (${a.dir})`}(s)).join(", ")}]`),t.startAt&&(r+=", startAt: ",r+=t.startAt.inclusive?"b:":"a:",r+=t.startAt.position.map(s=>Ur(s)).join(",")),t.endAt&&(r+=", endAt: ",r+=t.endAt.inclusive?"a:":"b:",r+=t.endAt.position.map(s=>Ur(s)).join(",")),`Target(${r})`}(Wn(n))}; limitType=${n.limitType})`}function Ll(n,e){return e.isFoundDocument()&&function(r,s){let i=s.key.path;return r.collectionGroup!==null?s.key.hasCollectionId(r.collectionGroup)&&r.path.isPrefixOf(i):te.isDocumentKey(r.path)?r.path.isEqual(i):r.path.isImmediateParentOf(i)}(n,e)&&function(r,s){for(let i of xr(r))if(!i.field.isKeyField()&&s.data.field(i.field)===null)return!1;return!0}(n,e)&&function(r,s){for(let i of r.filters)if(!i.matches(s))return!1;return!0}(n,e)&&function(r,s){return!(r.startAt&&!function(a,u,c){let l=IC(a,u,c);return a.inclusive?l<=0:l<0}(r.startAt,xr(r),s)||r.endAt&&!function(a,u,c){let l=IC(a,u,c);return a.inclusive?l>=0:l>0}(r.endAt,xr(r),s))}(n,e)}function Tp(n){return(e,t)=>{let r=!1;for(let s of xr(n)){let i=oy(s,e,t);if(i!==0)return i;r=r||s.field.isKeyField()}return 0}}function oy(n,e,t){let r=n.field.isKeyField()?te.comparator(e.key,t.key):function(i,a,u){let c=a.data.field(i),l=u.data.field(i);return c!==null&&l!==null?lt(c,l):ee(42886)}(n.field,e,t);switch(n.dir){case"asc":return r;case"desc":return-1*r;default:return ee(19790,{direction:n.dir})}}var Oe,ce;function ay(n){switch(n){case k.OK:return ee(64938);case k.CANCELLED:case k.UNKNOWN:case k.DEADLINE_EXCEEDED:case k.RESOURCE_EXHAUSTED:case k.INTERNAL:case k.UNAVAILABLE:case k.UNAUTHENTICATED:return!1;case k.INVALID_ARGUMENT:case k.NOT_FOUND:case k.ALREADY_EXISTS:case k.PERMISSION_DENIED:case k.FAILED_PRECONDITION:case k.ABORTED:case k.OUT_OF_RANGE:case k.UNIMPLEMENTED:case k.DATA_LOSS:return!0;default:return ee(15467,{code:n})}}function uy(n){if(n===void 0)return er("GRPC error has no .code"),k.UNKNOWN;switch(n){case Oe.OK:return k.OK;case Oe.CANCELLED:return k.CANCELLED;case Oe.UNKNOWN:return k.UNKNOWN;case Oe.DEADLINE_EXCEEDED:return k.DEADLINE_EXCEEDED;case Oe.RESOURCE_EXHAUSTED:return k.RESOURCE_EXHAUSTED;case Oe.INTERNAL:return k.INTERNAL;case Oe.UNAVAILABLE:return k.UNAVAILABLE;case Oe.UNAUTHENTICATED:return k.UNAUTHENTICATED;case Oe.INVALID_ARGUMENT:return k.INVALID_ARGUMENT;case Oe.NOT_FOUND:return k.NOT_FOUND;case Oe.ALREADY_EXISTS:return k.ALREADY_EXISTS;case Oe.PERMISSION_DENIED:return k.PERMISSION_DENIED;case Oe.FAILED_PRECONDITION:return k.FAILED_PRECONDITION;case Oe.ABORTED:return k.ABORTED;case Oe.OUT_OF_RANGE:return k.OUT_OF_RANGE;case Oe.UNIMPLEMENTED:return k.UNIMPLEMENTED;case Oe.DATA_LOSS:return k.DATA_LOSS;default:return ee(39323,{code:n})}}(ce=Oe||(Oe={}))[ce.OK=0]="OK",ce[ce.CANCELLED=1]="CANCELLED",ce[ce.UNKNOWN=2]="UNKNOWN",ce[ce.INVALID_ARGUMENT=3]="INVALID_ARGUMENT",ce[ce.DEADLINE_EXCEEDED=4]="DEADLINE_EXCEEDED",ce[ce.NOT_FOUND=5]="NOT_FOUND",ce[ce.ALREADY_EXISTS=6]="ALREADY_EXISTS",ce[ce.PERMISSION_DENIED=7]="PERMISSION_DENIED",ce[ce.UNAUTHENTICATED=16]="UNAUTHENTICATED",ce[ce.RESOURCE_EXHAUSTED=8]="RESOURCE_EXHAUSTED",ce[ce.FAILED_PRECONDITION=9]="FAILED_PRECONDITION",ce[ce.ABORTED=10]="ABORTED",ce[ce.OUT_OF_RANGE=11]="OUT_OF_RANGE",ce[ce.UNIMPLEMENTED=12]="UNIMPLEMENTED",ce[ce.INTERNAL=13]="INTERNAL",ce[ce.UNAVAILABLE=14]="UNAVAILABLE",ce[ce.DATA_LOSS=15]="DATA_LOSS";var en=class{constructor(e,t){this.mapKeyFn=e,this.equalsFn=t,this.inner={},this.innerSize=0}get(e){let t=this.mapKeyFn(e),r=this.inner[t];if(r!==void 0){for(let[s,i]of r)if(this.equalsFn(s,e))return i}}has(e){return this.get(e)!==void 0}set(e,t){let r=this.mapKeyFn(e),s=this.inner[r];if(s===void 0)return this.inner[r]=[[e,t]],void this.innerSize++;for(let i=0;i<s.length;i++)if(this.equalsFn(s[i][0],e))return void(s[i]=[e,t]);s.push([e,t]),this.innerSize++}delete(e){let t=this.mapKeyFn(e),r=this.inner[t];if(r===void 0)return!1;for(let s=0;s<r.length;s++)if(this.equalsFn(r[s][0],e))return r.length===1?delete this.inner[t]:r.splice(s,1),this.innerSize--,!0;return!1}forEach(e){Bs(this.inner,(t,r)=>{for(let[s,i]of r)e(s,i)})}isEmpty(){return $C(this.inner)}size(){return this.innerSize}};var cy=new pt(te.comparator);function Ks(){return cy}var bp=new pt(te.comparator);function Hs(...n){let e=bp;for(let t of n)e=e.insert(t.key,t);return e}function Ap(n){let e=bp;return n.forEach((t,r)=>e=e.insert(t,r.overlayedDocument)),e}function ln(){return zs()}function vp(){return zs()}function zs(){return new en(n=>n.toString(),(n,e)=>n.isEqual(e))}var By=new pt(te.comparator),ly=new Je(te.comparator);function je(...n){let e=ly;for(let t of n)e=e.add(t);return e}var hy=new Je(Be);function fy(){return hy}var II=new so([4294967295,4294967295],0);var mc=class{constructor(e,t){this.databaseId=e,this.useProto3Json=t}};function bo(n,e){return n.useProto3Json?`${new Date(1e3*e.seconds).toISOString().replace(/\.\d*/,"").replace("Z","")}.${("000000000"+e.nanoseconds).slice(-9)}Z`:{seconds:""+e.seconds,nanos:e.nanoseconds}}function Vl(n){let e=_n(n);return new Ae(e.seconds,e.nanos)}function vC(n,e){return n.useProto3Json?e.toBase64():e.toUint8Array()}function Ao(n,e){return bo(n,e.toTimestamp())}function Or(n){return X(!!n,49232),we.fromTimestamp(Vl(n))}function Sp(n,e){return Ec(n,e).canonicalString()}function Ec(n,e){let t=function(s){return new Ie(["projects",s.projectId,"databases",s.database])}(n).child("documents");return e===void 0?t:t.child(e)}function dy(n){let e=Ie.fromString(n);return X(yy(e),10190,{key:e.toString()}),e}function ko(n,e){return Sp(n.databaseId,e.path)}function Cy(n){let e=dy(n);return e.length===4?Ie.emptyPath():gy(e)}function py(n){return new Ie(["projects",n.databaseId.projectId,"databases",n.databaseId.database]).canonicalString()}function gy(n){return X(n.length>4&&n.get(4)==="documents",29091,{key:n.toString()}),n.popFirst(5)}function SC(n,e,t){return{name:ko(n,e),fields:t.value.mapValue.fields}}function my(n,e){let t;if(e instanceof ar)t={update:SC(n,e.key,e.value)};else if(e instanceof Qr)t={delete:ko(n,e.key)};else if(e instanceof Xt)t={update:SC(n,e.key,e.data),updateMask:Dy(e.fieldMask)};else{if(!(e instanceof uc))return ee(16599,{Bt:e.type});t={verify:ko(n,e.key)}}return e.fieldTransforms.length>0&&(t.updateTransforms=e.fieldTransforms.map(r=>function(i,a){let u=a.transform;if(u instanceof rr)return{fieldPath:a.field.canonicalString(),setToServerValue:"REQUEST_TIME"};if(u instanceof sr)return{fieldPath:a.field.canonicalString(),appendMissingElements:{values:u.elements}};if(u instanceof ir)return{fieldPath:a.field.canonicalString(),removeAllFromArray:{values:u.elements}};if(u instanceof or)return{fieldPath:a.field.canonicalString(),increment:u.xe};if(u instanceof Jr)return{fieldPath:a.field.canonicalString(),minimum:u.xe};if(u instanceof Kr)return{fieldPath:a.field.canonicalString(),maximum:u.xe};throw ee(20930,{transform:a.transform})}(0,r))),e.precondition.isNone||(t.currentDocument=function(s,i){return i.updateTime!==void 0?{updateTime:Ao(s,i.updateTime)}:i.exists!==void 0?{exists:i.exists}:ee(27497)}(n,e.precondition)),t}function Ey(n,e){return n&&n.length>0?(X(e!==void 0,14353),n.map(t=>function(s,i){let a=s.updateTime?Or(s.updateTime):Or(i);return a.isEqual(we.min())&&(a=Or(i)),new ac(a,s.transformResults||[])}(t,e))):[]}function _y(n){let e=Cy(n.parent),t=n.structuredQuery,r=t.from?t.from.length:0,s=null;if(r>0){X(r===1,65062);let f=t.from[0];f.allDescendants?s=f.collectionId:e=e.child(f.collectionId)}let i=[];t.where&&(i=function(C){let A=Rp(C);return A instanceof Zt&&gp(A)?A.getFilters():[A]}(t.where));let a=[];t.orderBy&&(a=function(C){return C.map(A=>function(_){return new cr(vr(_.field),function(G){switch(G){case"ASCENDING":return"asc";case"DESCENDING":return"desc";default:return}}(_.direction))}(A))}(t.orderBy));let u=null;t.limit&&(u=function(C){let A;return A=typeof C=="object"?C.value:C,xl(A)?null:A}(t.limit));let c=null;t.startAt&&(c=function(C){let A=!!C.before,R=C.values||[];return new ur(R,A)}(t.startAt));let l=null;return t.endAt&&(l=function(C){let A=!C.before,R=C.values||[];return new ur(R,A)}(t.endAt)),ny(e,s,a,i,u,"F",c,l)}function Rp(n){return n.unaryFilter!==void 0?function(t){switch(t.unaryFilter.op){case"IS_NAN":let r=vr(t.unaryFilter.field);return Le.create(r,"==",{doubleValue:NaN});case"IS_NULL":let s=vr(t.unaryFilter.field);return Le.create(s,"==",{nullValue:"NULL_VALUE"});case"IS_NOT_NAN":let i=vr(t.unaryFilter.field);return Le.create(i,"!=",{doubleValue:NaN});case"IS_NOT_NULL":let a=vr(t.unaryFilter.field);return Le.create(a,"!=",{nullValue:"NULL_VALUE"});case"OPERATOR_UNSPECIFIED":return ee(61313);default:return ee(60726)}}(n):n.fieldFilter!==void 0?function(t){return Le.create(vr(t.fieldFilter.field),function(s){switch(s){case"EQUAL":return"==";case"NOT_EQUAL":return"!=";case"GREATER_THAN":return">";case"GREATER_THAN_OR_EQUAL":return">=";case"LESS_THAN":return"<";case"LESS_THAN_OR_EQUAL":return"<=";case"ARRAY_CONTAINS":return"array-contains";case"IN":return"in";case"NOT_IN":return"not-in";case"ARRAY_CONTAINS_ANY":return"array-contains-any";case"OPERATOR_UNSPECIFIED":return ee(58110);default:return ee(50506)}}(t.fieldFilter.op),t.fieldFilter.value)}(n):n.compositeFilter!==void 0?function(t){return Zt.create(t.compositeFilter.filters.map(r=>Rp(r)),function(s){switch(s){case"AND":return"and";case"OR":return"or";default:return ee(1026)}}(t.compositeFilter.op))}(n):ee(30097,{filter:n})}function vr(n){return ct.fromServerFormat(n.fieldPath)}function Dy(n){let e=[];return n.fields.forEach(t=>e.push(t.canonicalString())),{fieldPaths:e}}function yy(n){return n.length>=4&&n.get(0)==="projects"&&n.get(2)==="databases"}function Np(n){return!!n&&typeof n._toProto=="function"&&n._protoValueType==="ProtoValue"}function ii(n,e){let t={fields:{}};return e.forEach((r,s)=>{if(typeof s!="string")throw new Error(`Cannot encode map with non-string key: ${s}`);t.fields[s]=r._toProto(n)}),{mapValue:t}}function Mo(n){return{stringValue:n}}function _a(n){return new mc(n,!0)}var oi=class{constructor(e){this.value=e}isEqual(e){return this.value===e.value}};var ai=class{constructor(e,t){if(this.seconds=e,this.increment=t,!Number.isInteger(e)||e<0||e>4294967295)throw new Error("BsonTimestamp 'seconds' must be in the range of a 32-bit unsigned integer (0-4294967295).");if(!Number.isInteger(t)||t<0||t>4294967295)throw new Error("BsonTimestamp 'increment' must be in the range of a 32-bit unsigned integer (0-4294967295).")}isEqual(e){return this.seconds===e.seconds&&this.increment===e.increment}};var Cn=class n{constructor(e,t=0){if(this.subtype=t,!Number.isInteger(t)||t<0||t>255)throw new K(k.INVALID_ARGUMENT,"The subtype for Bytes must be a value in the inclusive [0, 255] range.");this._byteString=e}static fromBase64String(e,t=0){try{return new n(Ye.fromBase64String(e),t)}catch(r){throw new K(k.INVALID_ARGUMENT,"Failed to construct data from Base64 string: "+r)}}static fromUint8Array(e,t=0){return new n(Ye.fromUint8Array(e),t)}toBase64(){return this._byteString.toBase64()}toUint8Array(){return this._byteString.toUint8Array()}get data(){return this.toUint8Array()}toString(){return"Bytes(base64: "+this.toBase64()+", subtype: "+this.subtype+")"}isEqual(e){return this.subtype===e.subtype&&this._byteString.isEqual(e._byteString)}toJSON(){let e={type:n._jsonSchemaVersion,bytes:this.toBase64()};return this.subtype!==0&&(e.subtype=this.subtype),e}static fromJSON(e){if(vi(e,n._jsonSchema)){let t=e.subtype??0;return n.fromBase64String(e.bytes,t)}}};Cn._jsonSchemaVersion="firestore/bytes/1.0",Cn._jsonSchema={type:Re("string",Cn._jsonSchemaVersion),bytes:Re("string"),subtype:{...Re("number"),optional:!0}};var ui=class{constructor(e){this.stringValue=e,this.value=pe.fromString(e)}isEqual(e){return!(!this.value.oe()||!e.value.oe())||this.value.compareTo(e.value)===0}toJSON(){return{Ut:{stringValue:this.stringValue}}}};var Yr=class{constructor(...e){for(let t=0;t<e.length;++t)if(e[t].length===0)throw new K(k.INVALID_ARGUMENT,"Invalid field name at argument $(i + 1). Field names must not be empty.");this._internalPath=new ct(e)}isEqual(e){return this._internalPath.isEqual(e._internalPath)}};function xp(){return new Yr(Vr)}var Xr=class{constructor(e){this._methodName=e}};var pn=class n{constructor(e,t){if(!isFinite(e)||e<-90||e>90)throw new K(k.INVALID_ARGUMENT,"Latitude must be a number between -90 and 90, but was: "+e);if(!isFinite(t)||t<-180||t>180)throw new K(k.INVALID_ARGUMENT,"Longitude must be a number between -180 and 180, but was: "+t);this._lat=e,this._long=t}get latitude(){return this._lat}get longitude(){return this._long}isEqual(e){return this._lat===e._lat&&this._long===e._long}_compareTo(e){return Be(this._lat,e._lat)||Be(this._long,e._long)}toJSON(){return{latitude:this._lat,longitude:this._long,type:n._jsonSchemaVersion}}static fromJSON(e){if(vi(e,n._jsonSchema))return new n(e.latitude,e.longitude)}};pn._jsonSchemaVersion="firestore/geoPoint/1.0",pn._jsonSchema={type:Re("string",pn._jsonSchemaVersion),latitude:Re("number"),longitude:Re("number")};var ci=class{constructor(e){this.value=e}isEqual(e){return this.value===e.value}};var Zr=class n{constructor(){this.type="MaxKey"}static instance(){return n.MAX_KEY_VALUE_INSTANCE||(n.MAX_KEY_VALUE_INSTANCE=new n),n.MAX_KEY_VALUE_INSTANCE}};Zr.MAX_KEY_VALUE_INSTANCE=null;var es=class n{constructor(){this.type="MinKey"}static instance(){return n.MIN_KEY_VALUE_INSTANCE||(n.MIN_KEY_VALUE_INSTANCE=new n),n.MIN_KEY_VALUE_INSTANCE}};es.MIN_KEY_VALUE_INSTANCE=null;var He=class{constructor(e){this.uid=e}isAuthenticated(){return this.uid!=null}toKey(){return this.isAuthenticated()?"uid:"+this.uid:"anonymous-user"}isEqual(e){return e.uid===this.uid}};He.UNAUTHENTICATED=new He(null),He.GOOGLE_CREDENTIALS=new He("google-credentials-uid"),He.FIRST_PARTY=new He("first-party-uid"),He.MOCK_USER=new He("mock-user");var Wt=class{constructor(){this.promise=new Promise((e,t)=>{this.resolve=e,this.reject=t})}};var Go=class{constructor(e,t){this.user=t,this.type="OAuth",this.headers=new Map,this.headers.set("Authorization",`Bearer ${e}`)}},Ho=class{getToken(){return Promise.resolve(null)}invalidateToken(){}start(e,t){e.enqueueRetryable(()=>t(He.UNAUTHENTICATED))}shutdown(){}},_c=class{constructor(e){this.token=e,this.changeListener=null}getToken(){return Promise.resolve(this.token)}invalidateToken(){}start(e,t){this.changeListener=t,e.enqueueRetryable(()=>t(this.token.user))}shutdown(){this.changeListener=null}},Uo=class{constructor(e){this.kt=e,this.currentUser=He.UNAUTHENTICATED,this.Qt=0,this.forceRefresh=!1,this.auth=null}start(e,t){X(this.qt===void 0,42304);let r=this.Qt,s=c=>this.Qt!==r?(r=this.Qt,t(c)):Promise.resolve(),i=new Wt;this.qt=()=>{this.Qt++,this.currentUser=this.Kt(),i.resolve(),i=new Wt,e.enqueueRetryable(()=>s(this.currentUser))};let a=()=>{let c=i;e.enqueueRetryable(async()=>{await c.promise,await s(this.currentUser)})},u=c=>{Q("FirebaseAuthCredentialsProvider","Auth detected"),this.auth=c,this.qt&&(this.auth.addAuthTokenListener(this.qt),a())};this.kt.onInit(c=>u(c)),setTimeout(()=>{if(!this.auth){let c=this.kt.getImmediate({optional:!0});c?u(c):(Q("FirebaseAuthCredentialsProvider","Auth not yet detected"),i.resolve(),i=new Wt)}},0),a()}getToken(){let e=this.Qt,t=this.forceRefresh;return this.forceRefresh=!1,this.auth?this.auth.getToken(t).then(r=>this.Qt!==e?(Q("FirebaseAuthCredentialsProvider","getToken aborted due to token change."),this.getToken()):r?(X(typeof r.accessToken=="string",31837,{Wt:r}),new Go(r.accessToken,this.currentUser)):null):Promise.resolve(null)}invalidateToken(){this.forceRefresh=!0}shutdown(){this.auth&&this.qt&&this.auth.removeAuthTokenListener(this.qt),this.qt=void 0}Kt(){let e=this.auth&&this.auth.getUid();return X(e===null||typeof e=="string",2055,{Gt:e}),new He(e)}},Dc=class{constructor(e,t,r){this.jt=e,this.zt=t,this.Ht=r,this.type="FirstParty",this.user=He.FIRST_PARTY,this.Jt=new Map}Yt(){return this.Ht?this.Ht():null}get headers(){this.Jt.set("X-Goog-AuthUser",this.jt);let e=this.Yt();return e&&this.Jt.set("Authorization",e),this.zt&&this.Jt.set("X-Goog-Iam-Authorization-Token",this.zt),this.Jt}},yc=class{constructor(e,t,r){this.jt=e,this.zt=t,this.Ht=r}getToken(){return Promise.resolve(new Dc(this.jt,this.zt,this.Ht))}start(e,t){e.enqueueRetryable(()=>t(He.FIRST_PARTY))}shutdown(){}invalidateToken(){}},qo=class{constructor(e){this.value=e,this.type="AppCheck",this.headers=new Map,e&&e.length>0&&this.headers.set("x-firebase-appcheck",this.value)}},jo=class{constructor(e,t){this.Zt=t,this.forceRefresh=!1,this.appCheck=null,this.Xt=null,this.en=null,_f(e)&&e.settings.appCheckToken&&(this.en=e.settings.appCheckToken)}start(e,t){X(this.qt===void 0,3512);let r=i=>{i.error!=null&&Q("FirebaseAppCheckTokenProvider",`Error getting App Check token; using placeholder token instead. Error: ${i.error.message}`);let a=i.token!==this.Xt;return this.Xt=i.token,Q("FirebaseAppCheckTokenProvider",`Received ${a?"new":"existing"} token.`),a?t(i.token):Promise.resolve()};this.qt=i=>{e.enqueueRetryable(()=>r(i))};let s=i=>{Q("FirebaseAppCheckTokenProvider","AppCheck detected"),this.appCheck=i,this.qt&&this.appCheck.addTokenListener(this.qt)};this.Zt.onInit(i=>s(i)),setTimeout(()=>{if(!this.appCheck){let i=this.Zt.getImmediate({optional:!0});i?s(i):Q("FirebaseAppCheckTokenProvider","AppCheck not yet detected")}},0)}getToken(){if(this.en)return Promise.resolve(new qo(this.en));let e=this.forceRefresh;return this.forceRefresh=!1,this.appCheck?this.appCheck.getToken(e).then(t=>t?(X(typeof t.token=="string",44558,{tokenResult:t}),this.Xt=t.token,new qo(t.token)):null):Promise.resolve(null)}invalidateToken(){this.forceRefresh=!0}shutdown(){this.appCheck&&this.qt&&this.appCheck.removeTokenListener(this.qt),this.qt=void 0}};function Op(n){let e={};return n.timeoutSeconds!==void 0&&(e.timeoutSeconds=n.timeoutSeconds),e}var wc=class{tn(e){}shutdown(){}};var RC="ConnectivityMonitor",Jo=class{constructor(){this.nn=()=>this.rn(),this.sn=()=>this._n(),this.an=[],this.un()}tn(e){this.an.push(e)}shutdown(){window.removeEventListener("online",this.nn),window.removeEventListener("offline",this.sn)}un(){window.addEventListener("online",this.nn),window.addEventListener("offline",this.sn)}rn(){Q(RC,"Network connectivity changed: AVAILABLE");for(let e of this.an)e(0)}_n(){Q(RC,"Network connectivity changed: UNAVAILABLE");for(let e of this.an)e(1)}static cn(){return typeof window<"u"&&window.addEventListener!==void 0&&window.removeEventListener!==void 0}};var Eo=null;function Ic(){return Eo===null?Eo=function(){return 268435456+Math.round(2147483648*Math.random())}():Eo++,"0x"+Eo.toString(16)}var $u="RestConnection",wy={BatchGetDocuments:"batchGet",Commit:"commit",RunQuery:"runQuery",RunAggregationQuery:"runAggregationQuery",ExecutePipeline:"executePipeline"},Tc=class{get En(){return!1}constructor(e){this.databaseInfo=e,this.databaseId=e.databaseId;let t=e.ssl?"https":"http",r=encodeURIComponent(this.databaseId.projectId),s=encodeURIComponent(this.databaseId.database);this.hn=t+"://"+e.host,this.Tn=`projects/${r}/databases/${s}`,this.Pn=this.databaseId.database===Ro?`project_id=${r}`:`project_id=${r}&database_id=${s}`}In(e,t,r,s,i){let a=Ic(),u=this.Rn(e,t.toUriEncodedString());Q($u,`Sending RPC '${e}' ${a}:`,u,r);let c={"google-cloud-resource-prefix":this.Tn,"x-goog-request-params":this.Pn};this.An(c,s,i);let{host:l}=new URL(u),f=Za(l);return this.Vn(e,u,c,r,f).then(C=>(Q($u,`Received RPC '${e}' ${a}: `,C),C),C=>{throw Gt($u,`RPC '${e}' ${a} failed with error: `,C,"url: ",u,"request:",r),C})}dn(e,t,r,s,i,a){return this.In(e,t,r,s,i)}An(e,t,r){if(e["X-Goog-Api-Client"]=function(){return"gl-js/ fire/"+cs}(),e["Content-Type"]="text/plain",this.databaseInfo.appId&&(e["X-Firebase-GMPID"]=this.databaseInfo.appId),t&&t.headers.forEach((s,i)=>e[i]=s),r&&r.headers.forEach((s,i)=>e[i]=s),this.databaseInfo._customHeaders)for(let s of Object.keys(this.databaseInfo._customHeaders))e[s]=this.databaseInfo._customHeaders[s]}Rn(e,t){let r=wy[e],s=`${this.hn}/v1/${t}:${r}`;return this.databaseInfo.apiKey&&(s=`${s}?key=${encodeURIComponent(this.databaseInfo.apiKey)}`),s}terminate(){}};var bc=class{constructor(e){this.fn=e.fn,this.mn=e.mn}pn(e){this.gn=e}yn(e){this.wn=e}bn(e){this.Sn=e}onMessage(e){this.xn=e}close(){this.mn()}send(e){this.fn(e)}vn(){this.gn()}Dn(){this.wn()}Cn(e){this.Sn(e)}Fn(e){this.xn(e)}};var Qe="WebChannelConnection",Us=(n,e,t)=>{n.listen(e,r=>{try{t(r)}catch(s){setTimeout(()=>{throw s},0)}})},Ko=class n extends Tc{constructor(e){super(e),this.On=[],this.forceLongPolling=e.forceLongPolling,this.autoDetectLongPolling=e.autoDetectLongPolling,this.useFetchStreams=e.useFetchStreams,this.longPollingOptions=e.longPollingOptions}static Mn(){if(!n.Nn){let e=Fu();Us(e,Pu.STAT_EVENT,t=>{t.stat===oo.PROXY?Q(Qe,"STAT_EVENT: detected buffering proxy"):t.stat===oo.NOPROXY&&Q(Qe,"STAT_EVENT: detected no buffering proxy")}),n.Nn=!0}}Vn(e,t,r,s,i){let a=Ic();return new Promise((u,c)=>{let l=new xu;l.setWithCredentials(!0),l.listenOnce(Ou.COMPLETE,()=>{try{switch(l.getLastErrorCode()){case Fs.NO_ERROR:let C=l.getResponseJson();Q(Qe,`XHR for RPC '${e}' ${a} received:`,JSON.stringify(C)),u(C);break;case Fs.TIMEOUT:Q(Qe,`RPC '${e}' ${a} timed out`),c(new K(k.DEADLINE_EXCEEDED,"Request time out"));break;case Fs.HTTP_ERROR:let A=l.getStatus();if(Q(Qe,`RPC '${e}' ${a} failed with status:`,A,"response text:",l.getResponseText()),A>0){let R=l.getResponseJson();Array.isArray(R)&&(R=R[0]);let _=R?.error;if(_&&_.status&&_.message){let L=function(z){let W=z.toLowerCase().replace(/_/g,"-");return Object.values(k).indexOf(W)>=0?W:k.UNKNOWN}(_.status);c(new K(L,_.message))}else c(new K(k.UNKNOWN,"Server responded with status "+l.getStatus()))}else c(new K(k.UNAVAILABLE,"Connection failed."));break;default:ee(9055,{Bn:e,streamId:a,Ln:l.getLastErrorCode(),$n:l.getLastError()})}}finally{Q(Qe,`RPC '${e}' ${a} completed.`)}});let f=JSON.stringify(s);Q(Qe,`RPC '${e}' ${a} sending request:`,s),l.send(t,"POST",f,r,15)})}Un(e,t,r){let s=Ic(),i=[this.hn,"/","google.firestore.v1.Firestore","/",e,"/channel"],a=this.createWebChannelTransport(),u={httpSessionIdParam:"gsessionid",initMessageHeaders:{},messageUrlParams:{database:`projects/${this.databaseId.projectId}/databases/${this.databaseId.database}`},sendRawJson:!0,supportsCrossDomainXhr:!0,internalChannelParams:{forwardChannelRequestTimeoutMs:6e5},forceLongPolling:this.forceLongPolling,detectBufferingProxy:this.autoDetectLongPolling},c=this.longPollingOptions.timeoutSeconds;c!==void 0&&(u.longPollingTimeout=Math.round(1e3*c)),this.useFetchStreams&&(u.useFetchStreams=!0),this.An(u.initMessageHeaders,t,r),u.encodeInitMessageHeaders=!0;let l=i.join("");Q(Qe,`Creating RPC '${e}' stream ${s}: ${l}`,u);let f=a.createWebChannel(l,u);this.kn(f);let C=!1,A=!1,R=new bc({fn:_=>{A?Q(Qe,`Not sending because RPC '${e}' stream ${s} is closed:`,_):(C||(Q(Qe,`Opening RPC '${e}' stream ${s} transport.`),f.open(),C=!0),Q(Qe,`RPC '${e}' stream ${s} sending:`,_),f.send(_))},mn:()=>f.close()});return Us(f,Tr.EventType.OPEN,()=>{A||(Q(Qe,`RPC '${e}' stream ${s} transport opened.`),R.vn())}),Us(f,Tr.EventType.CLOSE,()=>{A||(A=!0,Q(Qe,`RPC '${e}' stream ${s} transport closed`),R.Cn(),this.Qn(f))}),Us(f,Tr.EventType.ERROR,_=>{A||(A=!0,Gt(Qe,`RPC '${e}' stream ${s} transport errored. Name:`,_.name,"Message:",_.message),R.Cn(new K(k.UNAVAILABLE,"The operation could not be completed")))}),Us(f,Tr.EventType.MESSAGE,_=>{if(!A){let L=_.data[0];X(!!L,16349);let G=L,z=G?.error||G[0]?.error;if(z){Q(Qe,`RPC '${e}' stream ${s} received error:`,z);let W=z.status,$=function(_e){let I=Oe[_e];if(I!==void 0)return uy(I)}(W),ne=z.message;W==="NOT_FOUND"&&ne.includes("database")&&ne.includes("does not exist")&&ne.includes(this.databaseId.database)&&Gt(`Database '${this.databaseId.database}' not found. Please check your project configuration.`),$===void 0&&($=k.INTERNAL,ne="Unknown error status: "+W+" with message "+z.message),A=!0,R.Cn(new K($,ne)),f.close()}else Q(Qe,`RPC '${e}' stream ${s} received:`,L),R.Fn(L)}}),n.Mn(),setTimeout(()=>{R.Dn()},0),R}terminate(){this.On.forEach(e=>e.close()),this.On=[]}kn(e){this.On.push(e)}Qn(e){this.On=this.On.filter(t=>t===e)}An(e,t,r){super.An(e,t,r),this.databaseInfo.apiKey&&(e["x-goog-api-key"]=this.databaseInfo.apiKey)}createWebChannelTransport(){return Lu()}};function Iy(n){return new Ko(n)}Ko.Nn=!1;var zo=class{constructor(e,t,r=1e3,s=1.5,i=6e4){this.qn=e,this.timerId=t,this.Kn=r,this.Wn=s,this.Gn=i,this.jn=0,this.zn=null,this.Hn=Date.now(),this.reset()}reset(){this.jn=0}Jn(){this.jn=this.Gn}Yn(e){this.cancel();let t=Math.floor(this.jn+this.Zn()),r=Math.max(0,Date.now()-this.Hn),s=Math.max(0,t-r);s>0&&Q("ExponentialBackoff",`Backing off for ${s} ms (base delay: ${this.jn} ms, delay with jitter: ${t} ms, last attempt: ${r} ms ago)`),this.zn=this.qn.enqueueAfterDelay(this.timerId,s,()=>(this.Hn=Date.now(),e())),this.jn*=this.Wn,this.jn<this.Kn&&(this.jn=this.Kn),this.jn>this.Gn&&(this.jn=this.Gn)}Xn(){this.zn!==null&&(this.zn.skipDelay(),this.zn=null)}cancel(){this.zn!==null&&(this.zn.cancel(),this.zn=null)}Zn(){return(Math.random()-.5)*this.jn}};var NC="PersistentStream",Ac=class{constructor(e,t,r,s,i,a,u,c){this.qn=e,this.er=r,this.tr=s,this.connection=i,this.authCredentialsProvider=a,this.appCheckCredentialsProvider=u,this.listener=c,this.state=0,this.nr=0,this.rr=null,this.ir=null,this.stream=null,this.sr=0,this._r=new zo(e,t)}ar(){return this.state===1||this.state===5||this.ur()}ur(){return this.state===2||this.state===3}start(){this.sr=0,this.state!==4?this.auth():this.cr()}async stop(){this.ar()&&await this.close(0)}lr(){this.state=0,this._r.reset()}Er(){this.ur()&&this.rr===null&&(this.rr=this.qn.enqueueAfterDelay(this.er,6e4,()=>this.hr()))}Tr(e){this.Pr(),this.stream.send(e)}async hr(){if(this.ur())return this.close(0)}Pr(){this.rr&&(this.rr.cancel(),this.rr=null)}Ir(){this.ir&&(this.ir.cancel(),this.ir=null)}async close(e,t){this.Pr(),this.Ir(),this._r.cancel(),this.nr++,e!==4?this._r.reset():t&&t.code===k.RESOURCE_EXHAUSTED?(er(t.toString()),er("Using maximum backoff delay to prevent overloading the backend."),this._r.Jn()):t&&t.code===k.UNAUTHENTICATED&&this.state!==3&&(this.authCredentialsProvider.invalidateToken(),this.appCheckCredentialsProvider.invalidateToken()),this.stream!==null&&(this.Rr(),this.stream.close(),this.stream=null),this.state=e,await this.listener.bn(t)}Rr(){}auth(){this.state=1;let e=this.Ar(this.nr),t=this.nr;Promise.all([this.authCredentialsProvider.getToken(),this.appCheckCredentialsProvider.getToken()]).then(([r,s])=>{this.nr===t&&this.Vr(r,s)},r=>{e(()=>{let s=new K(k.UNKNOWN,"Fetching auth token failed: "+r.message);return this.dr(s)})})}Vr(e,t){let r=this.Ar(this.nr);this.stream=this.mr(e,t),this.stream.pn(()=>{r(()=>this.listener.pn())}),this.stream.yn(()=>{r(()=>(this.state=2,this.ir=this.qn.enqueueAfterDelay(this.tr,1e4,()=>(this.ur()&&(this.state=3),Promise.resolve())),this.listener.yn()))}),this.stream.bn(s=>{r(()=>this.dr(s))}),this.stream.onMessage(s=>{r(()=>++this.sr==1?this.pr(s):this.onNext(s))})}cr(){this.state=5,this._r.Yn(async()=>{this.state=0,this.start()})}dr(e){return Q(NC,`close with error: ${e}`),this.stream=null,this.close(4,e)}Ar(e){return t=>{this.qn.enqueueAndForget(()=>this.nr===e?t():(Q(NC,"stream callback skipped by getCloseGuardedDispatcher."),Promise.resolve()))}}};var vc=class extends Ac{constructor(e,t,r,s,i,a){super(e,"write_stream_connection_backoff","write_stream_idle","health_check_timeout",t,r,s,a),this.serializer=i}get br(){return this.sr>0}start(){this.lastStreamToken=void 0,super.start()}Rr(){this.br&&this.Sr([])}mr(e,t){return this.connection.Un("Write",e,t)}pr(e){return X(!!e.streamToken,31322),this.lastStreamToken=e.streamToken,X(!e.writeResults||e.writeResults.length===0,55816),this.listener.vr()}onNext(e){X(!!e.streamToken,12678),this.lastStreamToken=e.streamToken,this._r.reset();let t=Ey(e.writeResults,e.commitTime),r=Or(e.commitTime);return this.listener.Dr(r,t)}Cr(){let e={};e.database=py(this.serializer),this.Tr(e)}Sr(e){let t={streamToken:this.lastStreamToken,writes:e.map(r=>my(this.serializer,r))};this.Tr(t)}};var Sc=class{},Rc=class extends Sc{constructor(e,t,r,s){super(),this.authCredentials=e,this.appCheckCredentials=t,this.connection=r,this.serializer=s,this.Fr=!1}Or(){if(this.Fr)throw new K(k.FAILED_PRECONDITION,"The client has already been terminated.")}In(e,t,r,s){return this.Or(),Promise.all([this.authCredentials.getToken(),this.appCheckCredentials.getToken()]).then(([i,a])=>this.connection.In(e,Ec(t,r),s,i,a)).catch(i=>{throw i.name==="FirebaseError"?(i.code===k.UNAUTHENTICATED&&(this.authCredentials.invalidateToken(),this.appCheckCredentials.invalidateToken()),i):new K(k.UNKNOWN,i.toString())})}dn(e,t,r,s,i){return this.Or(),Promise.all([this.authCredentials.getToken(),this.appCheckCredentials.getToken()]).then(([a,u])=>this.connection.dn(e,Ec(t,r),s,a,u,i)).catch(a=>{throw a.name==="FirebaseError"?(a.code===k.UNAUTHENTICATED&&(this.authCredentials.invalidateToken(),this.appCheckCredentials.invalidateToken()),a):new K(k.UNKNOWN,a.toString())})}terminate(){this.Fr=!0,this.connection.terminate()}};function Ty(n,e,t,r){return new Rc(n,e,t,r)}var by="ComponentProvider",xC=new Map;function Ay(n,e,t,r,s){return new ec(n,e,t,s.host,s.ssl,s.experimentalForceLongPolling,s.experimentalAutoDetectLongPolling,Op(s.experimentalLongPollingOptions),s.useFetchStreams,s.isUsingEmulator,r,s._customHeaders,s.grpcFlowControlWindow)}var OC={didRun:!1,sequenceNumbersCollected:0,targetsRemoved:0,documentsRemoved:0},Pp=41943040,Et=class n{static withCacheSize(e){return new n(e,n.DEFAULT_COLLECTION_PERCENTILE,n.DEFAULT_MAX_SEQUENCE_NUMBERS_TO_COLLECT)}constructor(e,t,r){this.cacheSizeCollectionThreshold=e,this.percentileToCollect=t,this.maximumSequenceNumbersToCollect=r}};Et.DEFAULT_COLLECTION_PERCENTILE=10,Et.DEFAULT_MAX_SEQUENCE_NUMBERS_TO_COLLECT=1e3,Et.DEFAULT=new Et(Pp,Et.DEFAULT_COLLECTION_PERCENTILE,Et.DEFAULT_MAX_SEQUENCE_NUMBERS_TO_COLLECT),Et.DISABLED=new Et(-1,0,0);var Bi=class{constructor(e,t){this.previousValue=e,t&&(t.sequenceNumberHandler=r=>this.Mr(r),this.Nr=r=>t.writeSequenceNumber(r))}Mr(e){return this.previousValue=Math.max(e,this.previousValue),this.previousValue}next(){let e=++this.previousValue;return this.Nr&&this.Nr(e),e}};Bi.Br=-1;var vy="The current tab is not in the required state to perform this operation. It might be necessary to refresh the browser tab.",Nc=class{constructor(){this.onCommittedListeners=[]}addOnCommittedListener(e){this.onCommittedListeners.push(e)}raiseOnCommittedEvent(){this.onCommittedListeners.forEach(e=>e())}};async function kl(n){if(n.code!==k.FAILED_PRECONDITION||n.message!==vy)throw n;Q("LocalStore","Unexpectedly lost primary lease")}var M=class n{constructor(e){this.nextCallback=null,this.catchCallback=null,this.result=void 0,this.error=void 0,this.isDone=!1,this.callbackAttached=!1,e(t=>{this.isDone=!0,this.result=t,this.nextCallback&&this.nextCallback(t)},t=>{this.isDone=!0,this.error=t,this.catchCallback&&this.catchCallback(t)})}catch(e){return this.next(void 0,e)}next(e,t){return this.callbackAttached&&ee(59440),this.callbackAttached=!0,this.isDone?this.error?this.wrapFailure(t,this.error):this.wrapSuccess(e,this.result):new n((r,s)=>{this.nextCallback=i=>{this.wrapSuccess(e,i).next(r,s)},this.catchCallback=i=>{this.wrapFailure(t,i).next(r,s)}})}toPromise(){return new Promise((e,t)=>{this.next(e,t)})}wrapUserFunction(e){try{let t=e();return t instanceof n?t:n.resolve(t)}catch(t){return n.reject(t)}}wrapSuccess(e,t){return e?this.wrapUserFunction(()=>e(t)):n.resolve(t)}wrapFailure(e,t){return e?this.wrapUserFunction(()=>e(t)):n.reject(t)}static resolve(e){return new n((t,r)=>{t(e)})}static reject(e){return new n((t,r)=>{r(e)})}static waitFor(e){return new n((t,r)=>{let s=0,i=0,a=!1;e.forEach(u=>{++s,u.next(()=>{++i,a&&i===s&&t()},c=>r(c))}),a=!0,i===s&&t()})}static or(e){let t=n.resolve(!1);for(let r of e)t=t.next(s=>s?n.resolve(s):r());return t}static forEach(e,t){let r=[];return e.forEach((s,i)=>{r.push(t.call(this,s,i))}),this.waitFor(r)}static mapArray(e,t){return new n((r,s)=>{let i=e.length,a=new Array(i),u=0;for(let c=0;c<i;c++){let l=c;t(e[l]).next(f=>{a[l]=f,++u,u===i&&r(a)},f=>s(f))}})}static doWhile(e,t){return new n((r,s)=>{let i=()=>{e()===!0?t().next(()=>{i()},s):r()};i()})}};function Sy(n){let e=n.match(/Android ([\d.]+)/i),t=e?e[1].split(".").slice(0,2).join("."):"-1";return Number(t)}function Ri(n){return n.name==="IndexedDbTransactionError"}var PC="LruGarbageCollector",Ry=1048576;function FC([n,e],[t,r]){let s=Be(n,t);return s===0?Be(e,r):s}var xc=class{constructor(e){this.ai=e,this.buffer=new Je(FC),this.ui=0}ci(){return++this.ui}li(e){let t=[e,this.ci()];if(this.buffer.size<this.ai)this.buffer=this.buffer.add(t);else{let r=this.buffer.last();FC(t,r)<0&&(this.buffer=this.buffer.delete(r).add(t))}}get maxValue(){return this.buffer.last()[0]}},Oc=class{constructor(e,t,r){this.garbageCollector=e,this.asyncQueue=t,this.localStore=r,this.Ei=null}start(){this.garbageCollector.params.cacheSizeCollectionThreshold!==-1&&this.hi(6e4)}stop(){this.Ei&&(this.Ei.cancel(),this.Ei=null)}get started(){return this.Ei!==null}hi(e){Q(PC,`Garbage collection scheduled in ${e}ms`),this.Ei=this.asyncQueue.enqueueAfterDelay("lru_garbage_collection",e,async()=>{this.Ei=null;try{await this.localStore.collectGarbage(this.garbageCollector)}catch(t){Ri(t)?Q(PC,"Ignoring IndexedDB error during garbage collection: ",t):await kl(t)}await this.hi(3e5)})}},Pc=class{constructor(e,t){this.Ti=e,this.params=t}calculateTargetCount(e,t){return this.Ti.Pi(e).next(r=>Math.floor(t/100*r))}nthSequenceNumber(e,t){if(t===0)return M.resolve(Bi.Br);let r=new xc(t);return this.Ti.forEachTarget(e,s=>r.li(s.sequenceNumber)).next(()=>this.Ti.Ii(e,s=>r.li(s))).next(()=>r.maxValue)}removeTargets(e,t,r){return this.Ti.removeTargets(e,t,r)}removeOrphanedDocuments(e,t){return this.Ti.removeOrphanedDocuments(e,t)}collect(e,t){return this.params.cacheSizeCollectionThreshold===-1?(Q("LruGarbageCollector","Garbage collection skipped; disabled"),M.resolve(OC)):this.getCacheSize(e).next(r=>r<this.params.cacheSizeCollectionThreshold?(Q("LruGarbageCollector",`Garbage collection skipped; Cache size ${r} is lower than threshold ${this.params.cacheSizeCollectionThreshold}`),OC):this.Ri(e,t))}getCacheSize(e){return this.Ti.getCacheSize(e)}Ri(e,t){let r,s,i,a,u,c,l,f=Date.now();return this.calculateTargetCount(e,this.params.percentileToCollect).next(C=>(C>this.params.maximumSequenceNumbersToCollect?(Q("LruGarbageCollector",`Capping sequence numbers to collect down to the maximum of ${this.params.maximumSequenceNumbersToCollect} from ${C}`),s=this.params.maximumSequenceNumbersToCollect):s=C,a=Date.now(),this.nthSequenceNumber(e,s))).next(C=>(r=C,u=Date.now(),this.removeTargets(e,r,t))).next(C=>(i=C,c=Date.now(),this.removeOrphanedDocuments(e,r))).next(C=>(l=Date.now(),br()<=oe.DEBUG&&Q("LruGarbageCollector",`LRU Garbage Collection
+	Counted targets in ${a-f}ms
+	Determined least recently used ${s} in `+(u-a)+`ms
+	Removed ${i} targets in `+(c-u)+`ms
+	Removed ${C} documents in `+(l-c)+`ms
+Total Duration: ${l-f}ms`),M.resolve({didRun:!0,sequenceNumbersCollected:s,targetsRemoved:i,documentsRemoved:C})))}};function Ny(n,e){return new Pc(n,e)}var Fp="firestore.googleapis.com",LC=!0,Qo=class{constructor(e){if(e.host===void 0){if(e.ssl!==void 0)throw new K(k.INVALID_ARGUMENT,"Can't provide ssl option if host option is not set");this.host=Fp,this.ssl=LC}else this.host=e.host,this.ssl=e.ssl??LC;if(this.isUsingEmulator=e.emulatorOptions!==void 0,this.credentials=e.credentials,this.ignoreUndefinedProperties=!!e.ignoreUndefinedProperties,this.localCache=e.localCache,e._customHeaders&&(this._customHeaders={...e._customHeaders}),e.cacheSizeBytes===void 0)this.cacheSizeBytes=Pp;else{if(e.cacheSizeBytes!==-1&&e.cacheSizeBytes<Ry)throw new K(k.INVALID_ARGUMENT,"cacheSizeBytes must be at least 1048576");this.cacheSizeBytes=e.cacheSizeBytes}if(WC("experimentalForceLongPolling",e.experimentalForceLongPolling,"experimentalAutoDetectLongPolling",e.experimentalAutoDetectLongPolling),this.experimentalForceLongPolling=!!e.experimentalForceLongPolling,this.experimentalForceLongPolling?this.experimentalAutoDetectLongPolling=!1:e.experimentalAutoDetectLongPolling===void 0?this.experimentalAutoDetectLongPolling=!0:this.experimentalAutoDetectLongPolling=!!e.experimentalAutoDetectLongPolling,this.experimentalLongPollingOptions=Op(e.experimentalLongPollingOptions??{}),function(r){if(r.timeoutSeconds!==void 0){if(isNaN(r.timeoutSeconds))throw new K(k.INVALID_ARGUMENT,`invalid long polling timeout: ${r.timeoutSeconds} (must not be NaN)`);if(r.timeoutSeconds<5)throw new K(k.INVALID_ARGUMENT,`invalid long polling timeout: ${r.timeoutSeconds} (minimum allowed value is 5)`);if(r.timeoutSeconds>30)throw new K(k.INVALID_ARGUMENT,`invalid long polling timeout: ${r.timeoutSeconds} (maximum allowed value is 30)`)}}(this.experimentalLongPollingOptions),this.useFetchStreams=!!e.useFetchStreams,e.grpcFlowControlWindow!==void 0){if(typeof e.grpcFlowControlWindow!="number"||e.grpcFlowControlWindow<=0||e.grpcFlowControlWindow>2147483647||!Number.isInteger(e.grpcFlowControlWindow))throw new K(k.INVALID_ARGUMENT,"grpcFlowControlWindow must be a positive integer and cannot exceed 2147483647");this.grpcFlowControlWindow=e.grpcFlowControlWindow}}isEqual(e){return this.host===e.host&&this.ssl===e.ssl&&this.credentials===e.credentials&&this.cacheSizeBytes===e.cacheSizeBytes&&this.experimentalForceLongPolling===e.experimentalForceLongPolling&&this.experimentalAutoDetectLongPolling===e.experimentalAutoDetectLongPolling&&function(r,s){return r.timeoutSeconds===s.timeoutSeconds}(this.experimentalLongPollingOptions,e.experimentalLongPollingOptions)&&this.ignoreUndefinedProperties===e.ignoreUndefinedProperties&&this.useFetchStreams===e.useFetchStreams&&this.grpcFlowControlWindow===e.grpcFlowControlWindow&&function(r,s){if(r===s)return!0;if(!r||!s)return!1;let i=Object.keys(r),a=Object.keys(s);if(i.length!==a.length)return!1;for(let u of i)if(r[u]!==s[u])return!1;return!0}(this._customHeaders,e._customHeaders)}},Ml=class{constructor(e,t,r,s){this._authCredentials=e,this._appCheckCredentials=t,this._databaseId=r,this._app=s,this.type="firestore-lite",this._persistenceKey="(lite)",this._settings=new Qo({}),this._settingsFrozen=!1,this._emulatorOptions={},this._terminateTask="notTerminated"}get app(){if(!this._app)throw new K(k.FAILED_PRECONDITION,"Firestore was not initialized using the Firebase SDK. 'app' is not available");return this._app}get _initialized(){return this._settingsFrozen}get _terminated(){return this._terminateTask!=="notTerminated"}_setSettings(e){if(this._settingsFrozen)throw new K(k.FAILED_PRECONDITION,"Firestore has already been started and its settings can no longer be changed. You can only modify settings before calling any other methods on a Firestore object.");this._settings=new Qo(e),this._emulatorOptions=e.emulatorOptions||{},e.credentials!==void 0&&(this._authCredentials=function(r){if(!r)return new Ho;switch(r.type){case"firstParty":return new yc(r.sessionIndex||"0",r.iamToken||null,r.authTokenFactory||null);case"provider":return r.client;default:throw new K(k.INVALID_ARGUMENT,"makeAuthCredentialsProvider failed due to invalid credential type")}}(e.credentials))}_getSettings(){return this._settings}_getEmulatorOptions(){return this._emulatorOptions}_freezeSettings(){return this._settingsFrozen=!0,this._settings}_delete(){return this._terminateTask==="notTerminated"&&(this._terminateTask=this._terminate()),this._terminateTask}async _restart(){this._terminateTask==="notTerminated"?await this._terminate():this._terminateTask="notTerminated"}toJSON(){return{app:this._app,databaseId:this._databaseId,settings:this._settings}}_terminate(){return function(t){let r=xC.get(t);r&&(Q(by,"Removing Datastore"),xC.delete(t),r.terminate())}(this),Promise.resolve()}};function Lp(n,e,t,r={}){n=Ai(n,Ml);let s=Za(e),i=n._getSettings(),a={...i,emulatorOptions:n._getEmulatorOptions()},u=`${e}:${t}`;s&&uf(`https://${u}`),i.host!==Fp&&i.host!==u&&Gt("Host has been set in both settings() and connectFirestoreEmulator(), emulator host will be used.");let c={...i,host:u,ssl:s,emulatorOptions:r};if(!Pn(c,a)&&(n._setSettings(c),r.mockUserToken)){let l,f;if(typeof r.mockUserToken=="string")l=r.mockUserToken,f=He.MOCK_USER;else{l=rf(r.mockUserToken,n._app?.options.projectId);let C=r.mockUserToken.sub||r.mockUserToken.user_id;if(!C)throw new K(k.INVALID_ARGUMENT,"mockUserToken must contain 'sub' or 'user_id' field!");f=new He(C)}n._authCredentials=new _c(new Go(l,f))}}var $o=class n{constructor(e,t,r){this.converter=t,this._query=r,this.type="query",this.firestore=e}withConverter(e){return new n(this.firestore,e,this._query)}},rt=class n{constructor(e,t,r){this.converter=t,this._key=r,this.type="document",this.firestore=e}get _path(){return this._key.path}get id(){return this._key.path.lastSegment()}get path(){return this._key.path.canonicalString()}get parent(){return new ts(this.firestore,this.converter,this._key.path.popLast())}withConverter(e){return new n(this.firestore,e,this._key)}toJSON(){return{type:n._jsonSchemaVersion,referencePath:this._key.toString()}}static fromJSON(e,t,r){if(vi(t,n._jsonSchema))return new n(e,r||null,new te(Ie.fromString(t.referencePath)))}};rt._jsonSchemaVersion="firestore/documentReference/1.0",rt._jsonSchema={type:Re("string",rt._jsonSchemaVersion),referencePath:Re("string")};var ts=class n extends $o{constructor(e,t,r){super(e,t,wp(r)),this._path=r,this.type="collection"}get id(){return this._query.path.lastSegment()}get path(){return this._query.path.canonicalString()}get parent(){let e=this._path.popLast();return e.isEmpty()?null:new rt(this.firestore,null,new te(e))}withConverter(e){return new n(this.firestore,e,this._path)}};function Da(n,e,...t){if(n=Pt(n),arguments.length===1&&(e=Fr.newId()),GD("doc","path",e),n instanceof Ml){let r=Ie.fromString(e,...t);return lC(r),new rt(n,null,new te(r))}{if(!(n instanceof rt||n instanceof ts))throw new K(k.INVALID_ARGUMENT,"Expected first argument to doc() to be a CollectionReference, a DocumentReference or FirebaseFirestore");let r=n._path.child(Ie.fromString(e,...t));return lC(r),new rt(n.firestore,n instanceof ts?n.converter:null,new te(r))}}var li=class{constructor(e,t){this.pattern=e,this.options=t}isEqual(e){return this.pattern===e.pattern&&this.options===e.options}};var Dt=class n{constructor(e){this._values=(e||[]).map(t=>t)}toArray(){return this._values.map(e=>e)}isEqual(e){return function(r,s){if(r.length!==s.length)return!1;for(let i=0;i<r.length;++i)if(r[i]!==s[i])return!1;return!0}(this._values,e._values)}toJSON(){return{type:n._jsonSchemaVersion,vectorValues:this._values}}static fromJSON(e){if(vi(e,n._jsonSchema)){if(Array.isArray(e.vectorValues)&&e.vectorValues.every(t=>typeof t=="number"))return new n(e.vectorValues);throw new K(k.INVALID_ARGUMENT,"Expected 'vectorValues' field to be a number array")}}};Dt._jsonSchemaVersion="firestore/vectorValue/1.0",Dt._jsonSchema={type:Re("string",Dt._jsonSchemaVersion),vectorValues:Re("object")};var xy=/^__.*__$/,Fc=class{constructor(e,t,r){this.data=e,this.fieldMask=t,this.fieldTransforms=r}toMutation(e,t){return this.fieldMask!==null?new Xt(e,this.data,this.fieldMask,t,this.fieldTransforms):new ar(e,this.data,t,this.fieldTransforms)}};function Vp(n){switch(n){case 0:case 2:case 1:return!0;case 3:case 4:return!1;default:throw ee(40011,{dataSource:n})}}var Lc=class n{constructor(e,t,r,s,i,a){this.settings=e,this.databaseId=t,this.serializer=r,this.ignoreUndefinedProperties=s,i===void 0&&this.validatePath(),this.fieldTransforms=i||[],this.fieldMask=a||[]}get path(){return this.settings.path}get dataSource(){return this.settings.dataSource}contextWith(e){return new n({...this.settings,...e},this.databaseId,this.serializer,this.ignoreUndefinedProperties,this.fieldTransforms,this.fieldMask)}childContextForField(e){let t=this.path?.child(e),r=this.contextWith({path:t,arrayElement:!1});return r.validatePathSegment(e),r}childContextForFieldPath(e){let t=this.path?.child(e),r=this.contextWith({path:t,arrayElement:!1});return r.validatePath(),r}childContextForArray(e){return this.contextWith({path:void 0,arrayElement:!0})}createError(e){return Wo(e,this.settings.methodName,this.settings.hasConverter||!1,this.path,this.settings.targetDoc)}contains(e){return this.fieldMask.find(t=>e.isPrefixOf(t))!==void 0||this.fieldTransforms.find(t=>e.isPrefixOf(t.field))!==void 0}validatePath(){if(this.path)for(let e=0;e<this.path.length;e++)this.validatePathSegment(this.path.get(e))}validatePathSegment(e){if(e.length===0)throw this.createError("Document fields must not be empty");if(Vp(this.dataSource)&&xy.test(e))throw this.createError('Document fields cannot begin and end with "__"')}},Vc=class{constructor(e,t,r){this.databaseId=e,this.ignoreUndefinedProperties=t,this.serializer=r||_a(e)}createContext(e,t,r,s=!1){return new Lc({dataSource:e,methodName:t,targetDoc:r,path:ct.emptyPath(),arrayElement:!1,hasConverter:s},this.databaseId,this.serializer,this.ignoreUndefinedProperties)}};function kp(n){let e=n._freezeSettings(),t=_a(n._databaseId);return new Vc(n._databaseId,!!e.ignoreUndefinedProperties,t)}function Mp(n,e,t,r,s,i={}){let a=n.createContext(i.merge||i.mergeFields?2:0,e,t,s);qp("Data must be an object, but it was:",a,r);let u=Gp(r,a),c,l;if(i.merge)c=new Lt(a.fieldMask),l=a.fieldTransforms;else if(i.mergeFields){let f=[];for(let C of i.mergeFields){let A=Ni(e,C,t);if(!a.contains(A))throw new K(k.INVALID_ARGUMENT,`Field '${A}' is specified in your field mask but missing from your input data.`);Py(f,A)||f.push(A)}c=new Lt(f),l=a.fieldTransforms.filter(C=>c.covers(C.field))}else c=null,l=a.fieldTransforms;return new Fc(new _t(u),c,l)}var kc=class n extends Xr{_toFieldTransform(e){return new oc(e.path,new rr)}isEqual(e){return e instanceof n}};function hi(n,e,t){if(Up(n=Pt(n)))return qp("Unsupported field value:",e,n),Gp(n,e);if(n instanceof Xr)return function(s,i){if(!Vp(i.dataSource))throw i.createError(`${s._methodName}() can only be used with update() and set()`);if(!i.path)throw i.createError(`${s._methodName}() is not currently supported inside arrays`);let a=s._toFieldTransform(i);a&&i.fieldTransforms.push(a)}(n,e),null;if(n===void 0&&e.ignoreUndefinedProperties)return null;if(e.path&&e.fieldMask.push(e.path),n instanceof Array){if(e.settings.arrayElement&&e.dataSource!==4)throw e.createError("Nested arrays are not supported");return function(s,i){let a=[],u=0;for(let c of s){let l=hi(c,i.childContextForArray(u));l==null&&(l={nullValue:"NULL_VALUE"}),a.push(l),u++}return{arrayValue:{values:a}}}(n,e)}return function(s,i,a){if((s=Pt(s))===null)return{nullValue:"NULL_VALUE"};if(typeof s=="number")return Ea(i.serializer,s);if(typeof s=="boolean")return{booleanValue:s};if(typeof s=="string")return{stringValue:s};if(s instanceof Date){let u=Ae.fromDate(s);return{timestampValue:bo(i.serializer,u)}}if(s instanceof Ae){let u=new Ae(s.seconds,1e3*Math.floor(s.nanoseconds/1e3));return{timestampValue:bo(i.serializer,u)}}if(Hp(s)){let u=Ae.fromInstant(s),c=new Ae(u.seconds,1e3*Math.floor(u.nanoseconds/1e3));return{timestampValue:bo(i.serializer,c)}}if(s instanceof pn)return{geoPointValue:{latitude:s.latitude,longitude:s.longitude}};if(s instanceof Cn)return s.subtype===0?{bytesValue:vC(i.serializer,s._byteString)}:function(c,l){let f=l.toUint8Array(),C=new Uint8Array(f.length+1);return C[0]=l.subtype,C.set(f,1),{mapValue:{fields:{[Zs]:{bytesValue:vC(c,Ye.fromUint8Array(C))}}}}}(i.serializer,s);if(s instanceof rt){let u=i.databaseId,c=s.firestore._databaseId;if(!c.isEqual(u))throw i.createError(`Document reference is for database ${c.projectId}/${c.database} but should be for database ${u.projectId}/${u.database}`);return{referenceValue:Sp(s.firestore._databaseId||i.databaseId,s._key.path)}}if(s instanceof Dt)return function(c,l){let f=c instanceof Dt?c.toArray():c;return{mapValue:{fields:{[ga]:{stringValue:ma},[Mr]:{arrayValue:{values:f.map(A=>{if(typeof A!="number")throw l.createError("VectorValues must only contain numeric values.");return Fl(l.serializer,A)})}}}}}}(s,i);if(s instanceof li)return function(c){return{mapValue:{fields:{[fn]:{mapValue:{fields:{[Ys]:{stringValue:c.pattern},[Xs]:{stringValue:c.options}}}}}}}}(s);if(s instanceof oi)return function(c){return{mapValue:{fields:{[Gr]:{stringValue:c.value}}}}}(s);if(s instanceof ci)return function(c){return{mapValue:{fields:{[Cr]:Nr(c.value)}}}}(s);if(s instanceof ui)return function(c){return{mapValue:{fields:{[Dn]:{stringValue:c.stringValue}}}}}(s);if(s instanceof ai)return function(c){return{mapValue:{fields:{[dn]:{mapValue:{fields:{[xo]:Nr(c.seconds),[Oo]:Nr(c.increment)}}}}}}}(s);if(s instanceof es)return function(){return{mapValue:{fields:{[Ol]:{nullValue:"NULL_VALUE"}}}}}();if(s instanceof Zr)return function(){return{mapValue:{fields:{[Si]:{nullValue:"NULL_VALUE"}}}}}();if(Np(s))return s._toProto(i.serializer);throw i.createError(`Unsupported field value: ${da(s)}`)}(n,e)}function Gp(n,e){let t={};return $C(n)?e.path&&e.path.length>0&&e.fieldMask.push(e.path):Bs(n,(r,s)=>{let i=hi(s,e.childContextForField(r));i!=null&&(t[r]=i)}),{mapValue:{fields:t}}}function Hp(n){if(typeof n!="object"||n===null)return!1;if(typeof Temporal<"u"&&typeof Temporal.Instant=="function"&&n instanceof Temporal.Instant)return!0;let e=n;return e[Symbol.toStringTag]==="Temporal.Instant"&&typeof e.t=="bigint"}function Up(n){return!(typeof n!="object"||n===null||n instanceof Array||n instanceof Date||n instanceof Ae||n instanceof pn||n instanceof Cn||n instanceof rt||n instanceof Xr||n instanceof Dt||n instanceof es||n instanceof Zr||n instanceof ci||n instanceof ui||n instanceof li||n instanceof oi||n instanceof ai||Hp(n)||Np(n))}function qp(n,e,t){if(!Up(t)||!bi(t)){let r=da(t);throw r==="an object"?e.createError(n+" a custom object"):e.createError(n+" "+r)}}function Ni(n,e,t){if((e=Pt(e))instanceof Yr)return e._internalPath;if(typeof e=="string")return jp(n,e);throw Wo("Field path arguments must be of type string or ",n,!1,void 0,t)}var Oy=new RegExp("[~\\*/\\[\\]]");function jp(n,e,t){if(e.search(Oy)>=0)throw Wo(`Invalid field path (${e}). Paths must not contain '~', '*', '/', '[', or ']'`,n,!1,void 0,t);try{return new Yr(...e.split("."))._internalPath}catch{throw Wo(`Invalid field path (${e}). Paths must not be empty, begin with '.', end with '.', or contain '..'`,n,!1,void 0,t)}}function Wo(n,e,t,r,s){let i=r&&!r.isEmpty(),a=s!==void 0,u=`Function ${e}() called with invalid data`;t&&(u+=" (via `toFirestore()`)"),u+=". ";let c="";return(i||a)&&(c+=" (found",i&&(c+=` in field ${r}`),a&&(c+=` in document ${s}`),c+=")"),new K(k.INVALID_ARGUMENT,u+n+c)}function Py(n,e){return n.some(t=>t.isEqual(e))}function Fy(n){return typeof n._readUserData=="function"}var Xe=class n{constructor(e){this.optionDefinitions=e}_getKnownOptions(e,t){let r=_t.empty();for(let s in this.optionDefinitions)if(this.optionDefinitions.hasOwnProperty(s)){let i=this.optionDefinitions[s];if(s in e){let a=e[s],u;i.nestedOptions&&bi(a)?u={mapValue:{fields:new n(i.nestedOptions).getOptionsProto(t,a)}}:a&&(u=hi(a,t)??void 0),u&&r.set(ct.fromServerFormat(i.serverName),u)}}return r}getOptionsProto(e,t,r){let s=this._getKnownOptions(t,e);if(r){let i=new Map(QC(r,(a,u)=>[ct.fromServerFormat(u),a!==void 0?hi(a,e):null]));s.setAll(i)}return s.value.mapValue.fields??{}}};function Ly(n){return typeof n=="object"&&n!==null&&!!("nullValue"in n&&(n.nullValue===null||n.nullValue==="NULL_VALUE")||"booleanValue"in n&&(n.booleanValue===null||typeof n.booleanValue=="boolean")||"integerValue"in n&&(n.integerValue===null||typeof n.integerValue=="number"||typeof n.integerValue=="string")||"doubleValue"in n&&(n.doubleValue===null||typeof n.doubleValue=="number")||"timestampValue"in n&&(n.timestampValue===null||function(t){return typeof t=="object"&&t!==null&&"seconds"in t&&(t.seconds===null||typeof t.seconds=="number"||typeof t.seconds=="string")&&"nanos"in t&&(t.nanos===null||typeof t.nanos=="number")}(n.timestampValue))||"stringValue"in n&&(n.stringValue===null||typeof n.stringValue=="string")||"bytesValue"in n&&(n.bytesValue===null||n.bytesValue instanceof Uint8Array)||"referenceValue"in n&&(n.referenceValue===null||typeof n.referenceValue=="string")||"geoPointValue"in n&&(n.geoPointValue===null||function(t){return typeof t=="object"&&t!==null&&"latitude"in t&&(t.latitude===null||typeof t.latitude=="number")&&"longitude"in t&&(t.longitude===null||typeof t.longitude=="number")}(n.geoPointValue))||"arrayValue"in n&&(n.arrayValue===null||function(t){return typeof t=="object"&&t!==null&&!(!("values"in t)||t.values!==null&&!Array.isArray(t.values))}(n.arrayValue))||"mapValue"in n&&(n.mapValue===null||function(t){return typeof t=="object"&&t!==null&&!(!("fields"in t)||t.fields!==null&&!bi(t.fields))}(n.mapValue))||"fieldReferenceValue"in n&&(n.fieldReferenceValue===null||typeof n.fieldReferenceValue=="string")||"functionValue"in n&&(n.functionValue===null||function(t){return typeof t=="object"&&t!==null&&!(!("name"in t)||t.name!==null&&typeof t.name!="string"||!("args"in t)||t.args!==null&&!Array.isArray(t.args))}(n.functionValue))||"pipelineValue"in n&&(n.pipelineValue===null||function(t){return typeof t=="object"&&t!==null&&!(!("stages"in t)||t.stages!==null&&!Array.isArray(t.stages))}(n.pipelineValue)))}function Gl(){return new kc("serverTimestamp")}function Jp(n){return new Dt(n)}function U(n){let e;return n instanceof Ht?n:(e=bi(n)?My(n):n instanceof Array?Gy(n):Kp(n,void 0),e)}function Wu(n){if(n instanceof Ht)return n;if(n instanceof Dt)return fi(n);if(Array.isArray(n))return fi(Jp(n));throw new Error("Unsupported value: "+typeof n)}function ya(n){return nc(n)?Vy(n):U(n)}var Ht=class{constructor(){this._protoValueType="ProtoValue"}add(e){return new O("add",[this,U(e)],"add")}asBoolean(){if(this instanceof yn)return this;if(this instanceof ns)return new Xo(this);if(this instanceof lr)return new Hc(this);if(this instanceof O)return new Yo(this);throw new K("invalid-argument",`Conversion of type ${typeof this} to BooleanExpression not supported.`)}subtract(e){return new O("subtract",[this,U(e)],"subtract")}multiply(e){return new O("multiply",[this,U(e)],"multiply")}divide(e){return new O("divide",[this,U(e)],"divide")}mod(e){return new O("mod",[this,U(e)],"mod")}equal(e){return new O("equal",[this,U(e)],"equal").asBoolean()}notEqual(e){return new O("not_equal",[this,U(e)],"notEqual").asBoolean()}lessThan(e){return new O("less_than",[this,U(e)],"lessThan").asBoolean()}lessThanOrEqual(e){return new O("less_than_or_equal",[this,U(e)],"lessThanOrEqual").asBoolean()}greaterThan(e){return new O("greater_than",[this,U(e)],"greaterThan").asBoolean()}greaterThanOrEqual(e){return new O("greater_than_or_equal",[this,U(e)],"greaterThanOrEqual").asBoolean()}arrayConcat(e,...t){let r=[e,...t].map(s=>U(s));return new O("array_concat",[this,...r],"arrayConcat")}arrayContains(e){return new O("array_contains",[this,U(e)],"arrayContains").asBoolean()}arrayContainsAll(e){let t=Array.isArray(e)?new zn(e.map(U),"arrayContainsAll"):e;return new O("array_contains_all",[this,t],"arrayContainsAll").asBoolean()}arrayContainsAny(e){let t=Array.isArray(e)?new zn(e.map(U),"arrayContainsAny"):e;return new O("array_contains_any",[this,t],"arrayContainsAny").asBoolean()}arrayReverse(){return new O("array_reverse",[this])}arrayLength(){return new O("array_length",[this],"arrayLength")}equalAny(e){let t=Array.isArray(e)?new zn(e.map(U),"equalAny"):e;return new O("equal_any",[this,t],"equalAny").asBoolean()}notEqualAny(e){let t=Array.isArray(e)?new zn(e.map(U),"notEqualAny"):e;return new O("not_equal_any",[this,t],"notEqualAny").asBoolean()}exists(){return new O("exists",[this],"exists").asBoolean()}charLength(){return new O("char_length",[this],"charLength")}like(e){return new O("like",[this,U(e)],"like").asBoolean()}regexContains(e){return new O("regex_contains",[this,U(e)],"regexContains").asBoolean()}regexFind(e){return new O("regex_find",[this,U(e)],"regexFind")}regexFindAll(e){return new O("regex_find_all",[this,U(e)],"regexFindAll")}regexMatch(e){return new O("regex_match",[this,U(e)],"regexMatch").asBoolean()}stringContains(e){return new O("string_contains",[this,U(e)],"stringContains").asBoolean()}startsWith(e){return new O("starts_with",[this,U(e)],"startsWith").asBoolean()}endsWith(e){return new O("ends_with",[this,U(e)],"endsWith").asBoolean()}toLower(){return new O("to_lower",[this],"toLower")}toUpper(){return new O("to_upper",[this],"toUpper")}trim(e){let t=[this];return e&&t.push(U(e)),new O("trim",t,"trim")}ltrim(e){let t=[this];return e&&t.push(U(e)),new O("ltrim",t,"ltrim")}rtrim(e){let t=[this];return e&&t.push(U(e)),new O("rtrim",t,"rtrim")}type(){return new O("type",[this])}isType(e){return new O("is_type",[this,fi(e)],"isType").asBoolean()}stringConcat(e,...t){let r=[e,...t].map(U);return new O("string_concat",[this,...r],"stringConcat")}stringIndexOf(e){return new O("string_index_of",[this,U(e)],"stringIndexOf")}stringRepeat(e){return new O("string_repeat",[this,U(e)],"stringRepeat")}stringReplaceAll(e,t){return new O("string_replace_all",[this,U(e),U(t)],"stringReplaceAll")}stringReplaceOne(e,t){return new O("string_replace_one",[this,U(e),U(t)],"stringReplaceOne")}concat(e,...t){let r=[e,...t].map(U);return new O("concat",[this,...r],"concat")}reverse(){return new O("reverse",[this],"reverse")}arrayFilter(e,t){return new O("array_filter",[this,U(e),t],"arrayFilter")}arrayTransform(e,t){return new O("array_transform",[this,U(e),t],"arrayTransform")}arrayTransformWithIndex(e,t,r){return new O("array_transform",[this,U(e),U(t),r],"arrayTransformWithIndex")}arraySlice(e,t){let r=[this,U(e)];return t!==void 0&&r.push(U(t)),new O("array_slice",r,"arraySlice")}arrayFirst(){return new O("array_first",[this],"arrayFirst")}arrayFirstN(e){return new O("array_first_n",[this,U(e)],"arrayFirstN")}arrayLast(){return new O("array_last",[this],"arrayLast")}arrayLastN(e){return new O("array_last_n",[this,U(e)],"arrayLastN")}arrayMaximum(){return new O("maximum",[this],"arrayMaximum")}arrayMaximumN(e){return new O("maximum_n",[this,U(e)],"arrayMaximumN")}arrayMinimum(){return new O("minimum",[this],"arrayMinimum")}arrayMinimumN(e){return new O("minimum_n",[this,U(e)],"arrayMinimumN")}arrayIndexOf(e){return new O("array_index_of",[this,U(e),U("first")],"arrayIndexOf")}arrayLastIndexOf(e){return new O("array_index_of",[this,U(e),U("last")],"arrayLastIndexOf")}arrayIndexOfAll(e){return new O("array_index_of_all",[this,U(e)],"arrayIndexOfAll")}byteLength(){return new O("byte_length",[this],"byteLength")}ceil(){return new O("ceil",[this])}floor(){return new O("floor",[this])}abs(){return new O("abs",[this])}exp(){return new O("exp",[this])}mapGet(e){return new O("map_get",[this,fi(e)],"mapGet")}mapSet(e,t,...r){let s=[this,U(e),U(t),...r.map(U)];return new O("map_set",s,"mapSet")}mapKeys(){return new O("map_keys",[this],"mapKeys")}mapValues(){return new O("map_values",[this],"mapValues")}mapEntries(){return new O("map_entries",[this],"mapEntries")}getField(e){return new O("get_field",[this,U(e)],"get_field")}count(){return Ct._create("count",[this],"count")}sum(){return Ct._create("sum",[this],"sum")}average(){return Ct._create("average",[this],"average")}minimum(){return Ct._create("minimum",[this],"minimum")}maximum(){return Ct._create("maximum",[this],"maximum")}first(){return Ct._create("first",[this],"first")}last(){return Ct._create("last",[this],"last")}arrayAgg(){return Ct._create("array_agg",[this],"arrayAgg")}arrayAggDistinct(){return Ct._create("array_agg_distinct",[this],"arrayAggDistinct")}countDistinct(){return Ct._create("count_distinct",[this],"countDistinct")}logicalMaximum(e,...t){let r=[e,...t];return new O("maximum",[this,...r.map(U)],"logicalMaximum")}logicalMinimum(e,...t){let r=[e,...t];return new O("minimum",[this,...r.map(U)],"minimum")}vectorLength(){return new O("vector_length",[this],"vectorLength")}cosineDistance(e){return new O("cosine_distance",[this,Wu(e)],"cosineDistance")}dotProduct(e){return new O("dot_product",[this,Wu(e)],"dotProduct")}euclideanDistance(e){return new O("euclidean_distance",[this,Wu(e)],"euclideanDistance")}unixMicrosToTimestamp(){return new O("unix_micros_to_timestamp",[this],"unixMicrosToTimestamp")}timestampToUnixMicros(){return new O("timestamp_to_unix_micros",[this],"timestampToUnixMicros")}unixMillisToTimestamp(){return new O("unix_millis_to_timestamp",[this],"unixMillisToTimestamp")}timestampToUnixMillis(){return new O("timestamp_to_unix_millis",[this],"timestampToUnixMillis")}unixSecondsToTimestamp(){return new O("unix_seconds_to_timestamp",[this],"unixSecondsToTimestamp")}timestampToUnixSeconds(){return new O("timestamp_to_unix_seconds",[this],"timestampToUnixSeconds")}timestampAdd(e,t){return new O("timestamp_add",[this,U(e),U(t)],"timestampAdd")}timestampSubtract(e,t){return new O("timestamp_subtract",[this,U(e),U(t)],"timestampSubtract")}timestampDiff(e,t){return new O("timestamp_diff",[this,ya(e),U(t)],"timestampDiff")}timestampExtract(e,t){let r=[this,U(e)];return t&&r.push(U(t)),new O("timestamp_extract",r,"timestampExtract")}documentId(){return new O("document_id",[this],"documentId")}parent(){return new O("parent",[this],"parent")}substring(e,t){let r=U(e);return new O("substring",t===void 0?[this,r]:[this,r,U(t)],"substring")}arrayGet(e){return new O("array_get",[this,U(e)],"arrayGet")}isError(){return new O("is_error",[this],"isError").asBoolean()}ifError(e){let t=new O("if_error",[this,U(e)],"ifError");return e instanceof yn?t.asBoolean():t}isAbsent(){return new O("is_absent",[this],"isAbsent").asBoolean()}mapRemove(e){return new O("map_remove",[this,U(e)],"mapRemove")}mapMerge(e,...t){let r=U(e),s=t.map(U);return new O("map_merge",[this,r,...s],"mapMerge")}pow(e){return new O("pow",[this,U(e)])}trunc(e){return e===void 0?new O("trunc",[this]):new O("trunc",[this,U(e)],"trunc")}round(e){return e===void 0?new O("round",[this]):new O("round",[this,U(e)],"round")}collectionId(){return new O("collection_id",[this])}length(){return new O("length",[this])}ln(){return new O("ln",[this])}sqrt(){return new O("sqrt",[this])}stringReverse(){return new O("string_reverse",[this])}ifAbsent(e){return new O("if_absent",[this,U(e)],"ifAbsent")}ifNull(e){return new O("if_null",[this,U(e)],"ifNull")}coalesce(e,...t){return new O("coalesce",[this,U(e),...t.map(U)],"coalesce")}join(e){return new O("join",[this,U(e)],"join")}log10(){return new O("log10",[this])}arraySum(){return new O("sum",[this])}split(e){return new O("split",[this,U(e)])}timestampTruncate(e,t){let r=[this,U(e)];return t&&r.push(U(t)),new O("timestamp_trunc",r)}ascending(){return Hy(this)}descending(){return Uy(this)}as(e){return new Gc(this,e,"as")}},Ct=class n{constructor(e,t){this.name=e,this.params=t,this.exprType="AggregateFunction",this._protoValueType="ProtoValue"}static _create(e,t,r){let s=new n(e,t);return s._methodName=r,s}as(e){return new Mc(this,e,"as")}over(e){return new Uc(this.name,this.params,new ea(e),"over")}_toProto(e){return{functionValue:{name:this.name,args:this.params.map(t=>t._toProto(e))}}}_readUserData(e){e=this._methodName?e.contextWith({methodName:this._methodName}):e,this.params.forEach(t=>t._readUserData(e))}},Mc=class{constructor(e,t,r){this.aggregate=e,this.alias=t,this._methodName=r}_readUserData(e){this.aggregate._readUserData(e)}},Gc=class{constructor(e,t,r){this.expr=e,this.alias=t,this._methodName=r,this.exprType="AliasedExpression",this.selectable=!0}_readUserData(e){this.expr._readUserData(e)}},zn=class extends Ht{constructor(e,t){super(),this.di=e,this._methodName=t,this.expressionType="ListOfExpressions"}_toProto(e){return{arrayValue:{values:this.di.map(t=>t._toProto(e))}}}_readUserData(e){this.di.forEach(t=>t._readUserData(e))}},lr=class extends Ht{constructor(e,t){super(),this.fieldPath=e,this._methodName=t,this.expressionType="Field",this.selectable=!0}get _fieldPath(){return this.fieldPath}get fieldName(){return this.fieldPath.canonicalString()}get alias(){return this.fieldName}get expr(){return this}geoDistance(e){return new O("geo_distance",[this,U(e)],"geoDistance")}_toProto(e){return{fieldReferenceValue:this.fieldPath.canonicalString()}}_readUserData(e){}};function Vy(n){return ky(n,"field")}function ky(n,e){return new lr(typeof n=="string"?Vr===n?xp()._internalPath:Ni("field",n):n._internalPath,e)}var ns=class n extends Ht{constructor(e,t){super(),this.value=e,this._methodName=t,this.expressionType="Constant"}static _fromProto(e){let t=new n(e,void 0);return t._protoValue=e,t}_toProto(e){return X(this._protoValue!==void 0,237),this._protoValue}_getValue(){return this._protoValue}_readUserData(e){e=this._methodName?e.contextWith({methodName:this._methodName}):e,Ly(this._protoValue)||(this._protoValue=hi(this.value,e))}};function fi(n,e){return Kp(n,"constant")}function Kp(n,e){let t=new ns(n,e);return typeof n=="boolean"?new Xo(t):t}var O=class extends Ht{constructor(e,t,r,s){super(),this.name=e,this.params=t,this.expressionType="Function",this._optionsProto=void 0,r!==void 0&&(this._methodName=r),s!==void 0&&(this._options=s)}get _optionsUtil(){return new Xe({})}_toProto(e){let t={functionValue:{name:this.name,args:this.params.map(r=>r._toProto(e))}};return this._optionsProto&&(t.functionValue.options=this._optionsProto),t}_readUserData(e){e=this._methodName?e.contextWith({methodName:this._methodName}):e,this.params.forEach(t=>t._readUserData(e)),this._options&&(this._optionsProto=this._optionsUtil.getOptionsProto(e,this._options))}},yn=class n extends Ht{get _methodName(){return this._expr._methodName}countIf(){return Ct._create("count_if",[this],"countIf")}not(){return new O("not",[this],"not").asBoolean()}conditional(e,t){return new O("conditional",[this,e,t],"conditional")}ifError(e){let t=U(e),r=new O("if_error",[this,t],"ifError");return t instanceof n?r.asBoolean():r}_toProto(e){return this._expr._toProto(e)}_readUserData(e){this._expr._readUserData(e)}},Yo=class extends yn{constructor(e){super(),this._expr=e,this.expressionType="Function"}},Xo=class extends yn{constructor(e){super(),this._expr=e,this.expressionType="Constant"}_getValue(){return this._expr._getValue()}},Hc=class extends yn{constructor(e){super(),this._expr=e,this.expressionType="Field"}};function My(n,e){let t=[];for(let r in n)if(Object.prototype.hasOwnProperty.call(n,r)){let s=n[r];t.push(fi(r)),t.push(U(s))}return new O("map",t,"map")}function Gy(n){return function(t,r){return new O("array",t.map(s=>U(s)),r)}(n,"array")}function Hy(n){return new Zo(ya(n),"ascending","ascending")}function Uy(n){return new Zo(ya(n),"descending","descending")}var Zo=class{constructor(e,t,r){this.expr=e,this.direction=t,this._methodName=r,this._protoValueType="ProtoValue"}_toProto(e){return{mapValue:{fields:{direction:Mo(this.direction),expression:this.expr._toProto(e)}}}}_readUserData(e){this.expr._readUserData(e)}};function _o(n){return n instanceof Ht}var ea=class{constructor(e){this._protoValueType="ProtoValue";let t=e.sort;this.partition=(e.partition??[]).map(ya),this.sort=t===void 0?[]:Array.isArray(t)?t:[t],this.documents=e.documents,this.range=e.range}_toProto(e){let t={};return this.partition.length>0&&(t.partition={arrayValue:{values:this.partition.map(r=>r._toProto(e))}}),this.sort.length>0&&(t.sort={arrayValue:{values:this.sort.map(r=>r._toProto(e))}}),this.documents!==void 0&&(t.documents=this.frameToProto(e,this.documents)),this.range!==void 0&&(t.range=this.frameToProto(e,this.range)),{mapValue:{fields:t}}}_readUserData(e){this.partition.forEach(t=>t._readUserData(e)),this.sort.forEach(t=>t._readUserData(e));for(let t of[this.documents,this.range]){if(t===void 0)continue;_o(t.preceding)&&t.preceding._readUserData(e),_o(t.following)&&t.following._readUserData(e);let r=t.unit;r!==void 0&&_o(r)&&r._readUserData(e)}}frameToProto(e,t){let r={};t.preceding!==void 0&&(r.preceding=this.frameBoundToProto(e,t.preceding,"preceding")),t.following!==void 0&&(r.following=this.frameBoundToProto(e,t.following,"following"));let s=t.unit;return s!==void 0&&(r.unit=nc(s)?Mo(s):s._toProto(e)),{mapValue:{fields:r}}}frameBoundToProto(e,t,r){if(typeof t=="number")return Ea(e,t);if(nc(t))return Mo(t);if(_o(t))return t._toProto(e);throw new K("invalid-argument",`Invalid window frame bound: '${r}'. Expected a number, 'current', 'unbounded', or an Expression.`)}},Uc=class n{constructor(e,t=[],r,s){this.name=e,this.params=t,this.window=r,this._methodName=s,this.exprType="WindowFunction",this._protoValueType="ProtoValue"}over(e){return new n(this.name,this.params,new ea(e),this._methodName??"over")}as(e){return new qc(this,e,"as")}_toProto(e){let t={functionValue:{name:this.name,args:this.params.map(r=>r._toProto(e))}};return this.window===void 0?t:{functionValue:{name:"over",args:[t,this.window._toProto(e)]}}}_readUserData(e){e=this._methodName?e.contextWith({methodName:this._methodName}):e,this.params.forEach(t=>t._readUserData(e)),this.window?._readUserData(e)}},qc=class{constructor(e,t,r){this.windowFunction=e,this.alias=t,this._methodName=r}_readUserData(e){this.windowFunction._readUserData(e)}};var st=class{constructor(e){this.optionsProto=void 0,{rawOptions:this.rawOptions,...this.knownOptions}=e}_readUserData(e){this.optionsProto=this._optionsUtil.getOptionsProto(e,this.knownOptions,this.rawOptions)}_toProto(e){return{name:this._name,options:this.optionsProto}}},ta=class extends st{get _name(){return"add_fields"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.fields=e}_toProto(e){return{...super._toProto(e),args:[ii(e,this.fields)]}}_readUserData(e){super._readUserData(e),wn(this.fields,e)}};var na=class extends st{get _name(){return"aggregate"}get _optionsUtil(){return new Xe({})}constructor(e,t,r){super(r),this.groups=e,this.accumulators=t}_toProto(e){return{...super._toProto(e),args:[ii(e,this.accumulators),ii(e,this.groups)]}}_readUserData(e){super._readUserData(e),wn(this.groups,e),wn(this.accumulators,e)}},ra=class extends st{get _name(){return"distinct"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.groups=e}_toProto(e){return{...super._toProto(e),args:[ii(e,this.groups)]}}_readUserData(e){super._readUserData(e),wn(this.groups,e)}},rs=class extends st{get _name(){return"collection"}get _optionsUtil(){return new Xe({forceIndex:{serverName:"force_index"}})}constructor(e,t){super(t),this.pi=qy(e)}_toProto(e){return{...super._toProto(e),args:[{referenceValue:this.pi}]}}_readUserData(e){super._readUserData(e)}},ss=class extends st{get _name(){return"collection_group"}get _optionsUtil(){return new Xe({forceIndex:{serverName:"force_index"}})}constructor(e,t){super(t),this.collectionId=e}_toProto(e){return{...super._toProto(e),args:[{referenceValue:""},{stringValue:this.collectionId}]}}_readUserData(e){super._readUserData(e)}};var di=class extends st{get _name(){return"database"}get _optionsUtil(){return new Xe({})}_toProto(e){return{...super._toProto(e)}}_readUserData(e){super._readUserData(e)}},Ci=class extends st{get _name(){return"documents"}get _optionsUtil(){return new Xe({})}constructor(e,t){if(super(t),!e||e.length===0)throw new K(k.INVALID_ARGUMENT,"Empty document paths are not allowed in DocumentsSource");let r=e.map(i=>i.startsWith("/")?i:"/"+i),s=new Set(r);if(s.size!==r.length)throw new K(k.INVALID_ARGUMENT,"Duplicate document paths are not allowed in DocumentsSource");this.gi=r,this.yi=s}_toProto(e){return{...super._toProto(e),args:this.gi.map(t=>({referenceValue:t}))}}_readUserData(e){super._readUserData(e)}};var pi=class extends st{get _name(){return"where"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.condition=e}_toProto(e){return{...super._toProto(e),args:[this.condition._toProto(e)]}}_readUserData(e){super._readUserData(e),wn(this.condition,e)}};var is=class extends st{get _name(){return"limit"}get _optionsUtil(){return new Xe({})}constructor(e,t){X(!isNaN(e)&&e!==1/0&&e!==-1/0,34860),super(t),this.limit=e}_toProto(e){return{...super._toProto(e),args:[Ea(e,this.limit)]}}},sa=class extends st{get _name(){return"offset"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.offset=e}_toProto(e){return{...super._toProto(e),args:[Ea(e,this.offset)]}}},jc=class extends st{get _name(){return"select"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.selections=e}_toProto(e){return{...super._toProto(e),args:[ii(e,this.selections)]}}_readUserData(e){super._readUserData(e),wn(this.selections,e)}},gi=class extends st{get _name(){return"sort"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.orderings=e}_toProto(e){return{...super._toProto(e),args:this.orderings.map(t=>t._toProto(e))}}_readUserData(e){super._readUserData(e),wn(this.orderings,e)}};var Jc=class n extends st{get _name(){return"replace_with"}get _optionsUtil(){return new Xe({})}constructor(e,t){super(t),this.map=e}_toProto(e){return{...super._toProto(e),args:[this.map._toProto(e),Mo(n.bi)]}}_readUserData(e){super._readUserData(e),wn(this.map,e)}};Jc.bi="full_replace";function qy(n){let e=typeof n=="string"?n:n.path;return e.startsWith("/")?e:"/"+e}function wn(n,e){return Fy(n)?n._readUserData(e):Array.isArray(n)?n.forEach(t=>t._readUserData(e)):n instanceof Map?n.forEach(t=>t._readUserData(e)):Object.values(n).forEach(t=>t._readUserData(e)),n}var $e=class{constructor(e,t,r){this.serializer=e,this.stages=t,this.listenOptions=r,this.isCorePipeline=!0}getPipelineCollection(){return wa(this)}getPipelineCollectionGroup(){return Hl(this)}getPipelineCollectionId(){return jy(this)}getPipelineDocuments(){return Kc(this)}getPipelineFlavor(){return function(t){let r="exact";return t.stages.forEach((s,i)=>{s._name!==ra.name&&s._name!==na.name||(r="keyless"),s._name===jc.name&&r==="exact"&&(r="augmented"),s._name===ta.name&&i<t.stages.length-1&&r==="exact"&&(r="augmented")}),r}(this)}getPipelineSourceType(){return gn(this)}};function gn(n){let e=n.stages[0];return e instanceof rs||e instanceof ss||e instanceof di||e instanceof Ci?e._name:"unknown"}function wa(n){if(gn(n)==="collection")return n.stages[0].pi}function Hl(n){if(gn(n)==="collection_group")return n.stages[0].collectionId}function jy(n){switch(gn(n)){case"collection":return Ie.fromString(wa(n)).lastSegment();case"collection_group":return Hl(n);default:return}}function Kc(n){if(gn(n)==="documents")return n.stages[0].gi}var T=class n{constructor(e,t){this.type=e,this.value=t}static Oi(){return new n("ERROR",void 0)}static Mi(){return new n("UNSET",void 0)}static Ni(){return new n("NULL",Hr)}static newValue(e){return Rt(e)?new n("NULL",Hr):function(r){return!!r&&"booleanValue"in r}(e)?new n("BOOLEAN",e):Vt(e)?new n("INT",e):kt(e)?new n("DOUBLE",e):function(r){return!!r&&"timestampValue"in r&&!!r.timestampValue}(e)?new n("TIMESTAMP",e):function(r){return!!r&&"stringValue"in r}(e)?new n("STRING",e):function(r){return!!r&&"bytesValue"in r}(e)?new n("BYTES",e):e.referenceValue?new n("REFERENCE",e):e.geoPointValue?new n("GEO_POINT",e):qr(e)?new n("ARRAY",e):sc(e)?new n("VECTOR",e):$n(e)?new n("MAP",e):new n("ERROR",void 0)}Bi(){return this.type==="ERROR"||this.type==="UNSET"}Li(){return this.type==="NULL"}};function Qs(n){if(!n.Bi())return n.value}function zp(n){return n instanceof yn?n._expr:n}function Z(n){if((n=zp(n))instanceof lr)return new zc(n);if(n instanceof ns)return new Qc(n);if(n instanceof zn)return new $c(n);if(n instanceof O){if(n.name==="add")return new Wc(n);if(n.name==="subtract")return new Yc(n);if(n.name==="multiply")return new Xc(n);if(n.name==="divide")return new Zc(n);if(n.name==="mod")return new eB(n);if(n.name==="and")return new tB(n);if(n.name==="equal")return new dB(n);if(n.name==="not_equal")return new CB(n);if(n.name==="less_than")return new pB(n);if(n.name==="less_than_or_equal")return new gB(n);if(n.name==="greater_than")return new mB(n);if(n.name==="greater_than_or_equal")return new EB(n);if(n.name==="array_concat")return new _B(n);if(n.name==="array_reverse")return new DB(n);if(n.name==="array_contains")return new yB(n);if(n.name==="array_contains_all")return new wB(n);if(n.name==="array_contains_any")return new IB(n);if(n.name==="array_length")return new TB(n);if(n.name==="array_element")return new bB(n);if(n.name==="equal_any")return new ia(n);if(n.name==="not_equal_any")return new sB(n);if(n.name==="is_nan")return new iB(n);if(n.name==="is_not_nan")return new oB(n);if(n.name==="is_null")return new aB(n);if(n.name==="is_not_null")return new uB(n);if(n.name==="is_error")return new cB(n);if(n.name==="exists")return new BB(n);if(n.name==="not")return new os(n);if(n.name==="or")return new nB(n);if(n.name==="xor")return new rB(n);if(n.name==="conditional")return new lB(n);if(n.name==="maximum")return new hB(n);if(n.name==="minimum")return new fB(n);if(n.name==="reverse")return new AB(n);if(n.name==="replace_first")return new vB(n);if(n.name==="replace_all")return new SB(n);if(n.name==="char_length")return new RB(n);if(n.name==="byte_length")return new NB(n);if(n.name==="like")return new xB(n);if(n.name==="regex_contains")return new OB(n);if(n.name==="regex_match")return new PB(n);if(n.name==="string_contains")return new FB(n);if(n.name==="starts_with")return new LB(n);if(n.name==="ends_with")return new VB(n);if(n.name==="to_lower")return new kB(n);if(n.name==="to_upper")return new MB(n);if(n.name==="trim")return new GB(n);if(n.name==="string_concat")return new HB(n);if(n.name==="map_get")return new UB(n);if(n.name==="cosine_distance")return new qB(n);if(n.name==="dot_product")return new jB(n);if(n.name==="euclidean_distance")return new JB(n);if(n.name==="vector_length")return new KB(n);if(n.name==="unix_micros_to_timestamp")return new zB(n);if(n.name==="timestamp_to_unix_micros")return new WB(n);if(n.name==="unix_millis_to_timestamp")return new QB(n);if(n.name==="timestamp_to_unix_millis")return new YB(n);if(n.name==="unix_seconds_to_timestamp")return new $B(n);if(n.name==="timestamp_to_unix_seconds")return new XB(n);if(n.name==="timestamp_add")return new ZB(n);if(n.name==="timestamp_subtract")return new el(n)}throw new Error(`Unknown Expr : ${n}`)}var zc=class{constructor(e){this.expr=e}evaluate(e,t){if(this.expr.fieldName===Vr)return T.newValue({referenceValue:ko(e.serializer,t.key)});if(this.expr.fieldName==="__update_time__")return T.newValue({timestampValue:Ao(e.serializer,t.version)});if(this.expr.fieldName==="__create_time__")return T.newValue({timestampValue:Ao(e.serializer,t.createTime)});let r=t.data.field(this.expr._fieldPath);return r?Ca(r)?T.newValue(function(i,a){if(i.serverTimestampBehavior==="estimate")return{timestampValue:Ao(i.serializer,we.fromTimestamp(Ws(a)))};if(i.serverTimestampBehavior==="previous"){let u=pa(a);if(u)return u}return{nullValue:"NULL_VALUE"}}(e,r)):T.newValue(r):T.Mi()}},Qc=class{constructor(e){this.expr=e}evaluate(e,t){return T.newValue(this.expr._getValue())}},$c=class{constructor(e){this.expr=e}evaluate(e,t){let r=this.expr.di.map(s=>Z(s).evaluate(e,t));return r.some(s=>s.Bi())?T.Oi():T.newValue({arrayValue:{values:r.map(s=>s.value)}})}};function Ke(n){return kt(n)?Number(n.doubleValue):Number(n.integerValue)}function Ut(n){return BigInt(n.integerValue)}var Jy=BigInt("0x7fffffffffffffff"),Ky=-BigInt("0x8000000000000000"),hr=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length>=2,24778);let r=Z(this.expr.params[0]).evaluate(e,t),s=Z(this.expr.params[1]).evaluate(e,t),i=this.$i(r,s);for(let a of this.expr.params.slice(2)){let u=Z(a).evaluate(e,t);i=this.$i(i,u)}return i}$i(e,t){if(e.Bi()||t.Bi())return T.Oi();if(e.Li()||t.Li())return T.Ni();let r=e.value,s=t.value;if(!kt(r)&&!Vt(r)||!kt(s)&&!Vt(s))return T.Oi();if(kt(r)||kt(s)){let i=this.Ui(r,s);return i?T.newValue(i):T.Oi()}if(Vt(r)&&Vt(s)){let i=this.ki(r,s);return i===void 0?T.Oi():typeof i=="number"?T.newValue({doubleValue:i}):i<Ky||i>Jy?T.Oi():T.newValue({integerValue:`${i}`})}return T.Oi()}};function tn(n,e){return Ve(n)!==Ve(e)?"TYPE_MISMATCH":We(n)||We(e)?"NOT_EQ":Rt(n)&&Rt(e)?"EQ":Rt(n)||Rt(e)?"NULL":qr(n)&&qr(e)?function(r,s){if(r.values?.length!==s.values?.length)return"NOT_EQ";let i=!1;for(let a=0;a<(r.values?.length??0);a++){let u=r.values[a],c=s.values[a];switch(tn(u,c)){case"EQ":break;case"NOT_EQ":case"TYPE_MISMATCH":return"NOT_EQ";case"NULL":i=!0;break;default:ee(44609,{Qi:u,qi:c})}}return i?"NULL":"EQ"}(n.arrayValue,e.arrayValue):sc(n)&&sc(e)||$n(n)&&$n(e)?function(r,s){let i=r.fields||{},a=s.fields||{};if(tr(i)!==tr(a))return"NOT_EQ";let u=!1;for(let c in i)if(i.hasOwnProperty(c)){if(a[c]===void 0)return"NOT_EQ";switch(tn(i[c],a[c])){case"NOT_EQ":case"TYPE_MISMATCH":return"NOT_EQ";case"NULL":u=!0}}return u?"NULL":"EQ"}(n.mapValue,e.mapValue):function(r,s){return yt(r,s,{be:!1,ye:!0,we:!0})}(n,e)?"EQ":"NOT_EQ"}var Wc=class extends hr{ki(e,t){return Ut(e)+Ut(t)}Ui(e,t){return{doubleValue:Ke(e)+Ke(t)}}},Yc=class extends hr{constructor(e){super(e),this.expr=e}ki(e,t){return Ut(e)-Ut(t)}Ui(e,t){return{doubleValue:Ke(e)-Ke(t)}}},Xc=class extends hr{constructor(e){super(e),this.expr=e}ki(e,t){return Ut(e)*Ut(t)}Ui(e,t){return{doubleValue:Ke(e)*Ke(t)}}},Zc=class extends hr{constructor(e){super(e),this.expr=e}ki(e,t){let r=Ut(t);if(r!==BigInt(0))return Ut(e)/r}Ui(e,t){let r=Ke(t);return r===0?{doubleValue:kr(r)?Number.NEGATIVE_INFINITY:Number.POSITIVE_INFINITY}:{doubleValue:Ke(e)/r}}},eB=class extends hr{constructor(e){super(e),this.expr=e}ki(e,t){let r=Ut(t);if(r!==BigInt(0))return Ut(e)%r}Ui(e,t){let r=Ke(t);if(r!==0)return{doubleValue:Ke(e)%r}}},tB=class{constructor(e){this.expr=e}evaluate(e,t){let r=!1,s=!1;for(let i of this.expr.params){let a=Z(i).evaluate(e,t);switch(a.type){case"BOOLEAN":if(!a.value?.booleanValue)return T.newValue(Ue);break;case"NULL":s=!0;break;default:r=!0}}return r?T.Oi():s?T.Ni():T.newValue(Bt)}},os=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,9634);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"BOOLEAN":return T.newValue({booleanValue:!r.value?.booleanValue});case"NULL":return T.Ni();default:return T.Oi()}}},nB=class{constructor(e){this.expr=e}evaluate(e,t){let r=!1,s=!1;for(let i of this.expr.params){let a=Z(i).evaluate(e,t);switch(a.type){case"BOOLEAN":if(a.value?.booleanValue)return T.newValue(Bt);break;case"NULL":s=!0;break;default:r=!0}}return r?T.Oi():s?T.Ni():T.newValue(Ue)}},rB=class n{constructor(e){this.expr=e}evaluate(e,t){let r=!1,s=!1;for(let i of this.expr.params){let a=Z(i).evaluate(e,t);switch(a.type){case"BOOLEAN":r=n.xor(r,!!a.value?.booleanValue);break;case"NULL":s=!0;break;default:return T.Oi()}}return s?T.Ni():T.newValue({booleanValue:r})}static xor(e,t){return(e||t)&&!(e&&t)}},ia=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,55094);let r=!1,s=Z(this.expr.params[0]).evaluate(e,t);switch(s.type){case"NULL":r=!0;break;case"ERROR":case"UNSET":return T.Oi()}let i=Z(this.expr.params[1]).evaluate(e,t);switch(i.type){case"ARRAY":break;case"NULL":r=!0;break;default:return T.Oi()}if(r)return T.Ni();for(let a of i.value?.arrayValue?.values??[])switch(Rt(s.value)&&Rt(a)?"EQ":tn(s.value,a)){case"EQ":return T.newValue(Bt);case"NOT_EQ":case"TYPE_MISMATCH":break;case"NULL":r=!0;break;default:ee(44608,{value:s.value,candidate:a})}return r?T.Ni():T.newValue(Ue)}},sB=class{constructor(e){this.expr=e}evaluate(e,t){return new os(new O("not",[new O("equal_any",this.expr.params)])).evaluate(e,t)}},iB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,23322);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"INT":return T.newValue(Ue);case"DOUBLE":return T.newValue({booleanValue:isNaN(Ke(r.value))});case"NULL":return T.Ni();default:return T.Oi()}}},oB=class{constructor(e){this.expr=e}evaluate(e,t){return X(this.expr.params.length===1,50406),new os(new O("not",[new O("is_nan",this.expr.params)])).evaluate(e,t)}},aB=class{constructor(e){this.expr=e}evaluate(e,t){switch(X(this.expr.params.length===1,23123),Z(this.expr.params[0]).evaluate(e,t).type){case"NULL":return T.newValue(Bt);case"UNSET":case"ERROR":return T.Oi();default:return T.newValue(Ue)}}},uB=class{constructor(e){this.expr=e}evaluate(e,t){return X(this.expr.params.length===1,23167),new os(new O("not",[new O("is_null",this.expr.params)])).evaluate(e,t)}},cB=class{constructor(e){this.expr=e}evaluate(e,t){return X(this.expr.params.length===1,5228),Z(this.expr.params[0]).evaluate(e,t).type==="ERROR"?T.newValue(Bt):T.newValue(Ue)}},BB=class{constructor(e){this.expr=e}evaluate(e,t){switch(X(this.expr.params.length===1,6877),Z(this.expr.params[0]).evaluate(e,t).type){case"ERROR":return T.Oi();case"UNSET":return T.newValue(Ue);default:return T.newValue(Bt)}}},lB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===3,11706);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"BOOLEAN":return r.value?.booleanValue?Z(this.expr.params[1]).evaluate(e,t):Z(this.expr.params[2]).evaluate(e,t);case"NULL":return Z(this.expr.params[2]).evaluate(e,t);default:return T.Oi()}}},hB=class{constructor(e){this.expr=e}evaluate(e,t){let r=this.expr.params.map(i=>Z(i).evaluate(e,t)),s;for(let i of r)switch(i.type){case"ERROR":case"UNSET":case"NULL":continue;default:s=s===void 0||lt(i.value,s.value)>0?i:s}return s===void 0?T.Ni():s}},fB=class{constructor(e){this.expr=e}evaluate(e,t){let r=this.expr.params.map(i=>Z(i).evaluate(e,t)),s;for(let i of r)switch(i.type){case"ERROR":case"UNSET":case"NULL":continue;default:s=s===void 0||lt(i.value,s.value)<0?i:s}return s===void 0?T.Ni():s}},In=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,31033,`${this.expr.name}() function should have exactly 2 params`);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"ERROR":case"UNSET":return T.Oi()}let s=Z(this.expr.params[1]).evaluate(e,t);switch(s.type){case"ERROR":case"UNSET":return T.Oi()}return this.Ki(r,s)}},dB=class extends In{constructor(e){super(e),this.expr=e}Ki(e,t){if(e.Li()&&t.Li())return T.newValue(Bt);if(e.Li()||t.Li()||We(e.value)||We(t.value)||Ve(e.value)!==Ve(t.value))return T.newValue(Ue);switch(tn(e.value,t.value)){case"EQ":return T.newValue(Bt);case"NOT_EQ":return T.newValue(Ue);case"NULL":return T.Ni();default:ee(44615,{left:e,right:t})}}},CB=class extends In{constructor(e){super(e),this.expr=e}Ki(e,t){switch(tn(e.value,t.value)){case"EQ":return T.newValue(Ue);case"NOT_EQ":case"TYPE_MISMATCH":return T.newValue(Bt);case"NULL":return T.Ni();default:ee(44614,{left:e,right:t})}}},pB=class extends In{constructor(e){super(e),this.expr=e}Ki(e,t){return Ve(e.value)!==Ve(t.value)||We(e.value)||We(t.value)?T.newValue(Ue):T.newValue({booleanValue:lt(e.value,t.value)<0})}},gB=class extends In{constructor(e){super(e),this.expr=e}Ki(e,t){return Ve(e.value)!==Ve(t.value)||We(e.value)||We(t.value)?T.newValue(Ue):tn(e.value,t.value)==="EQ"?T.newValue(Bt):T.newValue({booleanValue:lt(e.value,t.value)<0})}},mB=class extends In{constructor(e){super(e),this.expr=e}Ki(e,t){return Ve(e.value)!==Ve(t.value)||We(e.value)||We(t.value)?T.newValue(Ue):T.newValue({booleanValue:lt(e.value,t.value)>0})}},EB=class extends In{constructor(e){super(e),this.expr=e}Ki(e,t){return Ve(e.value)!==Ve(t.value)||We(e.value)||We(t.value)?T.newValue(Ue):tn(e.value,t.value)==="EQ"?T.newValue(Bt):T.newValue({booleanValue:lt(e.value,t.value)>0})}},_B=class{constructor(e){this.expr=e}evaluate(e,t){throw new Error("Unimplemented")}},DB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,216);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"NULL":return T.Ni();case"ARRAY":{let s=r.value.arrayValue?.values??[];return T.newValue({arrayValue:{values:[...s].reverse()}})}default:return T.Oi()}}},yB=class{constructor(e){this.expr=e}evaluate(e,t){return X(this.expr.params.length===2,52884),new ia(new O("eq_any",[this.expr.params[1],this.expr.params[0]])).evaluate(e,t)}},wB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,1392);let r=!1,s=Z(this.expr.params[0]).evaluate(e,t);switch(s.type){case"ARRAY":break;case"NULL":r=!0;break;default:return T.Oi()}let i=Z(this.expr.params[1]).evaluate(e,t);switch(i.type){case"ARRAY":break;case"NULL":r=!0;break;default:return T.Oi()}if(r)return T.Ni();let a=i.value?.arrayValue?.values??[],u=s.value?.arrayValue?.values??[];for(let c of a){let l=!1;r=!1;for(let f of u){switch(Rt(c)&&Rt(f)?"EQ":tn(c,f)){case"EQ":l=!0;break;case"NOT_EQ":case"TYPE_MISMATCH":break;case"NULL":r=!0;break;default:ee(44613,{value:f,search:c})}if(l)break}if(!l)return T.newValue(Ue)}return T.newValue(Bt)}},IB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,2680);let r=!1,s=Z(this.expr.params[0]).evaluate(e,t);switch(s.type){case"ARRAY":break;case"NULL":r=!0;break;default:return T.Oi()}let i=Z(this.expr.params[1]).evaluate(e,t);switch(i.type){case"ARRAY":break;case"NULL":r=!0;break;default:return T.Oi()}if(r)return T.Ni();let a=i.value?.arrayValue?.values??[],u=s.value?.arrayValue?.values??[];for(let c of u)for(let l of a)switch(Rt(c)&&Rt(l)?"EQ":tn(c,l)){case"EQ":return T.newValue(Bt);case"NOT_EQ":case"TYPE_MISMATCH":break;case"NULL":r=!0;break;default:ee(60403,{value:c,search:l})}return r?T.Ni():T.newValue(Ue)}},TB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,38605);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"NULL":return T.Ni();case"ARRAY":return T.newValue({integerValue:`${r.value?.arrayValue?.values?.length??0}`});default:return T.Oi()}}},bB=class{constructor(e){this.expr=e}evaluate(e,t){throw new Error("Unimplemented")}},AB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,1508);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"NULL":return T.Ni();case"BYTES":{let s=r.value?.bytesValue;if(typeof s=="string"){let i=Ye.fromBase64String(s).toUint8Array();return i.reverse(),T.newValue({bytesValue:Ye.fromUint8Array(i).toBase64()})}return T.newValue({bytesValue:new Uint8Array(s).reverse()})}case"STRING":{let s=r.value?.stringValue,i=new Intl.__PRIVATE_Segmenter(void 0,{granularity:"grapheme"}).segment(s),a=Array.from(i,u=>u.segment).reverse();return T.newValue({stringValue:a.join("")})}default:return T.Oi()}}},vB=class{constructor(e){this.expr=e}evaluate(e,t){throw new Error("Unimplemented")}},SB=class{constructor(e){this.expr=e}evaluate(e,t){throw new Error("Unimplemented")}},RB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,19400);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"NULL":return T.Ni();case"STRING":{let s=function(a){let u=0;for(let c=0;c<a.length;c++){let l=a.codePointAt(c);if(l===void 0)return;if(l<=65535)if(l>=55296&&l<=57343)if(l<=56319){let f=a.codePointAt(c+1);f!==void 0&&f>=56320&&f<=57343?(u+=1,c++):u+=1}else u+=1;else u+=1;else{if(!(l<=1114111))return;u+=1,c++}}return u}(r.value.stringValue);return s===void 0?T.Oi():T.newValue({integerValue:s})}default:return T.Oi()}}},NB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,8486);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"BYTES":{let s=r.value?.bytesValue;return typeof s=="string"?T.newValue({integerValue:Ye.fromBase64String(s).toUint8Array().length}):T.newValue({integerValue:new Uint8Array(s).length})}case"STRING":{let s=function(a){let u=0;for(let c=0;c<a.length;c++){let l=a.codePointAt(c);if(l===void 0)return;if(l>=55296&&l<=57343){if(!(l<=56319))return;{let f=a.codePointAt(c+1);if(f===void 0||!(f>=56320&&f<=57343))return;u+=4,c++}}else if(l<=127)u+=1;else if(l<=2047)u+=2;else if(l<=65535)u+=3;else{if(!(l<=1114111))return;u+=4,c++}}return u}(r.value?.stringValue);return s===void 0?T.Oi():T.newValue({integerValue:s})}case"NULL":return T.Ni();default:return T.Oi()}}},Tn=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,39773,`${this.expr.name}() function should have exactly two parameters`);let r=!1,s=Z(this.expr.params[0]).evaluate(e,t);switch(s.type){case"STRING":break;case"NULL":r=!0;break;default:return T.Oi()}let i=Z(this.expr.params[1]).evaluate(e,t);switch(i.type){case"STRING":break;case"NULL":r=!0;break;default:return T.Oi()}return r?T.Ni():this.Wi(s.value?.stringValue,i.value?.stringValue)}},xB=class extends Tn{Wi(e,t){try{let r=function(a){let u="";for(let c=0;c<a.length;c++){let l=a.charAt(c);switch(l){case"_":u+=".";break;case"%":u+=".*";break;case"\\":case".":case"*":case"?":case"+":case"^":case"$":case"|":case"(":case")":case"[":case"]":case"{":case"}":u+="\\"+l;break;default:u+=l}}return"^"+u+"$"}(t),s=go.compile(r);return T.newValue({booleanValue:s.matches(e)})}catch(r){return Gt(`Invalid LIKE pattern converted to regex: ${t}, returning error. Error: ${r}`),T.Oi()}}},OB=class extends Tn{Wi(e,t){try{let r=go.compile(t);return T.newValue({booleanValue:r.test(e)})}catch{return Gt(`Invalid regex pattern found in regex_contains: ${t}, returning error`),T.Oi()}}},PB=class extends Tn{Wi(e,t){try{return T.newValue({booleanValue:go.compile(t).matches(e)})}catch{return Gt(`Invalid regex pattern found in regex_match: ${t}, returning error`),T.Oi()}}},FB=class extends Tn{Wi(e,t){return T.newValue({booleanValue:e.includes(t)})}},LB=class extends Tn{Wi(e,t){return T.newValue({booleanValue:e.startsWith(t)})}},VB=class extends Tn{Wi(e,t){return T.newValue({booleanValue:e.endsWith(t)})}},kB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,29079);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"STRING":return T.newValue({stringValue:r.value?.stringValue?.toLowerCase()});case"NULL":return T.Ni();default:return T.Oi()}}},MB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,60487);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"STRING":return T.newValue({stringValue:r.value?.stringValue?.toUpperCase()});case"NULL":return T.Ni();default:return T.Oi()}}},GB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,28544);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"STRING":return T.newValue({stringValue:r.value?.stringValue?.trim()});case"NULL":return T.Ni();default:return T.Oi()}}},HB=class{constructor(e){this.expr=e}evaluate(e,t){let r=this.expr.params.map(a=>Z(a).evaluate(e,t)),s="",i=!1;for(let a of r)switch(a.type){case"STRING":s+=a.value.stringValue;break;case"NULL":i=!0;break;default:return T.Oi()}return i?T.Ni():T.newValue({stringValue:s})}},UB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,4483);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"UNSET":return T.Mi();case"MAP":break;default:return T.Oi()}let s=Z(this.expr.params[1]).evaluate(e,t);if(s.type!=="STRING")return T.Oi();let i=r.value?.mapValue?.fields?.[s.value?.stringValue];return i===void 0?T.Mi():T.newValue(i)}},mi=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===2,25231,`${this.expr.name}() function should have exactly 2 params`);let r=!1,s=Z(this.expr.params[0]).evaluate(e,t);switch(s.type){case"VECTOR":break;case"NULL":r=!0;break;default:return T.Oi()}let i=Z(this.expr.params[1]).evaluate(e,t);switch(i.type){case"VECTOR":break;case"NULL":r=!0;break;default:return T.Oi()}if(r)return T.Ni();let a=ic(s.value),u=ic(i.value);if(a===void 0||u===void 0||a.values?.length!==u.values?.length)return T.Oi();let c=this.Gi(a,u);return c===void 0||isNaN(c)?T.Oi():T.newValue({doubleValue:c})}},qB=class extends mi{Gi(e,t){let r=e?.values??[],s=t?.values??[];if(r.length===0)return;let i=0,a=0,u=0;for(let l=0;l<r.length;l++){if(!Yt(r[l])||!Yt(s[l]))return;let f=Ke(r[l]),C=Ke(s[l]);i+=f*C,a+=f*f,u+=C*C}let c=Math.sqrt(a)*Math.sqrt(u);if(c!==0)return 1-Math.max(-1,Math.min(1,i/c))}},jB=class extends mi{Gi(e,t){let r=e?.values??[],s=t?.values??[];if(r.length===0)return 0;let i=0;for(let a=0;a<r.length;a++){if(!Yt(r[a])||!Yt(s[a]))return;i+=Ke(r[a])*Ke(s[a])}return i}},JB=class extends mi{Gi(e,t){let r=e?.values??[],s=t?.values??[];if(r.length===0)return 0;let i=0;for(let a=0;a<r.length;a++){if(!Yt(r[a])||!Yt(s[a]))return;let u=Ke(r[a]),c=Ke(s[a]);i+=Math.pow(u-c,2)}return Math.sqrt(i)}},KB=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,39044);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"VECTOR":{let s=ic(r.value);return T.newValue({integerValue:s?.values?.length??0})}case"NULL":return T.Ni();default:return T.Oi()}}},Ei=BigInt(-62135596800),_i=BigInt(253402300799),oa=BigInt(1e3),mn=BigInt(1e6),zy=Ei*oa,Qy=_i*oa+BigInt(999),$y=Ei*mn,Wy=_i*mn+BigInt(999999);function Ul(n){return n>=$y&&n<=Wy}function Qp(n){return n>=Ei&&n<=_i}function Di(n,e){let t=BigInt(n);return!(t<Ei||t>_i)&&!(e<0||e>=1e9)&&(t!==Ei||e===0)&&!(t===_i&&e>999999999)}function $p(n,e){return e<0?{seconds:n-1,nanos:e+1e9}:{seconds:n,nanos:e}}function ql(n){return BigInt(n.seconds)*mn+BigInt(Math.trunc(n.nanoseconds/1e3))}var yi=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,49262,`${this.expr.name}() function should have exactly one parameter`);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"INT":return this.toTimestamp(BigInt(r.value.integerValue));case"NULL":return T.Ni();default:return T.Oi()}}},zB=class extends yi{toTimestamp(e){if(!Ul(e))return T.Oi();let t=Number(e/mn),r=Number(e%mn*BigInt(1e3)),s=$p(t,r);return t=s.seconds,r=s.nanos,Di(t,r)?T.newValue({timestampValue:{seconds:t,nanos:r}}):T.Oi()}},QB=class extends yi{toTimestamp(e){if(!function(a){return a>=zy&&a<=Qy}(e))return T.Oi();let t=Number(e/oa),r=Number(e%oa*BigInt(1e6)),s=$p(t,r);return t=s.seconds,r=s.nanos,Di(t,r)?T.newValue({timestampValue:{seconds:t,nanos:r}}):T.Oi()}},$B=class extends yi{toTimestamp(e){if(!Qp(e))return T.Oi();let t=Number(e);return T.newValue({timestampValue:{seconds:t,nanos:0}})}},wi=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===1,1265,`${this.expr.name}() function should have exactly one parameter`);let r=Z(this.expr.params[0]).evaluate(e,t);switch(r.type){case"TIMESTAMP":break;case"NULL":return T.Ni();default:return T.Oi()}let s=Vl(r.value.timestampValue);return Di(s.seconds,s.nanoseconds)?this.ji(s):T.Oi()}},WB=class extends wi{ji(e){let t=ql(e);return Ul(t)?T.newValue({integerValue:`${t.toString()}`}):T.Oi()}},YB=class extends wi{ji(e){let t=ql(e),r=t/BigInt(1e3),s=t%BigInt(1e3);return r>BigInt(0)||s===BigInt(0)?T.newValue({integerValue:r.toString()}):T.newValue({integerValue:(r-BigInt(1)).toString()})}},XB=class extends wi{ji(e){let t=BigInt(e.seconds);return Qp(t)?T.newValue({integerValue:t.toString()}):T.Oi()}},aa=class{constructor(e){this.expr=e}evaluate(e,t){X(this.expr.params.length===3,2775,`${this.expr.name}() function should have exactly 3 parameters`);let r=!1,s=Z(this.expr.params[0]).evaluate(e,t);switch(s.type){case"TIMESTAMP":break;case"NULL":r=!0;break;default:return T.Oi()}let i=Z(this.expr.params[1]).evaluate(e,t),a;switch(i.type){case"STRING":if(a=function(W){switch(W){case"microsecond":return"microsecond";case"millisecond":return"millisecond";case"second":return"second";case"minute":return"minute";case"hour":return"hour";case"day":return"day";default:return}}(i.value.stringValue),a===void 0)return T.Oi();break;case"NULL":r=!0;break;default:return T.Oi()}let u=Z(this.expr.params[2]).evaluate(e,t);switch(u.type){case"INT":break;case"NULL":r=!0;break;default:return T.Oi()}if(r)return T.Ni();let c=BigInt(u.value.integerValue),l;try{switch(a){case"microsecond":l=c;break;case"millisecond":l=c*BigInt(1e3);break;case"second":l=c*BigInt(1e6);break;case"minute":l=c*BigInt(6e7);break;case"hour":l=c*BigInt(36e8);break;case"day":l=c*BigInt(864e8);break;default:return T.Oi()}if(a!=="microsecond"&&c!==BigInt(0)&&l/c!==BigInt(this.zi(a)))return T.Oi()}catch(z){return Gt(`Error during timestamp arithmetic: ${z}`),T.Oi()}let f=Vl(s.value.timestampValue);if(!Di(f.seconds,f.nanoseconds))return T.Oi();let C=ql(f),A=this.Hi(C,l);if(!Ul(A))return T.Oi();let R=Number(A/mn),_=A%mn,L=Number((_<0?_+mn:_)*BigInt(1e3)),G=_<0?R-1:R;return Di(G,L)?T.newValue({timestampValue:{seconds:G,nanos:L}}):T.Oi()}zi(e){switch(e){case"millisecond":return 1e3;case"second":return 1e6;case"minute":return 6e7;case"hour":return 36e8;case"day":return 864e8;default:return 1}}},ZB=class extends aa{Hi(e,t){return e+t}},el=class extends aa{Hi(e,t){return e-t}};function Ii(n){if((n=zp(n))instanceof lr)return`fld(${n.fieldName})`;if(n instanceof ns)return`cst(${function(t){return t===null?"null":typeof t=="number"?t.toString():typeof t=="string"?`"${t}"`:t instanceof rt?`ref(${t.path})`:t instanceof Dt?`vec(${JSON.stringify(t)})`:JSON.stringify(t)}(n.value)})`;if(n instanceof O)return`fn(${n.name},[${n.params.map(Ii).join(",")}])`;if(n.expressionType==="ListOfExpressions")return`list([${n.di.map(Ii).join(",")}])`;throw new Error(`Unrecognized expr ${JSON.stringify(n,null,2)}`)}function Yy(n){if(n instanceof ta)return`${n._name}(${Do(n.fields)})`;if(n instanceof na){let e=`${n._name}(${Do(n.accumulators)})`;return n.groups.size>0&&(e+=`grouping(${Do(n.groups)})`),e}if(n instanceof ra)return`${n._name}(${Do(n.groups)})`;if(n instanceof rs)return`${n._name}(${n.pi})`;if(n instanceof ss)return`${n._name}(${n.collectionId})`;if(n instanceof di)return`${n._name}()`;if(n instanceof Ci)return`${n._name}(${n.gi.sort()})`;if(n instanceof pi)return`${n._name}(${Ii(n.condition)})`;if(n instanceof is)return`${n._name}(${n.limit})`;if(n instanceof gi)return`${n._name}(${function(t){return t.map(r=>`${Ii(r.expr)}${r.direction}`).join(",")}(n.orderings)})`;throw new Error(`Unrecognized stage ${n._name}`)}function Do(n){return`${Array.from(n.entries()).sort().map(([e,t])=>`${e}=${Ii(t)}`).join(",")}`}function En(n){return n.stages.map(e=>Yy(e)).join("|")}function Wp(n,e){return En(n)===En(e)}function Ft(n){return n instanceof $e}function VC(n){return Ft(n)?En(n):To(n)}function Yp(n){return Ft(n)?En(n):function(t){return`${Dp(Wn(t))}|lt:${t.limitType}`}(n)}function Xp(n,e){return n instanceof $e&&e instanceof $e?Wp(n,e):!(n instanceof $e&&!(e instanceof $e)||!(n instanceof $e)&&e instanceof $e)&&iy(n,e)}function Zp(n){return ty(n)?En(n):Dp(n)}function eg(n,e){return n instanceof $e&&e instanceof $e?Wp(n,e):!(n instanceof $e&&!(e instanceof $e)||!(n instanceof $e)&&e instanceof $e)&&yp(n,e)}var tl=class{constructor(e,t,r,s){this.batchId=e,this.localWriteTime=t,this.baseMutations=r,this.mutations=s}applyToRemoteDocument(e,t){let r=t.mutationResults;for(let s=0;s<this.mutations.length;s++){let i=this.mutations[s];i.key.isEqual(e.key)&&QD(i,e,r[s])}}applyToLocalView(e,t){for(let r of this.baseMutations)r.key.isEqual(e.key)&&(t=Js(r,e,t,this.localWriteTime));for(let r of this.mutations)r.key.isEqual(e.key)&&(t=Js(r,e,t,this.localWriteTime));return t}applyToLocalDocumentSet(e,t){let r=vp();return this.mutations.forEach(s=>{let i=e.get(s.key),a=i.overlayedDocument,u=this.applyToLocalView(a,i.mutatedFields);u=t.has(s.key)?null:u;let c=dp(a,u);c!==null&&r.set(s.key,c),a.isValidDocument()||a.convertToNoDocument(we.min())}),r}keys(){return this.mutations.reduce((e,t)=>e.add(t.key),je())}isEqual(e){return this.batchId===e.batchId&&Lr(this.mutations,e.mutations,(t,r)=>DC(t,r))&&Lr(this.baseMutations,e.baseMutations,(t,r)=>DC(t,r))}},nl=class n{constructor(e,t,r,s){this.batch=e,this.commitVersion=t,this.mutationResults=r,this.docVersions=s}static from(e,t,r){X(e.mutations.length===r.length,58842,{Ji:e.mutations.length,Yi:r.length});let s=function(){return By}(),i=e.mutations;for(let a=0;a<i.length;a++)s=s.insert(i[a].key,r[a].version);return new n(e,t,r,s)}};var tg="";function Xy(n){let e="";for(let t=0;t<n.length;t++)e.length>0&&(e=kC(e)),e=Zy(n.get(t),e);return kC(e)}function Zy(n,e){let t=e,r=n.length;for(let s=0;s<r;s++){let i=n.charAt(s);switch(i){case"\0":t+="";break;case tg:t+="";break;default:t+=i}}return t}function kC(n){return n+tg+""}var ew="remoteDocuments",ng="owner";var rg="mutationQueues";var sg="mutations";var ig="documentMutations",tw="remoteDocumentsV14";var og="remoteDocumentGlobal";var ag="targets";var ug="targetDocuments";var cg="targetGlobal",Bg="collectionParents";var lg="clientMetadata";var hg="bundles";var fg="namedQueries";var nw="indexConfiguration";var rw="indexState";var sw="indexEntries";var dg="documentOverlays";var iw="globals";var ow=[rg,sg,ig,ew,ag,ng,cg,ug,lg,og,Bg,hg,fg],bI=[...ow,dg],aw=[rg,sg,ig,tw,ag,ng,cg,ug,lg,og,Bg,hg,fg,dg],uw=aw,cw=[...uw,nw,rw,sw];var AI=[...cw,iw];var rl=class{constructor(e,t){this.largestBatchId=e,this.mutation=t}getKey(){return this.mutation.key}isEqual(e){return e!==null&&this.mutation===e.mutation}toString(){return`Overlay{
+      largestBatchId: ${this.largestBatchId},
+      mutation: ${this.mutation.toString()}
+    }`}};var sl=class{constructor(e){this.Xi=e}};function Bw(n){let e=_y({parent:n.parent,structuredQuery:n.structuredQuery});return n.limitType==="LAST"?Vo(e,e.limit,"L"):e}var ua=class{constructor(){}Ts(e,t){this.Ps(e,t),t.Is()}Ps(e,t){if("nullValue"in e)this.Rs(t,5);else if("booleanValue"in e)this.Rs(t,10),t.As(e.booleanValue?1:0);else if("integerValue"in e)this.Rs(t,15),t.As(be(e.integerValue));else if("doubleValue"in e){let r=be(e.doubleValue);this.Vs(r,t)}else if("timestampValue"in e)this.ds(e.timestampValue,t);else if("stringValue"in e)this.fs(e.stringValue,t),this.ps(t);else if("bytesValue"in e)this.Rs(t,30),t.gs(hn(e.bytesValue)),this.ps(t);else if("referenceValue"in e)this.ys(e.referenceValue,t);else if("geoPointValue"in e)this.ws(e.geoPointValue,t);else if("mapValue"in e){let r=Pl(e);if(r===ie.fe)this.Rs(t,Number.MAX_SAFE_INTEGER);else if(r===ie.me)this.bs(e.mapValue,t);else if(r===ie.de)this.Rs(t,999);else if(r===ie.Ve)this.Rs(t,7);else if(r===ie.Ae){let s=e.mapValue?.fields,i=s?.[Zs],a=i?.bytesValue,u=hn(a).toUint8Array();if(u[0]===0){let c=u.slice(1);this.Rs(t,30),t.gs(Ye.fromUint8Array(c)),this.ps(t)}else this.Ss(e.mapValue,t)}else if(r===ie.he)this.xs(e.mapValue,t);else if(r===ie.Re)this.vs(e.mapValue,t);else if(r===ie.Te)this.Ds(e.mapValue,t);else if(r===ie.Pe)this.Cs(e.mapValue,t);else if(r===ie.Ie){let s=parseFloat(e.mapValue.fields[Dn].stringValue);this.Vs(s,t)}else this.Fs(e.mapValue,t),this.ps(t)}else"arrayValue"in e?(this.Os(e.arrayValue,t),this.ps(t)):ee(19022,{Ms:e})}fs(e,t){this.Rs(t,25),this.Ns(e,t)}Ns(e,t){t.Bs(e)}Vs(e,t){isNaN(e)?this.Rs(t,13):(this.Rs(t,15),kr(e)?t.As(0):t.As(e))}Cs(e,t){this.Rs(t,15),t.As(be(e.fields[Cr].integerValue))}ds(e,t){this.Rs(t,20),typeof e=="string"&&(e=_n(e)),t.Bs(`${e.seconds||""}`),t.As(e.nanos||0)}ws(e,t){this.Rs(t,45),t.As(e.latitude||0),t.As(e.longitude||0)}Fs(e,t){let r=e.fields||{};this.Rs(t,55);for(let s of Object.keys(r))this.fs(s,t),this.Ps(r[s],t)}bs(e,t){let r=e.fields||{};this.Rs(t,53);let s=Mr,i=r[s].arrayValue?.values?.length||0;this.Rs(t,15),t.As(be(i)),this.fs(s,t),this.Ps(r[s],t)}Os(e,t){let r=e.values||[];this.Rs(t,50);for(let s of r)this.Ps(s,t)}ys(e,t){this.Rs(t,37);let r=e.split("/").filter(s=>s.length>0);te.fromSegments(r.slice(5)).path.forEach(s=>{this.Rs(t,60),this.Ns(s,t)})}Rs(e,t){e.As(t)}ps(e){e.As(2)}vs(e,t){this.Rs(t,22);let r=e.fields||{};r&&this.Fs(r[dn].mapValue,t)}Ds(e,t){this.Rs(t,43);let r=e.fields||{},s=r[Gr]?.stringValue||"";t.gs(hn(s))}Ss(e,t){this.Rs(t,31);let r=e.fields||{},s=r[Zs]?.bytesValue||"";t.gs(hn(s)),this.ps(t)}xs(e,t){this.Rs(t,47);let r=e.fields||{},s=r[fn]?.mapValue?.fields||{};s&&(t.Bs(s[Ys]?.stringValue||""),t.Bs(s[Xs]?.stringValue||"")),this.ps(t)}};ua.Ls=new ua;var il=class{constructor(){this.d_=new ol}addToCollectionParentIndex(e,t){return this.d_.add(t),M.resolve()}getCollectionParents(e,t){return M.resolve(this.d_.getEntries(t))}addFieldIndex(e,t){return M.resolve()}deleteFieldIndex(e,t){return M.resolve()}deleteAllFieldIndexes(e){return M.resolve()}createTargetIndexes(e,t){return M.resolve()}getDocumentsMatchingTarget(e,t){return M.resolve(null)}getIndexType(e,t){return M.resolve(0)}getFieldIndexes(e,t){return M.resolve([])}getNextCollectionGroupToUpdate(e){return M.resolve(null)}getMinOffset(e,t){return M.resolve(Br.min())}getMinOffsetFromCollectionGroup(e,t){return M.resolve(Br.min())}updateCollectionGroup(e,t,r){return M.resolve()}updateIndexEntries(e,t){return M.resolve()}},ol=class{constructor(){this.index={}}add(e){let t=e.lastSegment(),r=e.popLast(),s=this.index[t]||new Je(Ie.comparator),i=!s.has(r);return this.index[t]=s.add(r),i}has(e){let t=e.lastSegment(),r=e.popLast(),s=this.index[t];return s&&s.has(r)}getEntries(e){return(this.index[e]||new Je(Ie.comparator)).toArray()}};var vI=new Uint8Array(0);var fr=class n{constructor(e){this.K_=e}next(){return this.K_+=2,this.K_}static W_(){return new n(0)}static G_(){return new n(-1)}};function lw(n,e){let t=e;for(let r of n.stages)t=hw({serializer:n.serializer,serverTimestampBehavior:n.listenOptions?.serverTimestampBehavior},r,t);return t}function jl(n,e){return lw(n,[e]).length>0}function hw(n,e,t){if(e instanceof rs)return function(s,i,a){return a.filter(u=>u.isFoundDocument()&&`/${u.key.getCollectionPath().canonicalString()}`===i.pi)}(0,e,t);if(e instanceof pi)return function(s,i,a){return a.filter(u=>{let c=Qs(Z(i.condition).evaluate(s,u));return c!==void 0&&yt(c,Bt)})}(n,e,t);if(e instanceof ss)return function(s,i,a){return a.filter(u=>u.isFoundDocument()&&u.key.getCollectionPath().lastSegment()===i.collectionId)}(0,e,t);if(e instanceof di)return function(s,i,a){return a.filter(u=>u.isFoundDocument())}(0,0,t);if(e instanceof Ci)return function(s,i,a){return a.filter(u=>u.isFoundDocument()&&i.yi.has(u.key.path.toStringWithLeadingSlash()))}(0,e,t);if(e instanceof is)return function(s,i,a){return a.slice(0,i.limit)}(0,e,t);if(e instanceof gi)return function(s,i,a){let u=i.orderings.map(c=>({eo:Z(c.expr),direction:c.direction}));return[...a].sort((c,l)=>{for(let{eo:f,direction:C}of u){let A=Qs(f.evaluate(s,c)),R=Qs(f.evaluate(s,l)),_=lt(A??Hr,R??Hr);if(_!==0)return C==="ascending"?_:-_}return 0})}(n,e,t);throw new Error(`Unknown stage: ${e._name}`)}function fw(n){let e=function(r){for(let s=r.stages.length-1;s>=0;s--){let i=r.stages[s];if(i instanceof gi)return i.orderings}throw new Error("Pipeline must contain at least one Sort stage")}(n);return(t,r)=>{for(let s of e){let i=Qs(Z(s.expr).evaluate({serializer:n.serializer},t)),a=Qs(Z(s.expr).evaluate({serializer:n.serializer},r)),u=lt(i||Hr,a||Hr);if(u!==0)return s.direction==="ascending"?u:-u}return 0}}var al=class{constructor(){this.changes=new en(e=>e.toString(),(e,t)=>e.isEqual(t)),this.changesApplied=!1}addEntry(e){this.assertNotApplied(),this.changes.set(e.key,e)}removeEntry(e,t){this.assertNotApplied(),this.changes.set(e,$r.newInvalidDocument(e).setReadTime(t))}getEntry(e,t){this.assertNotApplied();let r=this.changes.get(t);return r!==void 0?M.resolve(r):this.getFromCache(e,t)}getEntries(e,t){return this.getAllFromCache(e,t)}apply(e){return this.assertNotApplied(),this.changesApplied=!0,this.applyChanges(e)}assertNotApplied(){}};var ul=class{constructor(e,t){this.overlayedDocument=e,this.mutatedFields=t}};var cl=class{constructor(e,t,r,s){this.remoteDocumentCache=e,this.mutationQueue=t,this.documentOverlayCache=r,this.indexManager=s}getDocument(e,t){let r=null;return this.documentOverlayCache.getOverlay(e,t).next(s=>(r=s,this.remoteDocumentCache.getEntry(e,t))).next(s=>(r!==null&&Js(r.mutation,s,Lt.empty(),Ae.now()),s))}getDocuments(e,t){return this.remoteDocumentCache.getEntries(e,t).next(r=>this.getLocalViewOfDocuments(e,r,je()).next(()=>r))}getLocalViewOfDocuments(e,t,r=je()){let s=ln();return this.populateOverlays(e,s,t).next(()=>this.computeViews(e,t,s,r).next(i=>{let a=Hs();return i.forEach((u,c)=>{a=a.insert(u,c.overlayedDocument)}),a}))}getOverlayedDocuments(e,t){let r=ln();return this.populateOverlays(e,r,t).next(()=>this.computeViews(e,t,r,je()))}populateOverlays(e,t,r){let s=[];return r.forEach(i=>{t.has(i)||s.push(i)}),this.documentOverlayCache.getOverlays(e,s).next(i=>{i.forEach((a,u)=>{t.set(a,u)})})}computeViews(e,t,r,s){let i=Ks(),a=zs(),u=function(){return zs()}();return t.forEach((c,l)=>{let f=r.get(l.key);s.has(l.key)&&(f===void 0||f.mutation instanceof Xt)?i=i.insert(l.key,l):f!==void 0?(a.set(l.key,f.mutation.getFieldMask()),Js(f.mutation,l,f.mutation.getFieldMask(),Ae.now())):a.set(l.key,Lt.empty())}),this.recalculateAndSaveOverlays(e,i).next(c=>(c.forEach((l,f)=>a.set(l,f)),t.forEach((l,f)=>u.set(l,new ul(f,a.get(l)??null))),u))}recalculateAndSaveOverlays(e,t){let r=zs(),s=new pt((a,u)=>a-u),i=je();return this.mutationQueue.getAllMutationBatchesAffectingDocumentKeys(e,t).next(a=>{for(let u of a)u.keys().forEach(c=>{let l=t.get(c);if(l===null)return;let f=r.get(c)||Lt.empty();f=u.applyToLocalView(l,f),r.set(c,f);let C=(s.get(u.batchId)||je()).add(c);s=s.insert(u.batchId,C)})}).next(()=>{let a=[],u=s.getReverseIterator();for(;u.hasNext();){let c=u.getNext(),l=c.key,f=c.value,C=vp();f.forEach(A=>{if(!i.has(A)){let R=dp(t.get(A),r.get(A));R!==null&&C.set(A,R),i=i.add(A)}}),a.push(this.documentOverlayCache.saveOverlays(e,l,C))}return M.waitFor(a)}).next(()=>r)}recalculateAndSaveOverlaysForDocumentKeys(e,t){return this.remoteDocumentCache.getEntries(e,t).next(r=>this.recalculateAndSaveOverlays(e,r))}getDocumentsMatchingQuery(e,t,r,s){return Ft(t)?this.getDocumentsMatchingPipeline(e,t,r,s):ry(t)?this.getDocumentsMatchingDocumentQuery(e,t.path):Ip(t)?this.getDocumentsMatchingCollectionGroupQuery(e,t,r,s):this.getDocumentsMatchingCollectionQuery(e,t,r,s)}getNextDocuments(e,t,r,s){return this.remoteDocumentCache.getAllFromCollectionGroup(e,t,r,s).next(i=>{let a=s-i.size>0?this.documentOverlayCache.getOverlaysForCollectionGroup(e,t,r.largestBatchId,s-i.size):M.resolve(ln()),u=si,c=i;return a.next(l=>M.forEach(l,(f,C)=>(u<C.largestBatchId&&(u=C.largestBatchId),i.get(f)?M.resolve():this.remoteDocumentCache.getEntry(e,f).next(A=>{c=c.insert(f,A)}))).next(()=>this.populateOverlays(e,l,i)).next(()=>this.computeViews(e,c,l,je())).next(f=>({batchId:u,changes:Ap(f)})))})}getDocumentsMatchingDocumentQuery(e,t){return this.getDocument(e,new te(t)).next(r=>{let s=Hs();return r.isFoundDocument()&&(s=s.insert(r.key,r)),s})}getDocumentsMatchingCollectionGroupQuery(e,t,r,s){let i=t.collectionGroup,a=Hs();return this.indexManager.getCollectionParents(e,i).next(u=>M.forEach(u,c=>{let l=function(C,A){return new Wr(A,null,C.explicitOrderBy.slice(),C.filters.slice(),C.limit,C.limitType,C.startAt,C.endAt)}(t,c.child(i));return this.getDocumentsMatchingCollectionQuery(e,l,r,s).next(f=>{f.forEach((C,A)=>{a=a.insert(C,A)})})}).next(()=>a))}getDocumentsMatchingCollectionQuery(e,t,r,s){let i;return this.documentOverlayCache.getOverlaysForCollection(e,t.path,r.largestBatchId).next(a=>(i=a,this.remoteDocumentCache.getDocumentsMatchingQuery(e,t,r,i,s))).next(a=>this.retrieveMatchingLocalDocuments(i,a,u=>Ll(t,u)))}getDocumentsMatchingPipeline(e,t,r,s){if(gn(t)==="collection_group"){let i=Hl(t),a=Hs();return this.indexManager.getCollectionParents(e,i).next(u=>M.forEach(u,c=>{let l=function(C,A){let R=C.stages.map(_=>_ instanceof ss?new rs(A.canonicalString(),{}):_);return new $e(C.serializer,R)}(t,c.child(i));return this.getDocumentsMatchingPipeline(e,l,r,s).next(f=>{f.forEach((C,A)=>{a=a.insert(C,A)})})}).next(()=>a))}{let i;return this.getOverlaysForPipeline(e,t,r.largestBatchId).next(a=>{switch(i=a,gn(t)){case"collection":return this.remoteDocumentCache.getDocumentsMatchingQuery(e,t,r,i,s);case"documents":let u=je();for(let c of Kc(t))u=u.add(te.fromPath(c));return this.remoteDocumentCache.getEntries(e,u);case"database":return this.remoteDocumentCache.getAllEntries(e);default:throw new K("invalid-argument",`Invalid pipeline source to execute offline: ${En(t)}`)}}).next(a=>this.retrieveMatchingLocalDocuments(i,a,u=>jl(t,u)))}}retrieveMatchingLocalDocuments(e,t,r){e.forEach((i,a)=>{let u=a.getKey();t.get(u)===null&&(t=t.insert(u,$r.newInvalidDocument(u)))});let s=Hs();return t.forEach((i,a)=>{let u=e.get(i);u!==void 0&&Js(u.mutation,a,Lt.empty(),Ae.now()),r(a)&&(s=s.insert(i,a))}),s}getOverlaysForPipeline(e,t,r){switch(gn(t)){case"collection":return this.documentOverlayCache.getOverlaysForCollection(e,Ie.fromString(wa(t)),r);case"collection_group":throw new K("invalid-argument",`Unexpected collection group pipeline: ${En(t)}`);case"documents":return this.documentOverlayCache.getOverlays(e,Kc(t).map(s=>te.fromPath(s)));case"database":return this.documentOverlayCache.getAllOverlays(e,r);default:throw new K("invalid-argument",`Failed to get overlays for pipeline: ${En(t)}`)}}};var Bl=class{constructor(e){this.serializer=e,this.co=new Map,this.lo=new Map}getBundleMetadata(e,t){return M.resolve(this.co.get(t))}saveBundleMetadata(e,t){return this.co.set(t.id,function(s){return{id:s.id,version:s.version,createTime:Or(s.createTime)}}(t)),M.resolve()}getNamedQuery(e,t){return M.resolve(this.lo.get(t))}saveNamedQuery(e,t){return this.lo.set(t.name,function(s){return{name:s.name,query:Bw(s.bundledQuery),readTime:Or(s.readTime)}}(t)),M.resolve()}};var ll=class{constructor(){this.overlays=new pt(te.comparator),this.Eo=new Map}getOverlay(e,t){return M.resolve(this.overlays.get(t))}getOverlays(e,t){let r=ln();return M.forEach(t,s=>this.getOverlay(e,s).next(i=>{i!==null&&r.set(s,i)})).next(()=>r)}getAllOverlays(e,t){let r=ln();return this.overlays.forEach((s,i)=>{i.largestBatchId>t&&r.set(s,i)}),M.resolve(r)}saveOverlays(e,t,r){return r.forEach((s,i)=>{this.Es(e,t,i)}),M.resolve()}removeOverlaysForBatchId(e,t,r){let s=this.Eo.get(r);return s!==void 0&&(s.forEach(i=>this.overlays=this.overlays.remove(i)),this.Eo.delete(r)),M.resolve()}getOverlaysForCollection(e,t,r){let s=ln(),i=t.length+1,a=new te(t.child("")),u=this.overlays.getIteratorFrom(a);for(;u.hasNext();){let c=u.getNext().value,l=c.getKey();if(!t.isPrefixOf(l.path))break;l.path.length===i&&c.largestBatchId>r&&s.set(c.getKey(),c)}return M.resolve(s)}getOverlaysForCollectionGroup(e,t,r,s){let i=new pt((l,f)=>l-f),a=this.overlays.getIterator();for(;a.hasNext();){let l=a.getNext().value;if(l.getKey().getCollectionGroup()===t&&l.largestBatchId>r){let f=i.get(l.largestBatchId);f===null&&(f=ln(),i=i.insert(l.largestBatchId,f)),f.set(l.getKey(),l)}}let u=ln(),c=i.getIterator();for(;c.hasNext()&&(c.getNext().value.forEach((l,f)=>u.set(l,f)),!(u.size()>=s)););return M.resolve(u)}Es(e,t,r){let s=this.overlays.get(r.key);if(s!==null){let a=this.Eo.get(s.largestBatchId).delete(r.key);this.Eo.set(s.largestBatchId,a)}this.overlays=this.overlays.insert(r.key,new rl(t,r));let i=this.Eo.get(t);i===void 0&&(i=je(),this.Eo.set(t,i)),this.Eo.set(t,i.add(r.key))}};var hl=class{constructor(){this.sessionToken=Ye.EMPTY_BYTE_STRING}getSessionToken(e){return M.resolve(this.sessionToken)}setSessionToken(e,t){return this.sessionToken=t,M.resolve()}};var Ti=class{constructor(){this.ho=new Je(Pe.To),this.Po=new Je(Pe.Io)}isEmpty(){return this.ho.isEmpty()}addReference(e,t){let r=new Pe(e,t);this.ho=this.ho.add(r),this.Po=this.Po.add(r)}Ro(e,t){e.forEach(r=>this.addReference(r,t))}removeReference(e,t){this.Ao(new Pe(e,t))}Vo(e,t){e.forEach(r=>this.removeReference(r,t))}fo(e){let t=new te(new Ie([])),r=new Pe(t,e),s=new Pe(t,e+1),i=[];return this.Po.forEachInRange([r,s],a=>{this.Ao(a),i.push(a.key)}),i}mo(){this.ho.forEach(e=>this.Ao(e))}Ao(e){this.ho=this.ho.delete(e),this.Po=this.Po.delete(e)}po(e){let t=new te(new Ie([])),r=new Pe(t,e),s=new Pe(t,e+1),i=je();return this.Po.forEachInRange([r,s],a=>{i=i.add(a.key)}),i}containsKey(e){let t=new Pe(e,0),r=this.ho.firstAfterOrEqual(t);return r!==null&&e.isEqual(r.key)}},Pe=class{constructor(e,t){this.key=e,this.yo=t}static To(e,t){return te.comparator(e.key,t.key)||Be(e.yo,t.yo)}static Io(e,t){return Be(e.yo,t.yo)||te.comparator(e.key,t.key)}};var fl=class{constructor(e,t){this.indexManager=e,this.referenceDelegate=t,this.mutationQueue=[],this.rs=1,this.wo=new Je(Pe.To)}checkEmpty(e){return M.resolve(this.mutationQueue.length===0)}addMutationBatch(e,t,r,s){let i=this.rs;this.rs++,this.mutationQueue.length>0&&this.mutationQueue[this.mutationQueue.length-1];let a=new tl(i,t,r,s);this.mutationQueue.push(a);for(let u of s)this.wo=this.wo.add(new Pe(u.key,i)),this.indexManager.addToCollectionParentIndex(e,u.key.path.popLast());return M.resolve(a)}lookupMutationBatch(e,t){return M.resolve(this.bo(t))}getNextMutationBatchAfterBatchId(e,t){let r=t+1,s=this.So(r),i=s<0?0:s;return M.resolve(this.mutationQueue.length>i?this.mutationQueue[i]:null)}getHighestUnacknowledgedBatchId(){return M.resolve(this.mutationQueue.length===0?Nl:this.rs-1)}getAllMutationBatches(e){return M.resolve(this.mutationQueue.slice())}getAllMutationBatchesAffectingDocumentKey(e,t){let r=new Pe(t,0),s=new Pe(t,Number.POSITIVE_INFINITY),i=[];return this.wo.forEachInRange([r,s],a=>{let u=this.bo(a.yo);i.push(u)}),M.resolve(i)}getAllMutationBatchesAffectingDocumentKeys(e,t){let r=new Je(Be);return t.forEach(s=>{let i=new Pe(s,0),a=new Pe(s,Number.POSITIVE_INFINITY);this.wo.forEachInRange([i,a],u=>{r=r.add(u.yo)})}),M.resolve(this.xo(r))}getAllMutationBatchesAffectingQuery(e,t){let r=t.path,s=r.length+1,i=r;te.isDocumentKey(i)||(i=i.child(""));let a=new Pe(new te(i),0),u=new Je(Be);return this.wo.forEachWhile(c=>{let l=c.key.path;return!!r.isPrefixOf(l)&&(l.length===s&&(u=u.add(c.yo)),!0)},a),M.resolve(this.xo(u))}xo(e){let t=[];return e.forEach(r=>{let s=this.bo(r);s!==null&&t.push(s)}),t}removeMutationBatch(e,t){X(this.vo(t.batchId,"removed")===0,55003),this.mutationQueue.shift();let r=this.wo;return M.forEach(t.mutations,s=>{let i=new Pe(s.key,t.batchId);return r=r.delete(i),this.referenceDelegate.markPotentiallyOrphaned(e,s.key)}).next(()=>{this.wo=r})}us(e){}containsKey(e,t){let r=new Pe(t,0),s=this.wo.firstAfterOrEqual(r);return M.resolve(t.isEqual(s&&s.key))}performConsistencyCheck(e){return this.mutationQueue.length,M.resolve()}vo(e,t){return this.So(e)}So(e){return this.mutationQueue.length===0?0:e-this.mutationQueue[0].batchId}bo(e){let t=this.So(e);return t<0||t>=this.mutationQueue.length?null:this.mutationQueue[t]}};var dl=class{constructor(e){this.Do=e,this.docs=function(){return new pt(te.comparator)}(),this.size=0}setIndexManager(e){this.indexManager=e}addEntry(e,t){let r=t.key,s=this.docs.get(r),i=s?s.size:0,a=this.Do(t);return this.docs=this.docs.insert(r,{document:t.mutableCopy(),size:a}),this.size+=a-i,this.indexManager.addToCollectionParentIndex(e,r.path.popLast())}removeEntry(e){let t=this.docs.get(e);t&&(this.docs=this.docs.remove(e),this.size-=t.size)}getEntry(e,t){let r=this.docs.get(t);return M.resolve(r?r.document.mutableCopy():$r.newInvalidDocument(t))}getEntries(e,t){let r=Ks();return t.forEach(s=>{let i=this.docs.get(s);r=r.insert(s,i?i.document.mutableCopy():$r.newInvalidDocument(s))}),M.resolve(r)}getAllEntries(e){let t=Ks();return this.docs.forEach((r,s)=>{t=t.insert(r,s.document)}),M.resolve(t)}getDocumentsMatchingQuery(e,t,r,s){let i,a;Ft(t)?(i=Ie.fromString(wa(t)),a=f=>jl(t,f)):(i=t.path,a=f=>Ll(t,f));let u=Ks(),c=new te(i.child("__id-9223372036854775808__")),l=this.docs.getIteratorFrom(c);for(;l.hasNext();){let{key:f,value:{document:C}}=l.getNext();if(!i.isPrefixOf(f.path))break;f.path.length>i.length+1||ey(ZD(C),r)<=0||(s.has(C.key)||a(C))&&(u=u.insert(C.key,C.mutableCopy()))}return M.resolve(u)}getAllFromCollectionGroup(e,t,r,s){ee(9500)}Co(e,t){return M.forEach(this.docs,r=>t(r))}newChangeBuffer(e){return new Cl(this)}getSize(e){return M.resolve(this.size)}},Cl=class extends al{constructor(e){super(),this.ao=e}applyChanges(e){let t=[];return this.changes.forEach((r,s)=>{s.isValidDocument()?t.push(this.ao.addEntry(e,s)):this.ao.removeEntry(r)}),M.waitFor(t)}getFromCache(e,t){return this.ao.getEntry(e,t)}getAllFromCache(e,t){return this.ao.getEntries(e,t)}};var pl=class{constructor(e){this.persistence=e,this.Fo=new en(t=>Zp(t),eg),this.lastRemoteSnapshotVersion=we.min(),this.highestTargetId=0,this.Oo=0,this.Mo=new Ti,this.targetCount=0,this.No=fr.W_()}forEachTarget(e,t){return this.Fo.forEach((r,s)=>t(s)),M.resolve()}getLastRemoteSnapshotVersion(e){return M.resolve(this.lastRemoteSnapshotVersion)}getHighestSequenceNumber(e){return M.resolve(this.Oo)}allocateTargetId(e){return this.highestTargetId=this.No.next(),M.resolve(this.highestTargetId)}setTargetsMetadata(e,t,r){return r&&(this.lastRemoteSnapshotVersion=r),t>this.Oo&&(this.Oo=t),M.resolve()}H_(e){this.Fo.set(e.target,e);let t=e.targetId;t>this.highestTargetId&&(this.No=new fr(t),this.highestTargetId=t),e.sequenceNumber>this.Oo&&(this.Oo=e.sequenceNumber)}addTargetData(e,t){return this.H_(t),this.targetCount+=1,M.resolve()}updateTargetData(e,t){return this.H_(t),M.resolve()}removeTargetData(e,t){return this.Fo.delete(t.target),this.Mo.fo(t.targetId),this.targetCount-=1,M.resolve()}removeTargets(e,t,r){let s=0,i=[];return this.Fo.forEach((a,u)=>{u.sequenceNumber<=t&&r.get(u.targetId)===null&&(this.Fo.delete(a),i.push(this.removeMatchingKeysForTargetId(e,u.targetId)),s++)}),M.waitFor(i).next(()=>s)}getTargetCount(e){return M.resolve(this.targetCount)}getTargetData(e,t){let r=this.Fo.get(t)||null;return M.resolve(r)}addMatchingKeys(e,t,r){return this.Mo.Ro(t,r),M.resolve()}removeMatchingKeys(e,t,r){this.Mo.Vo(t,r);let s=this.persistence.referenceDelegate,i=[];return s&&t.forEach(a=>{i.push(s.markPotentiallyOrphaned(e,a))}),M.waitFor(i)}removeMatchingKeysForTargetId(e,t){return this.Mo.fo(t),M.resolve()}getMatchingKeysForTargetId(e,t){let r=this.Mo.po(t);return M.resolve(r)}containsKey(e,t){return M.resolve(this.Mo.containsKey(t))}};var ca=class{constructor(e,t){this.Bo={},this.overlays={},this.Lo=new Bi(0),this.$o=!1,this.$o=!0,this.Uo=new hl,this.referenceDelegate=e(this),this.ko=new pl(this),this.indexManager=new il,this.remoteDocumentCache=function(s){return new dl(s)}(r=>this.referenceDelegate.Qo(r)),this.serializer=new sl(t),this.qo=new Bl(this.serializer)}start(){return Promise.resolve()}shutdown(){return this.$o=!1,Promise.resolve()}get started(){return this.$o}setDatabaseDeletedListener(){}setNetworkEnabled(){}getIndexManager(e){return this.indexManager}getDocumentOverlayCache(e){let t=this.overlays[e.toKey()];return t||(t=new ll,this.overlays[e.toKey()]=t),t}getMutationQueue(e,t){let r=this.Bo[e.toKey()];return r||(r=new fl(t,this.referenceDelegate),this.Bo[e.toKey()]=r),r}getGlobalsCache(){return this.Uo}getTargetCache(){return this.ko}getRemoteDocumentCache(){return this.remoteDocumentCache}getBundleCache(){return this.qo}runTransaction(e,t,r){Q("MemoryPersistence","Starting transaction:",e);let s=new gl(this.Lo.next());return this.referenceDelegate.Ko(),r(s).next(i=>this.referenceDelegate.Wo(s).next(()=>i)).toPromise().then(i=>(s.raiseOnCommittedEvent(),i))}Go(e,t){return M.or(Object.values(this.Bo).map(r=>()=>r.containsKey(e,t)))}},gl=class extends Nc{constructor(e){super(),this.currentSequenceNumber=e}},ml=class n{constructor(e){this.persistence=e,this.jo=new Ti,this.zo=null}static Ho(e){return new n(e)}get Jo(){if(this.zo)return this.zo;throw ee(60996)}addReference(e,t,r){return this.jo.addReference(r,t),this.Jo.delete(r.toString()),M.resolve()}removeReference(e,t,r){return this.jo.removeReference(r,t),this.Jo.add(r.toString()),M.resolve()}markPotentiallyOrphaned(e,t){return this.Jo.add(t.toString()),M.resolve()}removeTarget(e,t){this.jo.fo(t.targetId).forEach(s=>this.Jo.add(s.toString()));let r=this.persistence.getTargetCache();return r.getMatchingKeysForTargetId(e,t.targetId).next(s=>{s.forEach(i=>this.Jo.add(i.toString()))}).next(()=>r.removeTargetData(e,t))}Ko(){this.zo=new Set}Wo(e){let t=this.persistence.getRemoteDocumentCache().newChangeBuffer();return M.forEach(this.Jo,r=>{let s=te.fromPath(r);return this.Yo(e,s).next(i=>{i||t.removeEntry(s,we.min())})}).next(()=>(this.zo=null,t.apply(e)))}updateLimboDocument(e,t){return this.Yo(e,t).next(r=>{r?this.Jo.delete(t.toString()):this.Jo.add(t.toString())})}Qo(e){return 0}Yo(e,t){return M.or([()=>M.resolve(this.jo.containsKey(t)),()=>this.persistence.getTargetCache().containsKey(e,t),()=>this.persistence.Go(e,t)])}},Ba=class n{constructor(e,t){this.persistence=e,this.Zo=new en(r=>Xy(r.path),(r,s)=>r.isEqual(s)),this.garbageCollector=Ny(this,t)}static Ho(e,t){return new n(e,t)}Ko(){}Wo(e){return M.resolve()}forEachTarget(e,t){return this.persistence.getTargetCache().forEachTarget(e,t)}Pi(e){let t=this.Y_(e);return this.persistence.getTargetCache().getTargetCount(e).next(r=>t.next(s=>r+s))}Y_(e){let t=0;return this.Ii(e,r=>{t++}).next(()=>t)}Ii(e,t){return M.forEach(this.Zo,(r,s)=>this.X_(e,r,s).next(i=>i?M.resolve():t(s)))}removeTargets(e,t,r){return this.persistence.getTargetCache().removeTargets(e,t,r)}removeOrphanedDocuments(e,t){let r=0,s=this.persistence.getRemoteDocumentCache(),i=s.newChangeBuffer();return s.Co(e,a=>this.X_(e,a,t).next(u=>{u||(r++,i.removeEntry(a,we.min()))})).next(()=>i.apply(e)).next(()=>r)}markPotentiallyOrphaned(e,t){return this.Zo.set(t,e.currentSequenceNumber),M.resolve()}removeTarget(e,t){let r=t.withSequenceNumber(e.currentSequenceNumber);return this.persistence.getTargetCache().updateTargetData(e,r)}addReference(e,t,r){return this.Zo.set(r,e.currentSequenceNumber),M.resolve()}removeReference(e,t,r){return this.Zo.set(r,e.currentSequenceNumber),M.resolve()}updateLimboDocument(e,t){return this.Zo.set(t,e.currentSequenceNumber),M.resolve()}Qo(e){let t=e.key.toString().length;return e.isFoundDocument()&&(t+=Po(e.data.value)),t}X_(e,t,r){return M.or([()=>this.persistence.Go(e,t),()=>this.persistence.getTargetCache().containsKey(e,t),()=>{let s=this.Zo.get(t);return M.resolve(s!==void 0&&s>r)}])}getCacheSize(e){return this.persistence.getRemoteDocumentCache().getSize(e)}};var El=class n{constructor(e,t,r,s){this.targetId=e,this.fromCache=t,this.$a=r,this.Ua=s}static ka(e,t){let r=je(),s=je();for(let i of t.docChanges)switch(i.type){case 0:r=r.add(i.doc.key);break;case 1:s=s.add(i.doc.key)}return new n(e,t.fromCache,r,s)}};function dw(n,e){return te.comparator(n.key,e.key)}var _l=class{constructor(){this._documentReadCount=0}get documentReadCount(){return this._documentReadCount}incrementDocumentReadCount(e){this._documentReadCount+=e}};var Dl=class{constructor(){this.Qa=!1,this.qa=!1,this.Ka=100,this.Wa=function(){return of()?8:Sy(sf())>0?6:4}()}initialize(e,t){this.Ga=e,this.indexManager=t,this.Qa=!0}getDocumentsMatchingQuery(e,t,r,s){let i={result:null};return this.ja(e,t).next(a=>{i.result=a}).next(()=>{if(!i.result)return this.za(e,t,s,r).next(a=>{i.result=a})}).next(()=>{if(i.result)return;let a=new _l;return this.Ha(e,t,a).next(u=>{if(i.result=u,this.qa)return this.Ja(e,t,a,u.size)})}).next(()=>i.result)}Ja(e,t,r,s){return Ft(t)?M.resolve():r.documentReadCount<this.Ka?(br()<=oe.DEBUG&&Q("QueryEngine","SDK will not create cache indexes for query:",To(t),"since it only creates cache indexes for collection contains","more than or equal to",this.Ka,"documents"),M.resolve()):(br()<=oe.DEBUG&&Q("QueryEngine","Query:",To(t),"scans",r.documentReadCount,"local documents and returns",s,"documents as results."),r.documentReadCount>this.Wa*s?(br()<=oe.DEBUG&&Q("QueryEngine","The SDK decides to create cache indexes for query:",To(t),"as using cache indexes may help improve performance."),this.indexManager.createTargetIndexes(e,Wn(t))):M.resolve())}ja(e,t){if(Ft(t))return M.resolve(null);let r=t;if(AC(r))return M.resolve(null);let s=Wn(r);return this.indexManager.getIndexType(e,s).next(i=>i===0?null:(r.limit!==null&&i===1&&(r=Vo(r,null,"F"),s=Wn(r)),this.indexManager.getDocumentsMatchingTarget(e,s).next(a=>{let u=je(...a);return this.Ga.getDocuments(e,u).next(c=>this.indexManager.getMinOffset(e,s).next(l=>{let f=this.Ya(r,c);return this.Za(r,f,u,l.readTime)?this.ja(e,Vo(r,null,"F")):this.Xa(e,f,r,l)}))})))}za(e,t,r,s){return(Ft(t)?function(a){for(let u of a.stages){if(u instanceof is||u instanceof sa)return!1;if(u instanceof pi){if(u.condition instanceof Yo&&u.condition._expr.name==="exists"&&u.condition._expr.params[0]instanceof lr&&u.condition._expr.params[0].fieldName===Vr)continue;return!1}}return!0}(t):AC(t))||s.isEqual(we.min())?M.resolve(null):this.Ga.getDocuments(e,r).next(i=>{let a=this.Ya(t,i);return this.Za(t,a,r,s)?M.resolve(null):(br()<=oe.DEBUG&&Q("QueryEngine","Re-using previous result from %s to execute query: %s",s.toString(),VC(t)),this.Xa(e,a,t,XD(s,si)).next(u=>u))})}Ya(e,t){let r,s;return Ft(e)?(r=new Je(dw),s=i=>jl(e,i)):(r=new Je(Tp(e)),s=i=>Ll(e,i)),t.forEach((i,a)=>{s(a)&&(r=r.add(a))}),r}Za(e,t,r,s){if(Ft(e))return function(u){return u.stages.some(c=>c instanceof is||c instanceof sa)}(e);if(e.limit===null)return!1;if(r.size!==t.size)return!0;let i=e.limitType==="F"?t.last():t.first();return!!i&&(i.hasPendingWrites||i.version.compareTo(s)>0)}Ha(e,t,r){return br()<=oe.DEBUG&&Q("QueryEngine","Using full collection scan to execute query:",VC(t)),this.Ga.getDocumentsMatchingQuery(e,t,Br.min(),r)}Xa(e,t,r,s){return this.Ga.getDocumentsMatchingQuery(e,r,s).next(i=>(t.forEach(a=>{i=i.insert(a.key,a)}),i))}};var Cw="LocalStore";var yl=class{constructor(e,t,r,s){this.persistence=e,this.eu=t,this.serializer=s,this.tu=new pt(Be),this.nu=new en(i=>Zp(i),eg),this.ru=new Map,this.iu=e.getRemoteDocumentCache(),this.ko=e.getTargetCache(),this.qo=e.getBundleCache(),this.su(r)}su(e){this.documentOverlayCache=this.persistence.getDocumentOverlayCache(e),this.indexManager=this.persistence.getIndexManager(e),this.mutationQueue=this.persistence.getMutationQueue(e,this.indexManager),this.localDocuments=new cl(this.iu,this.mutationQueue,this.documentOverlayCache,this.indexManager),this.iu.setIndexManager(this.indexManager),this.eu.initialize(this.localDocuments,this.indexManager)}collectGarbage(e){return this.persistence.runTransaction("Collect garbage","readwrite-primary",t=>e.collect(t,this.tu))}};function pw(n,e,t,r){return new yl(n,e,t,r)}async function Cg(n,e){let t=De(n);return await t.persistence.runTransaction("Handle user change","readonly",r=>{let s;return t.mutationQueue.getAllMutationBatches(r).next(i=>(s=i,t.su(e),t.mutationQueue.getAllMutationBatches(r))).next(i=>{let a=[],u=[],c=je();for(let l of s){a.push(l.batchId);for(let f of l.mutations)c=c.add(f.key)}for(let l of i){u.push(l.batchId);for(let f of l.mutations)c=c.add(f.key)}return t.localDocuments.getDocuments(r,c).next(l=>({_u:l,removedBatchIds:a,addedBatchIds:u}))})})}function gw(n,e){let t=De(n);return t.persistence.runTransaction("Acknowledge batch","readwrite-primary",r=>{let s=e.batch.keys(),i=t.iu.newChangeBuffer({trackRemovals:!0});return function(u,c,l,f){let C=l.batch,A=C.keys(),R=M.resolve();return A.forEach(_=>{R=R.next(()=>f.getEntry(c,_)).next(L=>{let G=l.docVersions.get(_);X(G!==null,48541),L.version.compareTo(G)<0&&(C.applyToRemoteDocument(L,l),L.isValidDocument()&&(L.setReadTime(l.commitVersion),f.addEntry(L)))})}),R.next(()=>u.mutationQueue.removeMutationBatch(c,C))}(t,r,e,i).next(()=>i.apply(r)).next(()=>t.mutationQueue.performConsistencyCheck(r)).next(()=>t.documentOverlayCache.removeOverlaysForBatchId(r,s,e.batch.batchId)).next(()=>t.localDocuments.recalculateAndSaveOverlaysForDocumentKeys(r,function(u){let c=je();for(let l=0;l<u.mutationResults.length;++l)u.mutationResults[l].transformResults.length>0&&(c=c.add(u.batch.mutations[l].key));return c}(e))).next(()=>t.localDocuments.getDocuments(r,s))})}function mw(n){let e=De(n);return e.persistence.runTransaction("Get last remote snapshot version","readonly",t=>e.ko.getLastRemoteSnapshotVersion(t))}function Ew(n,e){let t=De(n);return t.persistence.runTransaction("Get next mutation batch","readonly",r=>(e===void 0&&(e=Nl),t.mutationQueue.getNextMutationBatchAfterBatchId(r,e)))}var wl=class{constructor(e,t){this.asyncQueue=e,this.onlineStateHandler=t,this.state="Unknown",this.Pu=0,this.Iu=null,this.Ru=!0}Au(){this.Pu===0&&(this.Vu("Unknown"),this.Iu=this.asyncQueue.enqueueAfterDelay("online_state_timeout",1e4,()=>(this.Iu=null,this.du("Backend didn't respond within 10 seconds."),this.Vu("Offline"),Promise.resolve())))}fu(e){this.state==="Online"?this.Vu("Unknown"):(this.Pu++,this.Pu>=1&&(this.mu(),this.du(`Connection failed 1 times. Most recent error: ${e.toString()}`),this.Vu("Offline")))}set(e){this.mu(),this.Pu=0,e==="Online"&&(this.Ru=!1),this.Vu(e)}Vu(e){e!==this.state&&(this.state=e,this.onlineStateHandler(e))}du(e){let t=`Could not reach Cloud Firestore backend. ${e}
+This typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend.`;this.Ru?(er(t),this.Ru=!1):Q("OnlineStateTracker",t)}mu(){this.Iu!==null&&(this.Iu.cancel(),this.Iu=null)}};var xi="RemoteStore",Il=class{constructor(e,t,r,s,i){this.localStore=e,this.datastore=t,this.asyncQueue=r,this.remoteSyncer={},this.pu=[],this.gu=new Map,this.yu=new Map,this.wu=new Map,this.bu=new fr(1e3),this.Su=new fr(1001),this.xu=new Set,this.vu=[],this.Du=i,this.Du.tn(a=>{r.enqueueAndForget(async()=>{Pi(this)&&(Q(xi,"Restarting streams for network reachability change."),await async function(c){let l=De(c);l.xu.add(4),await Oi(l),l.Cu.set("Unknown"),l.xu.delete(4),await Ia(l)}(this))})}),this.Cu=new wl(r,s)}};async function Ia(n){if(Pi(n))for(let e of n.vu)await e(!0)}async function Oi(n){for(let e of n.vu)await e(!1)}function Pi(n){return De(n).xu.size===0}async function pg(n,e,t){if(!Ri(e))throw e;n.xu.add(1),await Oi(n),n.Cu.set("Offline"),t||(t=()=>mw(n.localStore)),n.asyncQueue.enqueueRetryable(async()=>{Q(xi,"Retrying IndexedDB access"),await t(),n.xu.delete(1),await Ia(n)})}function gg(n,e){return e().catch(t=>pg(n,t,e))}async function Ta(n){let e=De(n),t=bn(e),r=e.pu.length>0?e.pu[e.pu.length-1].batchId:Nl;for(;_w(e);)try{let s=await Ew(e.localStore,r);if(s===null){e.pu.length===0&&t.Er();break}r=s.batchId,Dw(e,s)}catch(s){await pg(e,s)}mg(e)&&Eg(e)}function _w(n){return Pi(n)&&n.pu.length<10}function Dw(n,e){n.pu.push(e);let t=bn(n);t.ur()&&t.br&&t.Sr(e.mutations)}function mg(n){return Pi(n)&&!bn(n).ar()&&n.pu.length>0}function Eg(n){bn(n).start()}async function yw(n){bn(n).Cr()}async function ww(n){let e=bn(n);for(let t of n.pu)e.Sr(t.mutations)}async function Iw(n,e,t){let r=n.pu.shift(),s=nl.from(r,e,t);await gg(n,()=>n.remoteSyncer.applySuccessfulWrite(s)),await Ta(n)}async function Tw(n,e){e&&bn(n).br&&await async function(r,s){if(function(a){return ay(a)&&a!==k.ABORTED}(s.code)){let i=r.pu.shift();bn(r).lr(),await gg(r,()=>r.remoteSyncer.rejectFailedWrite(i.batchId,s)),await Ta(r)}}(n,e),mg(n)&&Eg(n)}async function MC(n,e){let t=De(n);t.asyncQueue.verifyOperationInProgress(),Q(xi,"RemoteStore received new credentials");let r=Pi(t);t.xu.add(3),await Oi(t),r&&t.Cu.set("Unknown"),await t.remoteSyncer.handleCredentialChange(e),t.xu.delete(3),await Ia(t)}async function bw(n,e){let t=De(n);e?(t.xu.delete(2),await Ia(t)):e||(t.xu.add(2),await Oi(t),t.Cu.set("Unknown"))}function bn(n){return n.Mu||(n.Mu=function(t,r,s){let i=De(t);return i.Or(),new vc(r,i.connection,i.authCredentials,i.appCheckCredentials,i.serializer,s)}(n.datastore,n.asyncQueue,{pn:()=>Promise.resolve(),yn:yw.bind(null,n),bn:Tw.bind(null,n),vr:ww.bind(null,n),Dr:Iw.bind(null,n)}),n.vu.push(async e=>{e?(n.Mu.lr(),await Ta(n)):(await n.Mu.stop(),n.pu.length>0&&(Q(xi,`Stopping write stream with ${n.pu.length} pending writes`),n.pu=[]))})),n.Mu}var Tl=class n{constructor(e,t,r,s,i){this.asyncQueue=e,this.timerId=t,this.targetTimeMs=r,this.op=s,this.removalCallback=i,this.deferred=new Wt,this.then=this.deferred.promise.then.bind(this.deferred.promise),this.deferred.promise.catch(a=>{})}get promise(){return this.deferred.promise}static createAndSchedule(e,t,r,s,i){let a=Date.now()+r,u=new n(e,t,a,s,i);return u.start(r),u}start(e){this.timerHandle=setTimeout(()=>this.handleDelayElapsed(),e)}skipDelay(){return this.handleDelayElapsed()}cancel(e){this.timerHandle!==null&&(this.clearTimeout(),this.deferred.reject(new K(k.CANCELLED,"Operation cancelled"+(e?": "+e:""))))}handleDelayElapsed(){this.asyncQueue.enqueueAndForget(()=>this.timerHandle!==null?(this.clearTimeout(),this.op().then(e=>this.deferred.resolve(e))):Promise.resolve())}clearTimeout(){this.timerHandle!==null&&(this.removalCallback(this),clearTimeout(this.timerHandle),this.timerHandle=null)}};function _g(n,e){if(er("AsyncQueue",`${e}: ${n}`),Ri(n))return new K(k.UNAVAILABLE,`${e}: ${n}`);throw n}var la=class{constructor(){this.activeTargetIds=fy()}nc(e){this.activeTargetIds=this.activeTargetIds.add(e)}rc(e){this.activeTargetIds=this.activeTargetIds.delete(e)}tc(){let e={activeTargetIds:this.activeTargetIds.toArray(),updateTimeMs:Date.now()};return JSON.stringify(e)}};var bl=class{constructor(){this.kc=new la,this.Qc={},this.onlineStateHandler=null,this.sequenceNumberHandler=null}addPendingMutation(e){}updateMutationState(e,t,r){}addLocalQueryTarget(e,t=!0){return t&&this.kc.nc(e),this.Qc[e]||"not-current"}updateQueryState(e,t,r){this.Qc[e]=t}removeLocalQueryTarget(e){this.kc.rc(e)}isLocalQueryTarget(e){return this.kc.activeTargetIds.has(e)}clearQueryState(e){delete this.Qc[e]}getAllActiveQueryTargets(){return this.kc.activeTargetIds}isActiveQueryTarget(e){return this.kc.activeTargetIds.has(e)}start(){return this.kc=new la,Promise.resolve()}handleUserChange(e,t,r){}setOnlineState(e){}shutdown(){}writeSequenceNumber(e){}notifyBundleLoaded(e){}};function Yu(){return typeof document<"u"?document:null}var Al=class{constructor(){this.queries=GC(),this.onlineState="Unknown",this.Jc=new Set}terminate(){(function(t,r){let s=De(t),i=s.queries;s.queries=GC(),i.forEach((a,u)=>{for(let c of u.jc)c.onError(r)})})(this,new K(k.ABORTED,"Firestore shutting down"))}};function GC(){return new en(n=>Yp(n),Xp)}function Aw(n){n.Jc.forEach(e=>{e.next()})}var HC;(function(n){n.Default="default",n.Cache="cache"})(HC||(HC={}));var vw="SyncEngine";var vl=class{constructor(e,t,r,s,i,a){this.localStore=e,this.remoteStore=t,this.eventManager=r,this.sharedClientState=s,this.currentUser=i,this.maxConcurrentLimboResolutions=a,this.Cl={},this.Fl=new en(u=>Yp(u),Xp),this.Ol=new Map,this.Ml=new Set,this.Nl=new pt(te.comparator),this.Bl=new Map,this.Ll=new Ti,this.$l={},this.Ul=new Map,this.kl=fr.G_(),this.onlineState="Unknown",this.Ql=void 0}get isPrimaryClient(){return this.Ql===!0}};async function Sw(n,e,t){let r=Ow(n);try{let s=await function(a,u){let c=De(a),l=Ae.now(),f=u.reduce((R,_)=>R.add(_.key),je()),C,A;return c.persistence.runTransaction("Locally write mutations","readwrite",R=>{let _=Ks(),L=je();return c.iu.getEntries(R,f).next(G=>{_=G,_.forEach((z,W)=>{W.isValidDocument()||(L=L.add(z))})}).next(()=>c.localDocuments.getOverlayedDocuments(R,_)).next(G=>{C=G;let z=[];for(let W of u){let $=$D(W,C.get(W.key).overlayedDocument);$!=null&&z.push(new Xt(W.key,$,cp($.value.mapValue),$t.exists(!0)))}return c.mutationQueue.addMutationBatch(R,l,z,u)}).next(G=>{A=G;let z=G.applyToLocalDocumentSet(C,L);return c.documentOverlayCache.saveOverlays(R,G.batchId,z)})}).then(()=>({batchId:A.batchId,changes:Ap(C)}))}(r.localStore,e);r.sharedClientState.addPendingMutation(s.batchId),function(a,u,c){let l=a.$l[a.currentUser.toKey()];l||(l=new pt(Be)),l=l.insert(u,c),a.$l[a.currentUser.toKey()]=l}(r,s.batchId,t),await ba(r,s.changes),await Ta(r.remoteStore)}catch(s){let i=_g(s,"Failed to persist write");t.reject(i)}}function UC(n,e,t){let r=De(n);if(r.isPrimaryClient&&t===0||!r.isPrimaryClient&&t===1){let s=[];r.Fl.forEach((i,a)=>{let u=a.view.Yc(e);u.snapshot&&s.push(u.snapshot)}),function(a,u){let c=De(a);c.onlineState=u;let l=!1;c.queries.forEach((f,C)=>{for(let A of C.jc)A.Yc(u)&&(l=!0)}),l&&Aw(c)}(r.eventManager,e),s.length&&r.Cl.gr(s),r.onlineState=e,r.isPrimaryClient&&r.sharedClientState.setOnlineState(e)}}async function Rw(n,e){let t=De(n),r=e.batch.batchId;try{let s=await gw(t.localStore,e);yg(t,r,null),Dg(t,r),t.sharedClientState.updateMutationState(r,"acknowledged"),await ba(t,s)}catch(s){await kl(s)}}async function Nw(n,e,t){let r=De(n);try{let s=await function(a,u){let c=De(a);return c.persistence.runTransaction("Reject batch","readwrite-primary",l=>{let f;return c.mutationQueue.lookupMutationBatch(l,u).next(C=>(X(C!==null,37113),f=C.keys(),c.mutationQueue.removeMutationBatch(l,C))).next(()=>c.mutationQueue.performConsistencyCheck(l)).next(()=>c.documentOverlayCache.removeOverlaysForBatchId(l,f,u)).next(()=>c.localDocuments.recalculateAndSaveOverlaysForDocumentKeys(l,f)).next(()=>c.localDocuments.getDocuments(l,f))})}(r.localStore,e);yg(r,e,t),Dg(r,e),r.sharedClientState.updateMutationState(e,"rejected",t),await ba(r,s)}catch(s){await kl(s)}}function Dg(n,e){(n.Ul.get(e)||[]).forEach(t=>{t.resolve()}),n.Ul.delete(e)}function yg(n,e,t){let r=De(n),s=r.$l[r.currentUser.toKey()];if(s){let i=s.get(e);i&&(t?i.reject(t):i.resolve(),s=s.remove(e)),r.$l[r.currentUser.toKey()]=s}}async function ba(n,e,t){let r=De(n),s=[],i=[],a=[];r.Fl.isEmpty()||(r.Fl.forEach((u,c)=>{a.push(r.ql(c,e,t).then(l=>{if((l||t)&&r.isPrimaryClient){let f=l?!l.fromCache:t?.targetChanges.get(c.targetId)?.current;r.sharedClientState.updateQueryState(c.targetId,f?"current":"not-current")}if(l){s.push(l);let f=El.ka(c.targetId,l);i.push(f)}}))}),await Promise.all(a),r.Cl.gr(s),await async function(c,l){let f=De(c);try{await f.persistence.runTransaction("notifyLocalViewChanges","readwrite",C=>M.forEach(l,A=>M.forEach(A.$a,R=>f.persistence.referenceDelegate.addReference(C,A.targetId,R)).next(()=>M.forEach(A.Ua,R=>f.persistence.referenceDelegate.removeReference(C,A.targetId,R)))))}catch(C){if(!Ri(C))throw C;Q(Cw,"Failed to update sequence numbers: "+C)}for(let C of l){let A=C.targetId;if(!C.fromCache){let R=f.tu.get(A),_=R.snapshotVersion,L=R.withLastLimboFreeSnapshotVersion(_);f.tu=f.tu.insert(A,L)}}}(r.localStore,i))}async function xw(n,e){let t=De(n);if(!t.currentUser.isEqual(e)){Q(vw,"User change. New user:",e.toKey());let r=await Cg(t.localStore,e);t.currentUser=e,function(i,a){i.Ul.forEach(u=>{u.forEach(c=>{c.reject(new K(k.CANCELLED,a))})}),i.Ul.clear()}(t,"'waitForPendingWrites' promise is rejected due to a user change."),t.sharedClientState.handleUserChange(e,r.removedBatchIds,r.addedBatchIds),await ba(t,r._u)}}function Ow(n){let e=De(n);return e.remoteStore.remoteSyncer.applySuccessfulWrite=Rw.bind(null,e),e.remoteStore.remoteSyncer.rejectFailedWrite=Nw.bind(null,e),e}var dr=class{constructor(){this.kind="memory",this.synchronizeTabs=!1}async initialize(e){this.serializer=_a(e.databaseInfo.databaseId),this.sharedClientState=this.jl(e),this.persistence=this.zl(e),await this.persistence.start(),this.localStore=this.Hl(e),this.gcScheduler=this.Jl(e,this.localStore),this.indexBackfillerScheduler=this.Yl(e,this.localStore)}Jl(e,t){return null}Yl(e,t){return null}Hl(e){return pw(this.persistence,new Dl,e.initialUser,this.serializer)}zl(e){return new ca(ml.Ho,this.serializer)}jl(e){return new bl}async terminate(){this.gcScheduler?.stop(),this.indexBackfillerScheduler?.stop(),this.sharedClientState.shutdown(),await this.persistence.shutdown()}};dr.provider={build:()=>new dr};var ha=class extends dr{constructor(e){super(),this.cacheSizeBytes=e}Jl(e,t){X(this.persistence.referenceDelegate instanceof Ba,46915);let r=this.persistence.referenceDelegate.garbageCollector;return new Oc(r,e.asyncQueue,t)}zl(e){let t=this.cacheSizeBytes!==void 0?Et.withCacheSize(this.cacheSizeBytes):Et.DEFAULT;return new ca(r=>Ba.Ho(r,t),this.serializer)}};var as=class{async initialize(e,t){this.localStore||(this.localStore=e.localStore,this.sharedClientState=e.sharedClientState,this.datastore=this.createDatastore(t),this.remoteStore=this.createRemoteStore(t),this.eventManager=this.createEventManager(t),this.syncEngine=this.createSyncEngine(t,!e.synchronizeTabs),this.sharedClientState.onlineStateHandler=r=>UC(this.syncEngine,r,1),this.remoteStore.remoteSyncer.handleCredentialChange=xw.bind(null,this.syncEngine),await bw(this.remoteStore,this.syncEngine.isPrimaryClient))}createEventManager(e){return function(){return new Al}()}createDatastore(e){let t=_a(e.databaseInfo.databaseId),r=Iy(e.databaseInfo);return Ty(e.authCredentials,e.appCheckCredentials,r,t)}createRemoteStore(e){return function(r,s,i,a,u){return new Il(r,s,i,a,u)}(this.localStore,this.datastore,e.asyncQueue,t=>UC(this.syncEngine,t,0),function(){return Jo.cn()?new Jo:new wc}())}createSyncEngine(e,t){return function(s,i,a,u,c,l,f){let C=new vl(s,i,a,u,c,l);return f&&(C.Ql=!0),C}(this.localStore,this.remoteStore,this.eventManager,this.sharedClientState,e.initialUser,e.maxConcurrentLimboResolutions,t)}async terminate(){await async function(t){let r=De(t);Q(xi,"RemoteStore shutting down."),r.xu.add(5),await Oi(r),r.Du.shutdown(),r.Cu.set("Unknown")}(this.remoteStore),this.datastore?.terminate(),this.eventManager?.terminate()}};as.provider={build:()=>new as};var An="FirestoreClient",Sl=class{constructor(e,t,r,s,i){this.authCredentials=e,this.appCheckCredentials=t,this.asyncQueue=r,this._databaseInfo=s,this.user=He.UNAUTHENTICATED,this.clientId=Fr.newId(),this.authCredentialListener=()=>Promise.resolve(),this.appCheckCredentialListener=()=>Promise.resolve(),this._uninitializedComponentsProvider=i,this.authCredentials.start(r,async a=>{Q(An,"Received user=",a.uid),await this.authCredentialListener(a),this.user=a}),this.appCheckCredentials.start(r,a=>(Q(An,"Received new app check token=",a),this.appCheckCredentialListener(a,this.user)))}get configuration(){return{asyncQueue:this.asyncQueue,databaseInfo:this._databaseInfo,clientId:this.clientId,authCredentials:this.authCredentials,appCheckCredentials:this.appCheckCredentials,initialUser:this.user,maxConcurrentLimboResolutions:100}}setCredentialChangeListener(e){this.authCredentialListener=e}setAppCheckTokenChangeListener(e){this.appCheckCredentialListener=e}terminate(){this.asyncQueue.enterRestrictedMode();let e=new Wt;return this.asyncQueue.enqueueAndForgetEvenWhileRestricted(async()=>{try{this._onlineComponents&&await this._onlineComponents.terminate(),this._offlineComponents&&await this._offlineComponents.terminate(),this.authCredentials.shutdown(),this.appCheckCredentials.shutdown(),e.resolve()}catch(t){let r=_g(t,"Failed to shutdown persistence");e.reject(r)}}),e.promise}};async function Xu(n,e){n.asyncQueue.verifyOperationInProgress(),Q(An,"Initializing OfflineComponentProvider");let t=n.configuration;await e.initialize(t);let r=t.initialUser;n.setCredentialChangeListener(async s=>{r.isEqual(s)||(await Cg(e.localStore,s),r=s)}),e.persistence.setDatabaseDeletedListener(()=>n.terminate()),n._offlineComponents=e}async function qC(n,e){n.asyncQueue.verifyOperationInProgress();let t=await Pw(n);Q(An,"Initializing OnlineComponentProvider"),await e.initialize(t,n.configuration),n.setCredentialChangeListener(r=>MC(e.remoteStore,r)),n.setAppCheckTokenChangeListener((r,s)=>MC(e.remoteStore,s)),n._onlineComponents=e}async function Pw(n){if(!n._offlineComponents)if(n._uninitializedComponentsProvider){Q(An,"Using user provided OfflineComponentProvider");try{await Xu(n,n._uninitializedComponentsProvider._offline)}catch(e){let t=e;if(!function(s){return s.name==="FirebaseError"?s.code===k.FAILED_PRECONDITION||s.code===k.UNIMPLEMENTED:!(typeof DOMException<"u"&&s instanceof DOMException)||s.code===22||s.code===20||s.code===11}(t))throw t;Gt("Error using user provided cache. Falling back to memory cache: "+t),await Xu(n,new dr)}}else Q(An,"Using default OfflineComponentProvider"),await Xu(n,new ha(void 0));return n._offlineComponents}async function Fw(n){return n._onlineComponents||(n._uninitializedComponentsProvider?(Q(An,"Using user provided OnlineComponentProvider"),await qC(n,n._uninitializedComponentsProvider._online)):(Q(An,"Using default OnlineComponentProvider"),await qC(n,new as))),n._onlineComponents}function Lw(n){return Fw(n).then(e=>e.syncEngine)}function wg(n,e){let t=new Wt;return n.asyncQueue.enqueueAndForget(async()=>Sw(await Lw(n),e,t)),t.promise}var Jl=class{constructor(e,t,r,s,i){this._firestore=e,this._userDataWriter=t,this._key=r,this._document=s,this._converter=i}get id(){return this._key.path.lastSegment()}get ref(){return new rt(this._firestore,this._converter,this._key)}exists(){return this._document!==null}data(){if(this._document){if(this._converter){let e=new Vw(this._firestore,this._userDataWriter,this._key,this._document,null);return this._converter.fromFirestore(e)}return this._userDataWriter.convertValue(this._document.data.value)}}_fieldsProto(){return this._document?.data.clone().value.mapValue.fields??void 0}get(e){if(this._document){let t=this._document.data.field(Ni("DocumentSnapshot.get",e));if(t!==null)return this._userDataWriter.convertValue(t)}}},Vw=class extends Jl{data(){return super.data()}};function Ig(n,e,t){let r;return r=n?t&&(t.merge||t.mergeFields)?n.toFirestore(e,t):n.toFirestore(e):e,r}var jC="AsyncQueue",fa=class{constructor(e=Promise.resolve()){this._E=[],this.oE=!1,this.aE=[],this.uE=null,this.cE=!1,this.lE=!1,this.EE=[],this._r=new zo(this,"async_queue_retry"),this.hE=()=>{let r=Yu();r&&Q(jC,"Visibility state changed to "+r.visibilityState),this._r.Xn()},this.TE=e;let t=Yu();t&&typeof t.addEventListener=="function"&&t.addEventListener("visibilitychange",this.hE)}get isShuttingDown(){return this.oE}enqueueAndForget(e){this.enqueue(e)}enqueueAndForgetEvenWhileRestricted(e){this.PE(),this.IE(e)}enterRestrictedMode(e){if(!this.oE){this.oE=!0,this.lE=e||!1;let t=Yu();t&&typeof t.removeEventListener=="function"&&t.removeEventListener("visibilitychange",this.hE)}}enqueue(e){if(this.PE(),this.oE)return new Promise(()=>{});let t=new Wt;return this.IE(()=>this.oE&&this.lE?Promise.resolve():(e().then(t.resolve,t.reject),t.promise)).then(()=>t.promise)}enqueueRetryable(e){this.enqueueAndForget(()=>(this._E.push(e),this.RE()))}async RE(){if(this._E.length!==0){try{await this._E[0](),this._E.shift(),this._r.reset()}catch(e){if(!Ri(e))throw e;Q(jC,"Operation failed with retryable error: "+e)}this._E.length>0&&this._r.Yn(()=>this.RE())}}IE(e){let t=this.TE.then(()=>(this.cE=!0,e().catch(r=>{throw this.uE=r,this.cE=!1,er("INTERNAL UNHANDLED ERROR: ",JC(r)),r}).then(r=>(this.cE=!1,r))));return this.TE=t,t}enqueueAfterDelay(e,t,r){this.PE(),this.EE.indexOf(e)>-1&&(t=0);let s=Tl.createAndSchedule(this,e,t,r,i=>this.AE(i));return this.aE.push(s),s}PE(){this.uE&&ee(47125,{VE:JC(this.uE)})}verifyOperationInProgress(){}async dE(){let e;do e=this.TE,await e;while(e!==this.TE)}fE(e){for(let t of this.aE)if(t.timerId===e)return!0;return!1}mE(e){return this.dE().then(()=>{this.aE.sort((t,r)=>t.targetTimeMs-r.targetTimeMs);for(let t of this.aE)if(t.skipDelay(),e!=="all"&&t.timerId===e)break;return this.dE()})}pE(e){this.EE.push(e)}AE(e){let t=this.aE.indexOf(e);this.aE.splice(t,1)}};function JC(n){let e=n.message||"";return n.stack&&(e=n.stack.includes(n.message)?n.stack:n.message+`
+`+n.stack),e}var us=class extends Ml{constructor(e,t,r,s){super(e,t,r,s),this.type="firestore",this._queue=new fa,this._persistenceKey=s?.name||"[DEFAULT]"}async _terminate(){if(this._firestoreClient){let e=this._firestoreClient.terminate();this._queue=new fa(e),this._firestoreClient=void 0,await e}}};function Kl(n,e){let t=typeof n=="object"?n:Ns(),r=typeof n=="string"?n:e||Ro,s=Vn(t,"firestore").getImmediate({identifier:r});if(!s._initialized){let i=nf("firestore");i&&Lp(s,...i)}return s}function Tg(n){if(n._terminated)throw new K(k.FAILED_PRECONDITION,"The client has already been terminated.");return n._firestoreClient||kw(n),n._firestoreClient}function kw(n){let e=n._freezeSettings(),t=Ay(n._databaseId,n._app?.options.appId||"",n._persistenceKey,n._app?.options.apiKey,e);n._componentsProvider||e.localCache?._offlineComponentProvider&&e.localCache?._onlineComponentProvider&&(n._componentsProvider={_offline:e.localCache._offlineComponentProvider,_online:e.localCache._onlineComponentProvider}),n._firestoreClient=new Sl(n._authCredentials,n._appCheckCredentials,n._queue,t,n._componentsProvider&&function(s){let i=s?._online.build();return{_offline:s?._offline.build(i),_online:i}}(n._componentsProvider))}var Qn=class{constructor(e,t){this.hasPendingWrites=e,this.fromCache=t}isEqual(e){return this.hasPendingWrites===e.hasPendingWrites&&this.fromCache===e.fromCache}},Yn=class n extends Jl{constructor(e,t,r,s,i,a){super(e,t,r,s,a),this._firestore=e,this._firestoreImpl=e,this.metadata=i}exists(){return super.exists()}data(e={}){if(this._document){if(this._converter){let t=new Xn(this._firestore,this._userDataWriter,this._key,this._document,this.metadata,null);return this._converter.fromFirestore(t,e)}return this._userDataWriter.convertValue(this._document.data.value,e.serverTimestamps)}}get(e,t={}){if(this._document){let r=this._document.data.field(Ni("DocumentSnapshot.get",e));if(r!==null)return this._userDataWriter.convertValue(r,t.serverTimestamps)}}toJSON(){if(this.metadata.hasPendingWrites)throw new K(k.FAILED_PRECONDITION,"DocumentSnapshot.toJSON() attempted to serialize a document with pending writes. Await waitForPendingWrites() before invoking toJSON().");let e=this._document,t={};return t.type=n._jsonSchemaVersion,t.bundle="",t.bundleSource="DocumentSnapshot",t.bundleName=this._key.toString(),!e||!e.isValidDocument()||!e.isFoundDocument()?t:(this._userDataWriter.convertObjectMap(e.data.value.mapValue.fields,"previous"),t.bundle=(this._firestore,this.ref.path,"NOT SUPPORTED"),t)}};Yn._jsonSchemaVersion="firestore/documentSnapshot/1.0",Yn._jsonSchema={type:Re("string",Yn._jsonSchemaVersion),bundleSource:Re("string","DocumentSnapshot"),bundleName:Re("string"),bundle:Re("string")};var Xn=class extends Yn{data(e={}){return super.data(e)}},Pr=class n{constructor(e,t,r,s){this._firestore=e,this._userDataWriter=t,this._snapshot=s,this.metadata=new Qn(s.hasPendingWrites,s.fromCache),this.query=r}get docs(){let e=[];return this.forEach(t=>e.push(t)),e}get size(){return this._snapshot.docs.size}get empty(){return this.size===0}forEach(e,t){this._snapshot.docs.forEach(r=>{e.call(t,new Xn(this._firestore,this._userDataWriter,r.key,r,new Qn(this._snapshot.mutatedKeys.has(r.key),this._snapshot.fromCache),this.query.converter))})}docChanges(e={}){let t=!!e.includeMetadataChanges;if(t&&this._snapshot.excludesMetadataChanges)throw new K(k.INVALID_ARGUMENT,"To include metadata changes with your document changes, you must also pass { includeMetadataChanges:true } to onSnapshot().");return this._cachedChanges&&this._cachedChangesIncludeMetadataChanges===t||(this._cachedChanges=function(s,i){if(s._snapshot.oldDocs.isEmpty()){let a=0;return s._snapshot.docChanges.map(u=>{Ft(s._snapshot.query)?fw(s._snapshot.query):Tp(s.query._query);let c=new Xn(s._firestore,s._userDataWriter,u.doc.key,u.doc,new Qn(s._snapshot.mutatedKeys.has(u.doc.key),s._snapshot.fromCache),s.query.converter);return u.doc,{type:"added",doc:c,oldIndex:-1,newIndex:a++}})}{let a=s._snapshot.oldDocs;return s._snapshot.docChanges.filter(u=>i||u.type!==3).map(u=>{let c=new Xn(s._firestore,s._userDataWriter,u.doc.key,u.doc,new Qn(s._snapshot.mutatedKeys.has(u.doc.key),s._snapshot.fromCache),s.query.converter),l=-1,f=-1;return u.type!==0&&(l=a.indexOf(u.doc.key),a=a.delete(u.doc.key)),u.type!==1&&(a=a.add(u.doc),f=a.indexOf(u.doc.key)),{type:Mw(u.type),doc:c,oldIndex:l,newIndex:f}})}}(this,t),this._cachedChangesIncludeMetadataChanges=t),this._cachedChanges}toJSON(){if(this.metadata.hasPendingWrites)throw new K(k.FAILED_PRECONDITION,"QuerySnapshot.toJSON() attempted to serialize a document with pending writes. Await waitForPendingWrites() before invoking toJSON().");let e={};e.type=n._jsonSchemaVersion,e.bundleSource="QuerySnapshot",e.bundleName=Fr.newId(),this._firestore._databaseId.database,this._firestore._databaseId.projectId;let t=[],r=[],s=[];return this.docs.forEach(i=>{i._document!==null&&(t.push(i._document),r.push(this._userDataWriter.convertObjectMap(i._document.data.value.mapValue.fields,"previous")),s.push(i.ref.path))}),e.bundle=(this._firestore,this.query._query,e.bundleName,"NOT SUPPORTED"),e}};function Mw(n){switch(n){case 0:return"added";case 2:case 3:return"modified";case 1:return"removed";default:return ee(61501,{type:n})}}Pr._jsonSchemaVersion="firestore/querySnapshot/1.0",Pr._jsonSchema={type:Re("string",Pr._jsonSchemaVersion),bundleSource:Re("string","QuerySnapshot"),bundleName:Re("string"),bundle:Re("string")};function vg(n,e,t){n=Ai(n,rt);let r=Ai(n.firestore,us),s=Ig(n.converter,e,t),i=kp(r);return Rg(r,[Mp(i,"setDoc",n._key,s,n.converter!==null,t).toMutation(n._key,$t.none())])}function Sg(n){return Rg(Ai(n.firestore,us),[new Qr(n._key,$t.none())])}function Rg(n,e){let t=Tg(n);return wg(t,e)}var bg="@firebase/firestore",Ag="4.20.0";(function(e,t=!0){KC(Df),Tt(new tt("firestore",(r,{instanceIdentifier:s,options:i})=>{let a=r.getProvider("app").getImmediate(),u=new us(new Uo(r.getProvider("auth-internal")),new jo(a,r.getProvider("app-check-internal")),tp(a,s),a);return i={useFetchStreams:t,...i},u._setSettings(i),u},"PUBLIC").setMultipleInstances(!0)),ot(bg,Ag,e),ot(bg,Ag,"esm2020")})();var Gw={apiKey:"AIzaSyB9Fr24EFfohLFEPN3q6OBjqDYkRSIoRCA",authDomain:"t-millie.firebaseapp.com",projectId:"t-millie",storageBucket:"t-millie.firebasestorage.app",messagingSenderId:"878482073750",appId:"1:878482073750:web:606985ef16f35bd88afab7"},Ng="BC0tuBgo5iR758zp2u2gFPpH2JB_DAdXwjCy8BtMS2vt77atMhw-CWxiJfvjyPn5ZvxGFvJE77KYyg1sHaSd3MY",Ql=du(Gw),xg=Kl(Ql),Hw=async n=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n)))].map(e=>e.toString(16).padStart(2,"0")).join(""),zl=(n,e,t=2e4)=>Promise.race([e,new Promise((r,s)=>setTimeout(()=>s(new Error(`${n} \uC2DC\uAC04 \uCD08\uACFC`)),t))]).catch(r=>{throw new Error(`${n}: ${r?.code||r?.message||r}`)});async function XT(n,e=()=>{}){if(!Ng)throw new Error("\uC6F9 \uD478\uC2DC \uD0A4 \uC5C6\uC74C");if(!await Ru())throw new Error("\uC774 \uBE0C\uB77C\uC6B0\uC800\uB294 \uD478\uC2DC\uB97C \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uC544\uC694");e("1/3 \uC54C\uB9BC \uC11C\uBE44\uC2A4 \uC5F0\uACB0 \uC911");let t=await zl("\uC11C\uBE44\uC2A4 \uC6CC\uCEE4",navigator.serviceWorker.ready);e("2/3 \uC774 \uAE30\uAE30 \uB4F1\uB85D \uC911");let r=await zl("\uAE30\uAE30 \uD1A0\uD070",pd(Nu(Ql),{vapidKey:Ng,serviceWorkerRegistration:t}),3e4);if(!r)throw new Error("\uAE30\uAE30 \uD1A0\uD070\uC744 \uBC1B\uC9C0 \uBABB\uD588\uC5B4\uC694");e("3/3 \uC124\uC815 \uC800\uC7A5 \uC911");let s=await Hw(r);return await zl("\uC124\uC815 \uC800\uC7A5",vg(Da(xg,"subs",s),{token:r,on:!!n.on,lead:Number(n.lead)||30,types:{ticket:!!n.types.ticket,match:!!n.types.match,goods:!!n.types.goods,fan:!!n.types.fan,event:!!n.types.event},updatedAt:Gl()})),localStorage.setItem("t1push",s),!0}async function ZT(){let n=localStorage.getItem("t1push");try{n&&await Sg(Da(xg,"subs",n))}catch{}try{await gd(Nu(Ql))}catch{}localStorage.removeItem("t1push")}export{Ng as VAPID_KEY,ZT as removePush,XT as savePush};
+/*! Bundled license information:
 
-const firebaseConfig = {
-  apiKey: 'AIzaSyB9Fr24EFfohLFEPN3q6OBjqDYkRSIoRCA',
-  authDomain: 't-millie.firebaseapp.com',
-  projectId: 't-millie',
-  storageBucket: 't-millie.firebasestorage.app',
-  messagingSenderId: '878482073750',
-  appId: '1:878482073750:web:606985ef16f35bd88afab7'
-};
-// Public "Web Push certificate" key from Firebase > Project settings > Cloud Messaging.
-export const VAPID_KEY = 'BC0tuBgo5iR758zp2u2gFPpH2JB_DAdXwjCy8BtMS2vt77atMhw-CWxiJfvjyPn5ZvxGFvJE77KYyg1sHaSd3MY';
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
 
-const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
 
-export async function ready() { return !!VAPID_KEY && await isSupported(); }
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
 
-// Register (or refresh) this device with its current settings.
-export async function savePush(S) {
-  if (!(await ready())) return false;
-  const reg = await navigator.serviceWorker.ready;
-  const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-  if (!token) return false;
-  const id = await sha(token);
-  await setDoc(doc(db, 'subs', id), {
-    token, on: !!S.on, lead: Number(S.lead) || 30,
-    types: { ticket: !!S.types.ticket, match: !!S.types.match, goods: !!S.types.goods, fan: !!S.types.fan, event: !!S.types.event },
-    updatedAt: serverTimestamp()
-  });
-  localStorage.setItem('t1push', id);
-  return true;
-}
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
 
-export async function removePush() {
-  const id = localStorage.getItem('t1push');
-  try { if (id) await deleteDoc(doc(db, 'subs', id)); } catch (e) {}
-  try { await deleteToken(getMessaging(app)); } catch (e) {}
-  localStorage.removeItem('t1push');
-}
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/util/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/component/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/logger/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+firebase/app/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/installations/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/installations/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/installations/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/installations/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/messaging/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2018 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+   * in compliance with the License. You may obtain a copy of the License at
+   *
+   * http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software distributed under the License
+   * is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+   * or implied. See the License for the specific language governing permissions and limitations under
+   * the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/messaging/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/messaging/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/messaging/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/messaging/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/messaging/dist/esm/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js:
+  (** @license
+  Copyright The Closure Library Authors.
+  SPDX-License-Identifier: Apache-2.0
+  *)
+  (** @license
+  
+   Copyright The Closure Library Authors.
+   SPDX-License-Identifier: Apache-2.0
+  *)
+
+@firebase/webchannel-wrapper/dist/webchannel-blob/esm/webchannel_blob_es2018.js:
+  (** @license
+  Copyright The Closure Library Authors.
+  SPDX-License-Identifier: Apache-2.0
+  *)
+  (** @license
+  
+   Copyright The Closure Library Authors.
+   SPDX-License-Identifier: Apache-2.0
+  *)
+
+re2js/build/index.js:
+  (*!
+  * re2js
+  * RE2JS is the JavaScript port of RE2, a regular expression engine that provides linear time matching
+  *
+  * @version v2.11.0
+  * @author Oleksii Vasyliev
+  * @homepage https://github.com/le0pard/re2js#readme
+  * @repository [object Object]
+  * @license MIT
+  *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * Copyright 2021 M.Vokhmentsev
+   *
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2018 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2018 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2026 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (* Copyright 2024 Google LLC* @license *)
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law | agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES | CONDITIONS OF ANY KIND, either express | implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (* Copyright 2024 Google LLC* @license *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2018 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2019 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2024 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2025 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/common-C7fSmnBW.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2017 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2022 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2020 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+
+@firebase/firestore/dist/index.esm.js:
+  (**
+   * @license
+   * Copyright 2023 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *   http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   *)
+*/

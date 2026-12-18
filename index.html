@@ -214,6 +214,7 @@ footer a{color:var(--sub)}
         <div class="links" id="calLinks"></div>
       </div>
     </div>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 7</p>
   </section>
 
   <footer>
@@ -275,9 +276,9 @@ let pushMod = null, pushErr = '';
 const hasPush = () => { try { return !!localStorage.getItem('t1push'); } catch(e) { return false; } };
 async function syncPush(){
   try {
-    pushMod ??= await import('./push.js?v=5');
-    pushErr = '';
-    if (S.on) { if (!(await pushMod.savePush(S))) pushErr = '이 기기에서는 백그라운드 알림을 등록하지 못했어요.'; }
+    pushErr = S.on ? '알림 등록 준비 중…' : ''; if (st.view === 'settings') renderSettings();
+    pushMod ??= await import('./push.js?v=7');
+    if (S.on) { await pushMod.savePush(S, msg => { pushErr = '알림 등록 중… ' + msg; if (st.view === 'settings') renderSettings(); }); pushErr = ''; }
     else await pushMod.removePush();
   } catch (e) { pushErr = '알림 등록 실패: ' + (e?.code || e?.message || e); console.warn('push', e); }
   if (st.view === 'settings') renderSettings();
@@ -390,15 +391,16 @@ function renderInfo(){
     : `<p style="margin:0;color:var(--sub)">${esc(s.note || '시즌이 시작되면 순위가 표시돼요.')}</p>`;
 }
 
+let permMsg = '';
 const notifSupported = 'Notification' in window && 'serviceWorker' in navigator;
 function renderSettings(){
   const on = document.getElementById('nOn');
   on.checked = S.on && notifSupported && Notification.permission === 'granted';
   on.disabled = !notifSupported;
   document.getElementById('nLead').value = String(S.lead);
-  document.getElementById('permNote').textContent = !notifSupported ? '이 브라우저는 알림을 지원하지 않아요. 홈 화면에 설치한 뒤 다시 시도해 보세요.'
+  document.getElementById('permNote').textContent = permMsg ? permMsg : !notifSupported ? '이 브라우저는 알림을 지원하지 않아요. 홈 화면에 설치한 뒤 다시 시도해 보세요.'
     : Notification.permission === 'denied' ? '알림이 차단돼 있어요. 휴대폰 설정 > 앱 > 크롬(또는 T1 일정) > 알림에서 허용해 주세요.'
-    : '휴대폰 알림으로 미리 알려드려요';
+    : `휴대폰 알림으로 미리 알려드려요 (권한: ${({granted:'허용됨',default:'아직 안 물어봄',denied:'차단됨'})[Notification.permission] || Notification.permission})`;
   document.getElementById('pushNote').textContent = pushErr && S.on ? pushErr : hasPush()
     ? '앱을 닫아도 알림이 와요. 설정을 바꾸면 바로 반영돼요.'
     : '지금은 앱이 열려 있거나 최근에 열었을 때 알림이 와요. 앱을 닫아도 오는 알림은 준비 중이에요. 그 전까지는 아래 캘린더 구독으로 확실하게 알림을 받을 수 있어요.';
@@ -514,9 +516,14 @@ document.addEventListener('change', async ev => {
   const t = ev.target;
   if (t.id === 'nOn') {
     if (t.checked) {
-      const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      permMsg = '알림 권한을 요청하는 중이에요…'; document.getElementById('permNote').textContent = permMsg;
+      const p = Notification.permission === 'granted' ? 'granted'
+        : await Promise.race([Notification.requestPermission(), new Promise(r => setTimeout(() => r('timeout'), 15000))]);
       S.on = p === 'granted';
-      if (!S.on) toast('알림 권한을 허용해야 켤 수 있어요');
+      permMsg = S.on ? '' : p === 'denied'
+        ? '알림이 차단돼 있어요. 휴대폰 설정 > 애플리케이션 > 티밀리(또는 Chrome) > 알림을 허용한 뒤 다시 켜주세요.'
+        : '알림 허용 창이 뜨지 않았어요. 휴대폰 설정 > 애플리케이션 > 티밀리(또는 Chrome) > 알림을 켜고, 크롬에서 이 주소의 사이트 설정 > 알림도 허용한 뒤 다시 켜주세요.';
+      if (!S.on) toast('알림 권한이 아직 허용되지 않았어요');
       else { toast(`일정 ${S.lead}분 전에 알려드릴게요`); try { const reg = await navigator.serviceWorker.ready; await reg.periodicSync?.register('t1-alarms', {minInterval: 15*6e4}); } catch(e) {} }
     } else S.on = false;
     saveS(); renderSettings(); checkAlarms(); syncPush();

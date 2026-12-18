@@ -31,3 +31,9 @@ T1 리그 오브 레전드 경기 일정을 구글 캘린더처럼 보여주는 
 
 ## 나중에 플레이스토어로
 같은 주소를 [PWABuilder](https://www.pwabuilder.com) 또는 Bubblewrap으로 포장(TWA)해 Google Play에 올릴 수 있습니다. 구글 개발자 계정(25달러)과 신분 확인이 필요하고, 개인 계정은 테스터 12명이 14일간 비공개 테스트를 해야 출시할 수 있습니다.
+
+## 알림 (Firebase)
+- `src/push.src.js`가 원본이고, `push.js`는 esbuild로 묶은 파일입니다:
+  `npx esbuild src/push.src.js --bundle --minify --format=esm --target=es2020 --outfile=push.js` (firebase@13.4.0)
+- 기기 설정은 Firestore `subs` 컬렉션에 저장되고, `.github/workflows/notify.yml`이 10분마다 `tools/notify.mjs`로 알림을 보냅니다.
+- 보안 규칙은 `firestore.rules`, 서비스 계정은 저장소 Secret `FIREBASE_SERVICE_ACCOUNT`.
