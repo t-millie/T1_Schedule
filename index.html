@@ -40,6 +40,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .next .vs{display:block;font-size:clamp(24px,7vw,34px);font-weight:900;line-height:1.15;margin:2px 0}
 .next .meta{font-size:14px;opacity:.85}
 .next .cd{color:#ff6b84;font-weight:700}
+.next:has(.nlg){display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}.next .nlg{grid-column:2;grid-row:1/4;width:64px;height:64px;margin:0}
+.lg{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+.ev:has(.elg){display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}.ev .elg{grid-column:2;grid-row:1/4;width:48px;height:48px;margin:0}
+.shd .slg{width:44px;height:44px;margin:0;color:var(--ink)}
 .filters{display:flex;flex-wrap:wrap;gap:0 18px;border-bottom:1px solid var(--line)}
 .filters:empty{display:none}
 .filters button{min-height:42px;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -67,13 +71,13 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .cols,.done{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr .8fr;gap:8px}
 .cols{position:sticky;top:var(--toph,110px);z-index:3;background:var(--bg);margin-top:14px;padding:8px 4px 8px 15px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--ink)}
 .cols span:nth-child(n+3),.done .o,.done .num,.done .rs{text-align:center}
-.cols,.done{grid-template-columns:1.2fr 1.1fr 1.2fr 1fr .8fr}
+.cols,.done{grid-template-columns:1.05fr 1.5fr .95fr .85fr .65fr;gap:6px}
 .done.up{color:var(--ink)}.done.up>span:first-child{font-weight:700}
 .done .tg{overflow:hidden;text-overflow:ellipsis}
 .done .num{font-variant-numeric:tabular-nums;color:var(--ink)}
 .done{align-items:center;width:100%;text-align:start;padding:14px 4px 14px 12px;border-left:3px solid var(--line);border-bottom:1px solid var(--line);color:var(--sub);font-size:15.5px;min-height:56px}
 .done.intl{border-left-color:color-mix(in srgb,var(--intl) 45%,transparent)}.done.league{border-left-color:color-mix(in srgb,var(--red) 45%,transparent)}
-.done .tg{font-weight:900;font-size:14px;white-space:nowrap}
+.done .tg{font-weight:900;font-size:14px;white-space:nowrap;display:flex;align-items:center}.done .tg .lg{width:22px;height:22px;margin-right:5px}
 .done .tg.league{color:var(--red)}.done .tg.intl{color:var(--intl)}
 .ev .tg{font-weight:900;opacity:1}
 .mtg{font-weight:900;margin-right:3px}
@@ -274,13 +278,22 @@ function tag(e){
     : /Esports World Cup|EWC/.test(t) ? 'EWC' : /KeSPA/.test(t) ? 'KeSPA컵' : /월드|Worlds|World Championship/.test(t) ? '월즈'
     : /First Stand|퍼스트/.test(t) ? '퍼스트' : '';
 }
+const LOGO = {LCK:'lck', 'LCK컵':'lck', '선발전':'lck', MSI:'msi', '월즈':'worlds', '퍼스트':'first_stand'};
+function logoKey(e){
+  if (e.kind === 'match') return LOGO[tag(e)] || '';
+  if (e.kind !== 'event') return '';
+  const t = (e.tour || '') + ' ' + (e.title || '');
+  return /EWC|Esports World Cup|KeSPA/.test(t) ? '' : /First Stand|퍼스트/.test(t) ? 'first_stand' : /MSI/.test(t) ? 'msi'
+    : /월드|월즈|Worlds/.test(t) ? 'worlds' : /LCK|선발전/.test(t) ? 'lck' : '';
+}
+const logo = (e, cls='') => { const k = logoKey(e); return k ? `<i class="lg ${cls}" style="--m:url(logos/${k}.png)" aria-hidden="true"></i>` : ''; };
 function chip(e){
   return `<button class="ev ${e.ty} ${e.status==='tba'?'tba':''}" data-id="${esc(e.id)}">
-    <span class="dl">${tag(e)?`<b class="tg">${tag(e)}</b> · `:''}${esc(dateLabel(e))}</span><span class="t">${esc(evTitle(e))}</span><span class="s">${evSub(e)}</span></button>`;
+    <span class="dl">${tag(e)?`<b class="tg">${tag(e)}</b> · `:''}${esc(dateLabel(e))}</span><span class="t">${esc(evTitle(e))}</span><span class="s">${evSub(e)}</span>${logo(e, 'elg')}</button>`;
 }
 function doneRow(e){
   const dd = new Date((e.k || e.m + '-01') + 'T12:00:00+09:00'), r = e.result;
-  return `<button class="done ${e.ty} ${e.past?'':'up'}" data-id="${esc(e.id)}"><span>${e.k ? `${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}` : '-'}</span><span class="tg ${e.ty}">${tag(e)}</span><span class="o">${e.kind==='match' && e.opp && e.opp !== '미정' ? esc(oppTag(e)) : '-'}</span>${r?`<span class="num">${esc(r.score)}</span><span class="rs"><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span class="num">-</span><span class="rs">-</span>'}</button>`;
+  return `<button class="done ${e.ty} ${e.past?'':'up'}" data-id="${esc(e.id)}"><span>${e.k ? `${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}` : '-'}</span><span class="tg ${e.ty}">${logo(e)}${tag(e)}</span><span class="o">${e.kind==='match' && e.opp && e.opp !== '미정' ? esc(oppTag(e)) : '-'}</span>${r?`<span class="num">${esc(r.score)}</span><span class="rs"><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span class="num">-</span><span class="rs">-</span>'}</button>`;
 }
 const left = ms => { const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4); return d>0 ? `${d}일 ${h}시간` : h>0 ? `${h}시간 ${m}분` : `${m}분`; };
 
@@ -291,12 +304,12 @@ function renderNext(){
     const diff = n.s.getTime() - now;
     box.dataset.id = n.id;
     box.innerHTML = `<span class="lab">다음 경기 · ${esc(n.tour||'')}</span><span class="vs">T1 vs ${esc(oppTag(n))}</span>
-      <span class="meta">${esc(mdOf(n.s))} ${esc(timeOf(n.s))} · ${esc(n.bo||'')} · <span class="cd">${diff <= 0 ? '경기 중' : left(diff) + ' 남음'}</span></span>`;
+      <span class="meta">${esc(mdOf(n.s))} ${esc(timeOf(n.s))} · ${esc(n.bo||'')} · <span class="cd">${diff <= 0 ? '경기 중' : left(diff) + ' 남음'}</span></span>${logo(n, 'nlg')}`;
   } else {
     const t = EV.find(e => e.kind==='event' && e.m >= todayKey.slice(0,7));
     box.dataset.id = t ? t.id : '';
     box.innerHTML = `<span class="lab">다음 경기</span><span class="vs" style="font-size:clamp(20px,5.5vw,28px)">발표된 경기 없음</span>
-      <span class="meta">${t ? `다음 대회 ${esc(t.title)} · ${esc(t.when||'')}` : ''}</span>`;
+      <span class="meta">${t ? `다음 대회 ${esc(t.title)} · ${esc(t.when||'')}` : ''}</span>${t ? logo(t, 'nlg') : ''}`;
   }
 }
 function renderFilters(){
@@ -467,7 +480,7 @@ function openSheet(id, fromHistory){
   else if (e.source && !e.result) acts += `<a class="btn" href="${esc(e.source)}" target="_blank" rel="noopener">출처</a>`;
   const sh = document.getElementById('sheet');
   sh.innerHTML = `<div class="grab"></div>
-    <div class="shd"><h3 id="shTitle">${esc(e.result ? (e.tour || evTitle(e)) : evTitle(e))}</h3><button class="x" id="closeSh" aria-label="닫기">✕</button></div>
+    <div class="shd">${logo(e, 'slg')}<h3 id="shTitle">${esc(e.result ? (e.tour || evTitle(e)) : evTitle(e))}</h3><button class="x" id="closeSh" aria-label="닫기">✕</button></div>
     <p class="sub">${esc(e.result ? TNAME[e.ty] : [TNAME[e.ty], e.tour].filter(Boolean).join(' · '))}</p>
     ${e.result ? scoreboard(e) : ''}
     <dl class="kv">${rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
@@ -526,7 +539,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.4 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 2.7 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -546,7 +559,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '2.4';
+const APP_VERSION = '2.7';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
