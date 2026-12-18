@@ -336,8 +336,8 @@ function openSheet(id, fromHistory){
       (e.en && e.ek !== e.k ? ' ~ ' + new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(e.en) : '')
     : (e.when || `${+e.m.slice(5)}월`) + ' · 날짜 미정';
   const rows = [['일시', esc(when)]];
-  if (e.kind === 'match') rows.push(['상대', esc(e.opp || '미정')]);
   if (e.bo) rows.push(['방식', esc(e.bo)]);
+  if (e.kind === 'match') rows.push(['상대', esc(e.opp || '미정')]);
   if (e.kind === 'ticket' && (e.phase || e.price)) rows.push(['구분', esc([e.phase, e.price].filter(Boolean).join(' · '))]);
   if (e.venue || e.place) rows.push(['장소', esc(e.venue || e.place) + (e.past ? '' : ` · <a href="https://map.naver.com/p/search/${encodeURIComponent((e.venue||e.place).split(' (')[0].split(' · ')[0])}" target="_blank" rel="noopener" style="white-space:nowrap">지도</a>`)]);
   if (!e.past && streams.length && !['ticket','goods'].includes(e.kind)) rows.push(['중계', streams.map(a).join(sep)]);
@@ -405,7 +405,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 21 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 22 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -425,7 +425,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '21';
+const APP_VERSION = '22';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
