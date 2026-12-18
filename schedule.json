@@ -92,7 +92,8 @@
       "when": "6~7월 예상",
       "venue": "스페인 발렌시아 Feria de Valencia",
       "streams": "intl_streams",
-      "source": "https://lolnow.gg/lol-tournament-calendar/"
+      "source": "https://lolnow.gg/lol-tournament-calendar/",
+      "gmap": "Feria Valencia"
     },
     {
       "id": "worlds-2027",
@@ -105,7 +106,19 @@
       "when": "10~11월 예상",
       "venue": "나고야(스위스) · 수원(8강·4강) · 서울 아레나(결승)",
       "streams": "intl_streams",
-      "source": "https://lolnow.gg/lol-tournament-calendar/"
+      "source": "https://lolnow.gg/lol-tournament-calendar/",
+      "places": [
+        {
+          "name": "나고야(스위스)"
+        },
+        {
+          "name": "수원(8강·4강)",
+          "map": "경기 수원시 영통구 광교중앙로 140"
+        },
+        {
+          "name": "서울 아레나(결승)"
+        }
+      ]
     },
     {
       "id": "t1-announce-2027",
@@ -133,7 +146,8 @@
       "source": "https://helloondo.com/event/t1-saga-osaka-2026/",
       "short": "오사카 팬미팅",
       "link": "https://helloondo.com/event/t1-saga-osaka-2026/",
-      "linkName": "행사 페이지"
+      "linkName": "행사 페이지",
+      "gmap": "INTEX Osaka"
     },
     {
       "id": "ably-yearend-2026",
@@ -163,7 +177,8 @@
       "source": "https://www.instagram.com/ably_official/",
       "short": "오너 생일 이벤트",
       "link": "https://www.instagram.com/ably_official/",
-      "linkName": "에이블리 인스타그램"
+      "linkName": "에이블리 인스타그램",
+      "map": "서울 강남구 강남대로 438"
     },
     {
       "id": "steelseries-fanmeet-2026",
@@ -177,7 +192,8 @@
       "source": "https://www.instagram.com/steelserieskr/",
       "short": "스틸 팬미팅",
       "link": "https://www.instagram.com/steelserieskr/",
-      "linkName": "스틸시리즈 인스타그램"
+      "linkName": "스틸시리즈 인스타그램",
+      "map": "서울 강남구 봉은사로 446"
     },
     {
       "id": "untara-fanmeet-ticket-2026",
@@ -2597,7 +2613,25 @@
       },
       "link": "https://www.shop-t1.gg/",
       "linkName": "T1 공식 스토어",
-      "source": "https://www.instagram.com/t1shopgg/"
+      "source": "https://www.instagram.com/t1shopgg/",
+      "places": [
+        {
+          "name": "T1 공식 온라인 스토어"
+        },
+        {
+          "name": "에이블리"
+        },
+        {
+          "name": "T1 플래그십 스토어 강남"
+        },
+        {
+          "name": "T1 BASE CAMP 홍대",
+          "map": "서울 마포구 양화로 147"
+        },
+        {
+          "name": "T1 BASE CAMP 부산"
+        }
+      ]
     }
   ],
   "standings": {
@@ -2634,7 +2668,7 @@
       "name": "CHZZK 롤파크",
       "what": "LCK · LCK컵 정규 경기",
       "address": "서울 종로구 종로 33 그랑서울 3층",
-      "map": "CHZZK 롤파크",
+      "map": "서울 종로구 종로 33",
       "transit": "1호선 종각역 바로 앞",
       "tickets": {
         "name": "NOL 티켓",
@@ -2647,7 +2681,7 @@
       "name": "인스파이어 아레나",
       "what": "2026 T1 홈그라운드 (4월 24~26일)",
       "address": "인천 중구 영종도 인스파이어 리조트",
-      "map": "인스파이어 아레나",
+      "map": "인천 중구 공항문화로 127",
       "source": "https://www.ddaily.co.kr/page/view/2026030909333553778"
     },
     {
@@ -2655,7 +2689,7 @@
       "name": "KSPO DOME",
       "what": "2026 T1 홈그라운드 (8월)",
       "address": "서울 송파구 올림픽로 424 올림픽공원",
-      "map": "KSPO DOME",
+      "map": "서울 송파구 올림픽로 424",
       "transit": "5호선 올림픽공원역",
       "source": "https://www.ddaily.co.kr/page/view/2026070310482121390"
     },
@@ -2664,7 +2698,7 @@
       "name": "수원컨벤션센터",
       "what": "2027 월즈 8강 · 4강",
       "address": "경기 수원시 영통구 광교중앙로 140",
-      "map": "수원컨벤션센터",
+      "map": "경기 수원시 영통구 광교중앙로 140",
       "transit": "신분당선 광교중앙역",
       "source": "https://biz.heraldcorp.com/article/10936855"
     },
@@ -2673,7 +2707,7 @@
       "name": "서울 아레나",
       "what": "2027 월즈 결승",
       "address": "서울 도봉구 창동 (건설 중)",
-      "map": "서울아레나 창동",
+      "map": null,
       "transit": "1·4호선 창동역",
       "source": "https://www.invenglobal.com/articles/28578/from-nagoya-to-seoul-2027-lol-world-championship-to-be-co-hosted-by-korea-and-japan"
     },
@@ -2688,8 +2722,8 @@
       "id": "valencia",
       "name": "스페인 발렌시아 Feria Valencia",
       "what": "MSI 2027",
-      "map": "Feria Valencia",
-      "note": "날짜·예매처 미발표"
+      "note": "날짜·예매처 미발표",
+      "gmap": "Feria Valencia"
     }
   ]
 }
