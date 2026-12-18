@@ -1,5 +1,5 @@
 // 티밀리 service worker: offline cache, notification clicks, background alarm checks.
-const CACHE = 't1-app-v2';
+const CACHE = 't1-app-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
@@ -55,3 +55,14 @@ async function backgroundCheck() {
     }
   }
 }
+
+// Alerts sent by the notifier through Firebase Cloud Messaging (data-only messages).
+self.addEventListener('push', e => {
+  let p = {};
+  try { p = e.data ? e.data.json() : {}; } catch (err) {}
+  const d = p.data || p.notification || p;
+  if (!d.title) return;
+  e.waitUntil(self.registration.showNotification(d.title, {
+    body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || d.id, data: {id: d.id}
+  }));
+});

@@ -271,6 +271,15 @@ let S = Object.assign({on:false, lead:30, types:{ticket:true, match:true, goods:
 const saveSt = () => store.set('t1cal', {view:st.view, f:st.f});
 const saveS = () => { store.set('t1set', S); try { caches.open('t1-settings').then(c => c.put('settings.json', new Response(JSON.stringify(S)))); } catch(e) {} };
 saveS();
+let pushMod = null;
+const hasPush = () => { try { return !!localStorage.getItem('t1push'); } catch(e) { return false; } };
+async function syncPush(){
+  try {
+    pushMod ??= await import('./push.js');
+    if (S.on) await pushMod.savePush(S); else await pushMod.removePush();
+  } catch (e) { console.warn('push', e); }
+  if (st.view === 'settings') renderSettings();
+}
 const vis = e => st.f === 'all' || e.ty === st.f || (st.f === 'event' && (e.ty === 'goods' || e.ty === 'fan'));
 
 function evTitle(e){
@@ -388,6 +397,9 @@ function renderSettings(){
   document.getElementById('permNote').textContent = !notifSupported ? '이 브라우저는 알림을 지원하지 않아요. 홈 화면에 설치한 뒤 다시 시도해 보세요.'
     : Notification.permission === 'denied' ? '알림이 차단돼 있어요. 휴대폰 설정 > 앱 > 크롬(또는 T1 일정) > 알림에서 허용해 주세요.'
     : '휴대폰 알림으로 미리 알려드려요';
+  document.getElementById('pushNote').textContent = hasPush()
+    ? '앱을 닫아도 알림이 와요. 설정을 바꾸면 바로 반영돼요.'
+    : '지금은 앱이 열려 있거나 최근에 열었을 때 알림이 와요. 앱을 닫아도 오는 알림은 준비 중이에요. 그 전까지는 아래 캘린더 구독으로 확실하게 알림을 받을 수 있어요.';
   document.getElementById('typeBox').innerHTML = TYPES.map(t => `<div class="set"><div class="tx">${t.name}<small>${t.d}</small></div><label class="sw"><input type="checkbox" data-type="${t.k}" ${S.types[t.k]?'checked':''} ${on.checked?'':'disabled'} aria-label="${t.name} 알림"><span></span></label></div>`).join('');
   const base = new URL('cal/', location.href).href;
   const feeds = [['all','전체 일정'],['tickets','티켓팅만'],['matches','경기만'],['events','굿즈·이벤트만']];
@@ -405,7 +417,7 @@ async function notify(e, lead){
   reg?.showNotification(title, {body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:e.id, data:{id:e.id}});
 }
 function checkAlarms(){
-  if (!S.on || !notifSupported || Notification.permission !== 'granted') return;
+  if (!S.on || !notifSupported || Notification.permission !== 'granted' || hasPush()) return;
   const sent = store.get('t1sent', {}), now = Date.now(), lead = S.lead * 6e4;
   for (const e of EV) {
     if (!e.s || e.allDay || !S.types[notifyType(e)] || sent[e.id]) continue;
@@ -505,9 +517,9 @@ document.addEventListener('change', async ev => {
       if (!S.on) toast('알림 권한을 허용해야 켤 수 있어요');
       else { toast(`일정 ${S.lead}분 전에 알려드릴게요`); try { const reg = await navigator.serviceWorker.ready; await reg.periodicSync?.register('t1-alarms', {minInterval: 15*6e4}); } catch(e) {} }
     } else S.on = false;
-    saveS(); renderSettings(); checkAlarms();
-  } else if (t.id === 'nLead') { S.lead = +t.value; saveS(); }
-  else if (t.dataset.type) { S.types[t.dataset.type] = t.checked; saveS(); }
+    saveS(); renderSettings(); checkAlarms(); syncPush();
+  } else if (t.id === 'nLead') { S.lead = +t.value; saveS(); if (S.on) syncPush(); }
+  else if (t.dataset.type) { S.types[t.dataset.type] = t.checked; saveS(); if (S.on) syncPush(); }
 });
 document.getElementById('scrim').addEventListener('click', closeSheet);
 addEventListener('keydown', e => {
@@ -523,6 +535,7 @@ const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info','settings'].includes(qs.get('tab'))) st.view = qs.get('tab');
 render();
 if (q) openSheet(q);
+if (S.on && notifSupported && Notification.permission === 'granted') syncPush();
 checkAlarms();
 setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); checkAlarms(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAlarms(); });
