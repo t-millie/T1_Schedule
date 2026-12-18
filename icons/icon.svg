@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#7A1F35"/>
+  <g fill="none" stroke="#FFF4EC" stroke-linecap="round" stroke-linejoin="round" stroke-width="30">
+    <!-- left eye: small T -->
+    <path d="M150 200 H226 M188 200 V262"/>
+    <!-- right eye: small 1 -->
+    <path d="M300 214 L330 196 V262"/>
+    <!-- smile -->
+    <path d="M196 318 Q256 366 316 318"/>
+  </g>
+</svg>
