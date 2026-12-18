@@ -139,7 +139,7 @@ footer a{color:var(--sub)}
     <button class="hb" id="todayBtn">오늘</button>
   </div>
   <div class="tabs" role="tablist">
-    <button role="tab" data-tab="agenda" aria-selected="true">전체</button>
+    <button role="tab" data-tab="agenda" aria-selected="true">모든 일정</button>
     <button role="tab" data-tab="month" aria-selected="false">월별</button>
     <button role="tab" data-tab="info" aria-selected="false">팬 정보</button>
   </div>
@@ -184,7 +184,7 @@ footer a{color:var(--sub)}
         <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 12 · <a href="guide.html">설치 가이드</a></p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 13 · <a href="guide.html">설치 가이드</a></p>
   </section>
 
   <footer>
@@ -441,7 +441,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '12';
+const APP_VERSION = '13';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
