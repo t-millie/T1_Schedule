@@ -1,0 +1,94 @@
+{
+  "updated": "2026-12-18T11:10:00+09:00",
+  "links": {
+    "lck_streams": [
+      {"name": "치지직", "url": "https://chzzk.naver.com/search?query=LCK"},
+      {"name": "SOOP", "url": "https://www.sooplive.co.kr/search?szKeyword=LCK"},
+      {"name": "LoL Esports", "url": "https://lolesports.com/ko-KR/leagues/lck"}
+    ],
+    "intl_streams": [
+      {"name": "치지직", "url": "https://chzzk.naver.com/search?query=%EB%A1%A4%20%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0"},
+      {"name": "SOOP", "url": "https://www.sooplive.co.kr/search?szKeyword=LoL%20Esports"},
+      {"name": "LoL Esports", "url": "https://lolesports.com/ko-KR"}
+    ],
+    "lck_tickets": {"name": "NOL 티켓 (LCK)", "url": "https://nol.yanolja.com/ticket/genre/sports/lck"}
+  },
+  "events": [
+    {
+      "id": "lckcup-2027",
+      "kind": "event",
+      "cat": "league",
+      "status": "tba",
+      "title": "2027 LCK컵",
+      "tour": "LoL 챔피언스 코리아 컵",
+      "month": "2027-01",
+      "when": "2027년 1월 개막 ~ 2월 (정확한 날짜 미발표)",
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "bo": "미발표",
+      "streams": "lck_streams",
+      "tickets": "lck_tickets",
+      "note": "T1 2027 로스터: Zeus · Oner · Faker · Peyz · Keria. 라이엇은 개막일과 대진을 1월 중 발표할 예정이에요.",
+      "source": "https://namu.wiki/w/2027%20LoL%20Champions%20Korea%20CUP"
+    },
+    {
+      "id": "fst-2027",
+      "kind": "event",
+      "cat": "intl",
+      "status": "tba",
+      "title": "퍼스트 스탠드 2027 (All In)",
+      "tour": "First Stand: All In",
+      "month": "2027-03",
+      "when": "3월 예상 · 날짜·형식은 1월 공식 발표 예정",
+      "venue": "중국 (도시 미발표)",
+      "bo": "미발표",
+      "streams": "intl_streams",
+      "note": "LCK컵 성적에 따라 진출팀이 정해져요. T1 진출 시 경기 일정이 추가돼요.",
+      "source": "https://lolnow.gg/lol-tournament-calendar/"
+    },
+    {
+      "id": "lck-2027",
+      "kind": "event",
+      "cat": "league",
+      "status": "tba",
+      "title": "2027 LCK 정규 시즌",
+      "tour": "LoL 챔피언스 코리아",
+      "month": "2027-04",
+      "when": "4월 개막 예상 (공식 일정 미발표)",
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "bo": "BO3 예상 (2026 시즌 기준)",
+      "streams": "lck_streams",
+      "tickets": "lck_tickets",
+      "source": "https://lolnow.gg/lol-tournament-calendar/"
+    },
+    {
+      "id": "msi-2027",
+      "kind": "event",
+      "cat": "intl",
+      "status": "tba",
+      "title": "MSI 2027",
+      "tour": "Mid-Season Invitational",
+      "month": "2027-06",
+      "when": "6~7월 예상 · 날짜와 티켓은 추후 발표",
+      "venue": "스페인 발렌시아 Feria de Valencia",
+      "bo": "미발표",
+      "streams": "intl_streams",
+      "note": "T1 진출 시 경기 일정이 추가돼요.",
+      "source": "https://lolnow.gg/lol-tournament-calendar/"
+    },
+    {
+      "id": "worlds-2027",
+      "kind": "event",
+      "cat": "intl",
+      "status": "tba",
+      "title": "2027 월드 챔피언십",
+      "tour": "LoL World Championship",
+      "month": "2027-10",
+      "when": "10~11월 예상 · 날짜 미발표 (개최지는 확정)",
+      "venue": "스위스 스테이지: 일본 나고야 · 8강/4강: 수원 · 결승: 서울 아레나",
+      "bo": "미발표",
+      "streams": "intl_streams",
+      "note": "한국 개최 월즈예요. T1 진출 시 경기 일정이 추가돼요.",
+      "source": "https://lolnow.gg/lol-tournament-calendar/"
+    }
+  ]
+}

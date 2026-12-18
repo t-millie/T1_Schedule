@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="T1 리그 오브 레전드 경기 일정 (비공식 팬 제작)">
+<meta name="theme-color" content="#e2012d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>T1 경기 일정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131314);--ink:light-dark(#1f1f1f,#e3e3e3);--sub:light-dark(#5f6368,#a8abb0);
+--line:light-dark(#e3e3e3,#2e2f31);--soft:light-dark(#f1f3f4,#1f2022);--card:light-dark(#ffffff,#1b1c1e);
+--red:#e2012d;--redsoft:light-dark(#fde7eb,#3a1118);--intl:light-dark(#1967d2,#8ab4f8);--intlsoft:light-dark(#e8f0fe,#18273f);
+--gold:light-dark(#8a6d1f,#d9b85c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--intl);outline-offset:2px;border-radius:8px}
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
+.row1{display:flex;align-items:center;gap:10px;max-width:960px;margin:auto}
+.logo{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.5px;flex:none}
+.ttl{flex:1;line-height:1.15}
+.ttl b{display:block;font-size:20px;font-weight:900}
+.ttl small{font-size:12.5px;opacity:.85}
+.today{border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:500}
+.tabs{display:flex;gap:4px;max-width:960px;margin:8px auto 0}
+.tabs button{flex:1;min-height:44px;font-weight:700;font-size:15px;opacity:.75;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{opacity:1;border-color:#fff}
+.wrap{max-width:960px;margin:auto;padding:14px 16px 40px}
+.next{border-radius:20px;background:var(--ink);color:var(--bg);padding:18px 18px 16px;margin-bottom:14px;display:grid;gap:6px}
+.next .lab{font-size:13px;opacity:.75}
+.next .vs{font-size:clamp(26px,7vw,38px);font-weight:900;line-height:1.05;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.next .vs i{font-style:normal;font-size:.5em;opacity:.6;font-weight:500}
+.next .meta{font-size:14px;opacity:.85}
+.next .cd{font-size:15px;font-weight:700;color:#ff6b84}
+.next button{justify-self:start;margin-top:4px;background:var(--red);color:#fff;border-radius:20px;padding:8px 16px;min-height:40px;font-weight:700;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--soft);border-color:transparent;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.d-league{background:var(--red)}.d-intl{background:var(--intl)}
+.past{margin:10px 0 0;font-size:14px;color:var(--sub);text-decoration:underline;min-height:40px}
+/* agenda */
+.mhead{font-size:18px;font-weight:900;margin:22px 0 8px;padding:0 0 6px;border-bottom:2px solid var(--line)}
+.evs{display:flex;flex-direction:column;gap:8px}
+.ev{text-align:start;width:100%;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-height:44px;overflow-wrap:anywhere}
+.ev .dl{font-size:13px;font-weight:700;opacity:.9}
+.ev.tba .dl{color:var(--sub);opacity:1}
+.ev.league{background:var(--red);color:#fff}
+.ev.intl{background:var(--intl);color:light-dark(#fff,#0b1d3a)}
+.ev.tba{background:transparent;color:var(--ink);border:2px dashed var(--line)}
+.ev.tba.league{border-color:var(--red)}.ev.tba.intl{border-color:var(--intl)}
+.ev .t{font-weight:700;font-size:15.5px}
+.ev .s{font-size:13px;opacity:.9}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-end:4px;background:rgba(255,255,255,.22)}
+.ev.tba .tag{background:var(--soft)}
+.empty{color:var(--sub);font-size:15px;padding:30px 0;text-align:center}
+/* month */
+.mnav{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
+.mnav h2{flex:1;margin:0;font-size:22px;font-weight:900}
+.mnav button{width:44px;height:44px;border-radius:50%;font-size:22px}
+.mnav button:hover{background:var(--soft)}
+.tbaline{display:grid;gap:6px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wd{font-size:12px;color:var(--sub);text-align:center;padding:6px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wd:first-child{color:var(--red)}
+.cell{min-height:86px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 2px;display:flex;flex-direction:column;gap:2px}
+.cell .n{font-size:12.5px;text-align:center;width:24px;height:24px;line-height:24px;border-radius:50%;margin:0 auto 1px}
+.cell.out .n{color:var(--sub);opacity:.6}
+.cell.now .n{background:var(--red);color:#fff;font-weight:700}
+.mc{font-size:11.5px;line-height:1.25;border-radius:4px;padding:2px 4px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.mc.league{background:var(--red);color:#fff}.mc.intl{background:var(--intl);color:light-dark(#fff,#0b1d3a)}
+.mc.tba{background:transparent;border:1px dashed currentColor;color:var(--sub)}
+@media(min-width:700px){.cell{min-height:110px}.mc{font-size:12.5px}}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
+.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-width:640px;margin:auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet.on{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.shd{display:flex;gap:12px;align-items:flex-start}
+.shd .sq{width:18px;height:18px;border-radius:5px;margin-top:8px;flex:none}
+.shd h3{margin:0;font-size:24px;line-height:1.2;flex:1}
+.x{width:44px;height:44px;border-radius:50%;font-size:22px;flex:none;margin:-6px -10px 0 0}
+.badges{margin:8px 0 6px 30px;display:flex;gap:6px;flex-wrap:wrap}
+.bd{font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 9px}
+.bd.league{background:var(--redsoft);color:var(--red)}.bd.intl{background:var(--intlsoft);color:var(--intl)}
+.bd.ok{background:var(--soft)}.bd.tba{background:var(--soft);color:var(--gold)}
+.ln{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ln:last-of-type{border-bottom:0}
+.ln svg{width:20px;height:20px;fill:var(--sub);margin-top:2px}
+.ln small{display:block;color:var(--sub);font-size:13px}
+.vsbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.tm{display:inline-flex;align-items:center;gap:6px}
+.tm em{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--soft)}
+.tm.t1 em{background:var(--red);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.lk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:7px 14px;min-height:40px;font-size:14px;font-weight:500;text-decoration:none}
+.lk.pri{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:14px;color:var(--sub);margin-top:10px}
+.disc{margin:0 0 10px;font-size:13px;color:var(--sub);text-align:center}
+footer{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row1">
+    <div class="logo" aria-hidden="true">T1</div>
+    <div class="ttl"><b>T1 경기 일정</b><small id="upd">공식 발표 기준 · 매일 업데이트</small></div>
+    <button class="today" id="installBtn" hidden>앱 설치</button>
+    <button class="today" id="todayBtn">오늘</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-agenda" aria-selected="true">일정</button>
+    <button role="tab" id="tab-month" aria-selected="false">월</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="disc">비공식 팬 제작 · T1·라이엇 게임즈와 무관</p>
+  <section class="next" id="next" aria-live="polite"></section>
+  <div class="filters" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" data-f="league" aria-pressed="false"><span class="dot d-league"></span>리그</button>
+    <button class="chip" data-f="intl" aria-pressed="false"><span class="dot d-intl"></span>국제전</button>
+  </div>
+  <main id="view"></main>
+  <footer>
+    <p>점선 일정은 날짜나 T1 참가가 아직 공식 발표되지 않은 대회예요. 공식 경기 일정이 나오면 매일 아침 자동으로 채워져요. 모든 시간은 한국 시간이에요.</p>
+    <p id="src"></p>
+    <p>이 앱은 팬이 만든 비공식 일정표이며 T1 및 라이엇 게임즈와 관련이 없어요. 정확한 일정과 티켓 정보는 공식 채널에서 꼭 다시 확인하세요.</p>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div>
+
+
+<script>
+(async () => {
+let D;
+try {
+  const r = await fetch('schedule.json', {cache: 'no-cache'});
+  D = await r.json();
+} catch (e) {
+  document.getElementById('view').innerHTML = '<p class="empty">일정을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>';
+  return;
+}
+const TZ = 'Asia/Seoul';
+const WD = ['일','월','화','수','목','금','토'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keyOf = d => new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const timeOf = d => new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,hour:'numeric',minute:'2-digit',hour12:false}).format(d);
+const todayKey = keyOf(new Date());
+const pad = n => String(n).padStart(2,'0');
+const SHORT = {T1:'T1','Gen.G':'GEN','한화생명e스포츠':'HLE','Hanwha Life Esports':'HLE','kt 롤스터':'KT','KT Rolster':'KT','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','농심 레드포스':'NS','Nongshim RedForce':'NS','DN SOOPers':'DNS','OK저축은행 브리온':'BRO','HANJIN BRION':'BRO'};
+const abbr = n => SHORT[n] || String(n||'?').replace(/[^A-Za-z0-9가-힣]/g,'').slice(0,3).toUpperCase();
+
+// normalise events: dated (start ISO) or month-only (month: YYYY-MM)
+const EV = D.events.map(e => {
+  const s = e.start ? new Date(e.start) : null;
+  const en = e.end ? new Date(e.end) : null;
+  const k = s ? keyOf(s) : null;
+  const ek = en ? keyOf(en) : k;
+  const m = k ? k.slice(0,7) : e.month;
+  return {...e, s, en, k, ek, m, sort: s ? s.getTime() : new Date(e.month + '-01T00:00:00+09:00').getTime() - 1};
+}).sort((a,b) => a.sort - b.sort);
+
+let st = {view:'agenda', f:'all', past:false, ym: todayKey.slice(0,7)};
+try { Object.assign(st, JSON.parse(localStorage.getItem('t1cal') || '{}')); st.past = false; st.ym = todayKey.slice(0,7); } catch(e) {}
+const save = () => { try { localStorage.setItem('t1cal', JSON.stringify({view:st.view,f:st.f})); } catch(e) {} };
+const vis = e => st.f === 'all' || e.cat === st.f;
+const catName = c => c === 'intl' ? '국제전' : '리그';
+
+function evTitle(e){ return e.kind === 'match' ? `T1 vs ${e.opp || '미정'}` : e.title; }
+function evSub(e){
+  const bits = [];
+  if (e.kind === 'match') {
+    if (e.s && !e.allDay) bits.push(timeOf(e.s));
+    if (e.bo) bits.push(e.bo);
+    bits.push(e.tour || e.title);
+  } else {
+    bits.push(e.when || '');
+  }
+  return bits.filter(Boolean).map(esc).join(' · ');
+}
+function chip(e, dl){
+  return `<button class="ev ${e.cat} ${e.status==='tba'?'tba':''}" data-id="${esc(e.id)}">
+    ${dl ? `<span class="dl">${esc(dl)}</span>` : ''}<span class="t"><span class="tag">${catName(e.cat)}</span>${e.status==='tba'?'<span class="tag">미정</span>':''}${esc(evTitle(e))}</span>
+    <span class="s">${evSub(e)}</span></button>`;
+}
+
+function renderNext(){
+  const now = Date.now();
+  const n = EV.find(e => e.kind==='match' && e.s && e.s.getTime() > now - 3*3600e3);
+  const box = document.getElementById('next');
+  if (!n) {
+    const t = EV.find(e => e.m >= todayKey.slice(0,7));
+    box.innerHTML = `<span class="lab">다음 경기</span>
+      <div class="vs" style="font-size:clamp(22px,5.5vw,30px)">아직 발표된 T1 경기가 없어요</div>
+      <div class="meta">${t ? `다음 대회는 <b>${esc(t.title)}</b> · ${esc(t.when||'')}` : '새 일정이 발표되면 여기에 바로 보여요.'}</div>
+      ${t ? `<button data-id="${esc(t.id)}">대회 정보 보기</button>`:''}`;
+    return;
+  }
+  const d = n.s;
+  const diff = d.getTime() - now;
+  const live = diff <= 0;
+  const days = Math.floor(diff/864e5), hrs = Math.floor(diff%864e5/36e5);
+  const md = new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric',weekday:'short'}).format(d);
+  box.innerHTML = `<span class="lab">다음 경기 · ${esc(catName(n.cat))} · ${esc(n.tour||'')}</span>
+    <div class="vs">T1 <i>vs</i> ${esc(n.opp||'미정')}</div>
+    <div class="meta">${esc(md)} ${esc(timeOf(d))} · ${esc(n.bo||'')} · ${esc(n.venue||'')}</div>
+    <div class="cd">${live ? '지금 경기 중이에요' : days>0 ? `${days}일 ${hrs}시간 남음` : `${hrs}시간 ${Math.floor(diff%36e5/6e4)}분 남음`}</div>
+    <button data-id="${esc(n.id)}">${live?'생중계 보기':'경기 정보 · 링크'}</button>`;
+}
+
+function renderAgenda(){
+  const curM = todayKey.slice(0,7);
+  const list = EV.filter(vis).filter(e => st.past || (e.s ? (e.ek||e.k) >= todayKey : e.m >= curM));
+  const hidden = EV.filter(vis).length - list.length;
+  if (!list.length) return `<p class="empty">표시할 일정이 없어요.</p>`;
+  let out = '', lastM = '';
+  for (const e of list) {
+    if (e.m !== lastM) {
+      if (lastM) out += `</div>`;
+      lastM = e.m;
+      const [y, mo] = e.m.split('-');
+      out += `<h2 class="mhead">${y}년 ${+mo}월</h2><div class="evs">`;
+    }
+    let dl;
+    if (e.k) {
+      const dd = new Date(e.k + 'T12:00:00+09:00');
+      dl = `${+e.k.slice(5,7)}월 ${+e.k.slice(8)}일 (${WD[dd.getUTCDay()]})` + (e.ek && e.ek !== e.k ? ` ~ ${+e.ek.slice(5,7)}월 ${+e.ek.slice(8)}일` : '') + (e.k===todayKey?' · 오늘':'');
+    } else dl = `${+e.m.slice(5)}월 · 날짜 미정`;
+    out += chip(e, dl);
+  }
+  out += `</div>`;
+  if (!st.past && hidden > 0) out = `<button class="past" id="pastBtn">지난 일정 ${hidden}개 보기</button>` + out;
+  return out;
+}
+
+function renderMonth(){
+  const [y, m] = st.ym.split('-').map(Number);
+  const first = new Date(Date.UTC(y, m-1, 1));
+  const startDow = first.getUTCDay();
+  const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const tba = EV.filter(vis).filter(e => !e.s && e.m === st.ym);
+  const cells = [];
+  const total = Math.ceil((startDow + dim)/7)*7;
+  for (let i=0;i<total;i++){
+    const d = new Date(Date.UTC(y, m-1, 1 - startDow + i));
+    const k = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+    const evs = EV.filter(vis).filter(e => e.k && e.k <= k && (e.ek||e.k) >= k);
+    cells.push(`<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}"><div class="n">${d.getUTCDate()}</div>${
+      evs.map(e => `<button class="mc ${e.cat} ${e.status==='tba'?'tba':''}" data-id="${esc(e.id)}">${e.kind==='match'&&e.s&&!e.allDay?esc(timeOf(e.s))+' ':''}${esc(e.kind==='match'?'vs '+abbr(e.opp):e.title)}</button>`).join('')
+    }</div>`);
+  }
+  return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
+    ${tba.length ? `<div class="tbaline">${tba.map(chip).join('')}</div>` : ''}
+    <div class="grid">${WD.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.join('')}</div>`;
+}
+
+const IC = {
+  time:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.4l3.6 2.1-.8 1.3L11 13V7h2z"/></svg>',
+  vs:'<svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 100-6 3 3 0 000 6zm-8 0a3 3 0 100-6 3 3 0 000 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0l-.9.1c1.2.9 1.9 2 1.9 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>',
+  bo:'<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>',
+  tv:'<svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 00-2 2v12a2 2 0 002 2h5v2h8v-2h5a2 2 0 002-2V5a2 2 0 00-2-2zm0 14H3V5h18zM10 7v8l6-4z"/></svg>',
+  tk:'<svg viewBox="0 0 24 24"><path d="M22 10V6a2 2 0 00-2-2H4a2 2 0 00-2 2v4a2 2 0 010 4v4a2 2 0 002 2h16a2 2 0 002-2v-4a2 2 0 010-4zm-9 7.5h-2v-2h2zm0-4.5h-2v-2h2zm0-4.5h-2v-2h2z"/></svg>',
+  info:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>'
+};
+const resolve = v => typeof v === 'string' ? D.links?.[v] : v;
+const lk = (l, pri) => l && l.url ? `<a class="lk ${pri?'pri':''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>` : '';
+function gcal(e){
+  if (!e.s) return '';
+  const f = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const end = e.en || new Date(e.s.getTime() + (e.bo==='BO5'?5:e.bo==='BO1'?1.5:3)*36e5);
+  const u = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(evTitle(e) + (e.tour?` (${e.tour})`:'')) +
+    '&dates=' + f(e.s) + '/' + f(end) + '&location=' + encodeURIComponent(e.venue||'') + '&details=' + encodeURIComponent((e.bo||'') + ' · T1 경기 일정 앱');
+  return `<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">구글 캘린더에 추가 ↗</a>`;
+}
+
+function openSheet(id){
+  const e = EV.find(x => x.id === id); if (!e) return;
+  const streams = resolve(e.streams) || [];
+  const tickets = resolve(e.tickets);
+  const when = e.s
+    ? new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(e.s) + (e.allDay ? '' : ' ' + timeOf(e.s)) +
+      (e.en && e.ek !== e.k ? ' ~ ' + new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(e.en) : '')
+    : (e.when || '날짜 미정');
+  const sh = document.getElementById('sheet');
+  sh.innerHTML = `<div class="grab"></div>
+    <div class="shd"><span class="sq ${e.cat==='intl'?'d-intl':'d-league'}"></span><h3 id="shTitle">${esc(evTitle(e))}</h3><button class="x" id="closeSh" aria-label="닫기">✕</button></div>
+    <div class="badges"><span class="bd ${e.cat}">${catName(e.cat)}</span><span class="bd ${e.status==='tba'?'tba':'ok'}">${e.status==='tba'?'일정 미발표':'공식 확정'}</span>${e.tour?`<span class="bd ok">${esc(e.tour)}</span>`:''}</div>
+    <div class="ln">${IC.time}<div>${esc(when)}<small>한국 시간</small></div></div>
+    ${e.kind==='match'?`<div class="ln">${IC.vs}<div class="vsbox"><span class="tm t1"><em>T1</em>T1</span><span style="color:var(--sub);font-weight:400">vs</span><span class="tm"><em>${esc(abbr(e.opp))}</em>${esc(e.opp||'미정')}</span></div></div>`:''}
+    ${e.bo?`<div class="ln">${IC.bo}<div>${esc(e.bo)}<small>경기 방식 (BO1 단판 · BO3 3판 2선승 · BO5 5판 3선승)</small></div></div>`:''}
+    ${e.venue?`<div class="ln">${IC.pin}<div>${esc(e.venue)}<small>현장 관람 장소</small><div class="links"><a class="lk" href="https://map.naver.com/p/search/${encodeURIComponent(e.venue.split(' · ')[0].replace(/\(.*\)/,''))}" target="_blank" rel="noopener">지도 보기 ↗</a></div></div></div>`:''}
+    ${streams.length?`<div class="ln">${IC.tv}<div>생중계<small>${e.status==='tba'?'경기가 열리면 이 채널들에서 중계돼요':'경기 시간에 맞춰 열어보세요'}</small><div class="links">${streams.map((l,i)=>lk(l,i===0)).join('')}</div></div></div>`:''}
+    ${tickets?`<div class="ln">${IC.tk}<div>티켓 예매<small>${esc(e.ticketNote||'예매 오픈 일정은 판매처에서 확인하세요')}</small><div class="links">${lk(tickets,true)}</div></div></div>`:''}
+    ${e.note?`<div class="ln">${IC.info}<div>${esc(e.note)}</div></div>`:''}
+    <div class="links" style="margin-top:12px">${gcal(e)}${e.source?`<a class="lk" href="${esc(e.source)}" target="_blank" rel="noopener">출처 ↗</a>`:''}</div>`;
+  sh.classList.add('on'); document.getElementById('scrim').classList.add('on');
+  document.getElementById('closeSh').focus();
+}
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); document.getElementById('scrim').classList.remove('on'); }
+
+function render(){
+  document.getElementById('tab-agenda').setAttribute('aria-selected', st.view==='agenda');
+  document.getElementById('tab-month').setAttribute('aria-selected', st.view==='month');
+  document.querySelectorAll('#filters .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f===st.f));
+  renderNext();
+  document.getElementById('view').innerHTML = st.view==='agenda' ? renderAgenda() : renderMonth();
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button'); if (!t) return;
+  if (t.dataset.id) return openSheet(t.dataset.id);
+  if (t.dataset.f) { st.f = t.dataset.f; save(); return render(); }
+  switch (t.id) {
+    case 'tab-agenda': st.view='agenda'; save(); render(); break;
+    case 'tab-month': st.view='month'; save(); render(); break;
+    case 'todayBtn': st.ym = todayKey.slice(0,7); render(); if (st.view==='agenda') scrollTo({top:0,behavior:'smooth'}); break;
+    case 'prevM': case 'nextM': { let [y,m] = st.ym.split('-').map(Number); m += t.id==='nextM'?1:-1; if(m<1){m=12;y--} if(m>12){m=1;y++} st.ym=`${y}-${pad(m)}`; render(); break; }
+    case 'pastBtn': st.past = true; render(); break;
+    case 'closeSh': closeSheet(); break;
+  }
+});
+document.getElementById('scrim').addEventListener('click', closeSheet);
+addEventListener('keydown', e => {
+  if (e.key==='Escape') closeSheet();
+  if (st.view==='month' && !document.getElementById('sheet').classList.contains('on') && (e.key==='ArrowLeft'||e.key==='ArrowRight')) document.getElementById(e.key==='ArrowLeft'?'prevM':'nextM')?.click();
+});
+
+const u = new Date(D.updated);
+document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
+document.getElementById('src').innerHTML = `마지막 확인: ${esc(new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,dateStyle:'long',timeStyle:'short'}).format(u))} · 경기 장면과 결과는 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a>, 티켓은 <a href="https://nol.yanolja.com/ticket/genre/sports/lck" target="_blank" rel="noopener">NOL 티켓</a>에서 확인하세요.`;
+render();
+setInterval(renderNext, 60000);
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+let deferred;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.getElementById('installBtn').hidden = false; });
+document.getElementById('installBtn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; document.getElementById('installBtn').hidden = true; });
+</script>
+</body>
+</html>
