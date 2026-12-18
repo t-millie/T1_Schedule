@@ -175,7 +175,7 @@ footer a{color:var(--sub)}
       <h2>직관 · CHZZK 롤파크</h2>
       <dl class="kv">
         <dt>위치</dt><dd>종로 33 그랑서울 3층, 종각역 근처 · <a href="https://map.naver.com/p/search/%EB%A1%A4%ED%8C%8C%ED%81%AC" target="_blank" rel="noopener">지도</a></dd>
-        <dt>예매</dt><dd><a href="https://nol.yanolja.com/ticket/genre/sports/lck" target="_blank" rel="noopener">NOL 티켓</a> · T1 경기는 빨리 매진돼요</dd>
+        <dt>예매</dt><dd><a href="https://nol.yanolja.com/ticket/genre/sports/lck" target="_blank" rel="noopener">NOL 티켓</a></dd>
         <dt>입장</dt><dd>예매 페이지 공지 기준</dd>
         <dt>국제전</dt><dd>2027 월즈: 나고야 · 수원 · 서울 아레나(결승)</dd>
       </dl>
@@ -183,7 +183,7 @@ footer a{color:var(--sub)}
     <div class="sec">
       <h2>캘린더 구독</h2>
       <dl class="kv" id="calLinks"></dl>
-      <p class="note">애플은 구독할 때 "알림 제거"를 끄면 30분 전에 알려줘요. <a href="guide.html#calendar">방법</a></p>
+      <p class="note">애플은 구독할 때 "알림 제거"를 끄면 30분 전에 알림이 옵니다. <a href="guide.html#calendar">방법</a></p>
     </div>
   </section>
 
@@ -209,7 +209,7 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 
 let D;
 try { D = await (await fetch('schedule.json', {cache:'no-cache'})).json(); }
-catch (e) { document.getElementById('view').innerHTML = '<p class="empty">일정을 불러오지 못했어요.</p>'; return; }
+catch (e) { document.getElementById('view').innerHTML = '<p class="empty">일정을 불러오지 못했습니다.</p>'; return; }
 
 const SHORT = {'Gen.G Esports':'GEN','Gen.G':'GEN','KIWOOM DRX':'DRX','kt Rolster':'KT','Hanwha Life Esports':'HLE','한화생명e스포츠':'HLE','Dplus KIA':'DK','DRX':'DRX','BNK FEARX':'BFX','NONGSHIM RED FORCE':'NS','DN SOOPers':'DNS','HANJIN BRION':'BRO','BILIBILI GAMING':'BLG'};
 const abbr = n => SHORT[n] || String(n||'?').replace(/[^A-Za-z0-9가-힣]/g,'').slice(0,3).toUpperCase();
@@ -476,7 +476,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 33 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 34 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -496,7 +496,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '33';
+const APP_VERSION = '34';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
