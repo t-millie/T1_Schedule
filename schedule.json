@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T14:17+09:00",
+  "updated": "2026-12-19T06:51+09:00",
   "links": {
     "lck_streams": [
       {
@@ -221,6 +221,72 @@
       },
       "link": "https://nol.interpark.com/ticket",
       "linkName": "NOL 티켓"
+    },
+    {
+      "id": "t1shop-thankyou-sale-2026",
+      "kind": "goods",
+      "title": "T1 SHOP THANK YOU SALE",
+      "short": "T1 연말 세일",
+      "start": "2026-12-21T11:00+09:00",
+      "place": "T1 공식 온라인 스토어 · 에이블리 · T1 플래그십 스토어 강남 · T1 BASE CAMP 홍대·부산",
+      "note": "한정 수량 · 재고 소진 시 종료",
+      "tickets": {
+        "name": "T1 공식 온라인 스토어",
+        "url": "https://www.shop-t1.gg/"
+      },
+      "link": "https://www.shop-t1.gg/",
+      "linkName": "T1 공식 스토어",
+      "source": "https://www.instagram.com/t1shopgg/",
+      "places": [
+        {
+          "name": "T1 공식 온라인 스토어"
+        },
+        {
+          "name": "에이블리"
+        },
+        {
+          "name": "T1 플래그십 스토어 강남",
+          "map": "서울 서초구 서초대로77길 55"
+        },
+        {
+          "name": "T1 BASE CAMP 홍대",
+          "map": "서울 마포구 양화로 147"
+        },
+        {
+          "name": "T1 BASE CAMP 부산",
+          "map": "부산 해운대구 구남로 37"
+        }
+      ]
+    },
+    {
+      "id": "emg-bolt-xmas-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "이스포츠매거진 x 볼트 T1 크리스마스 이벤트",
+      "short": "볼트 카드 이벤트",
+      "start": "2026-12-18T00:00+09:00",
+      "end": "2026-12-25T00:00+09:00",
+      "allDay": true,
+      "place": "인스타그램 @esports_mag",
+      "note": "팔로우 후 소장하고 싶은 선수 댓글 · 2026 볼트 어노다이즈 T1 1박스 추첨 1명",
+      "link": "https://www.instagram.com/p/DhFRiGbGU5L/",
+      "linkName": "이벤트 게시물",
+      "source": "https://www.instagram.com/p/DhFRiGbGU5L/"
+    },
+    {
+      "id": "unicef-faker-package-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "페이커 패키지 시즌2 후원자 이벤트 (유니세프)",
+      "short": "유니세프 이벤트",
+      "start": "2026-12-16T00:00+09:00",
+      "end": "2026-12-25T00:00+09:00",
+      "allDay": true,
+      "place": "인스타그램 @unicef_kr",
+      "note": "후원 후 게시물에 응원 댓글 · 시현하다 촬영권 추첨 10명 · 발표 12/29 DM",
+      "link": "https://www.instagram.com/p/DhAVLimpj_C/",
+      "linkName": "이벤트 게시물",
+      "source": "https://www.instagram.com/p/DhAVLimpj_C/"
     },
     {
       "id": "lol-113780832453061249",
@@ -2597,72 +2663,6 @@
         "win": false,
         "score": "1:3"
       }
-    },
-    {
-      "id": "t1shop-thankyou-sale-2026",
-      "kind": "goods",
-      "title": "T1 SHOP THANK YOU SALE",
-      "short": "T1 연말 세일",
-      "start": "2026-12-21T11:00+09:00",
-      "place": "T1 공식 온라인 스토어 · 에이블리 · T1 플래그십 스토어 강남 · T1 BASE CAMP 홍대·부산",
-      "note": "한정 수량 · 재고 소진 시 종료",
-      "tickets": {
-        "name": "T1 공식 온라인 스토어",
-        "url": "https://www.shop-t1.gg/"
-      },
-      "link": "https://www.shop-t1.gg/",
-      "linkName": "T1 공식 스토어",
-      "source": "https://www.instagram.com/t1shopgg/",
-      "places": [
-        {
-          "name": "T1 공식 온라인 스토어"
-        },
-        {
-          "name": "에이블리"
-        },
-        {
-          "name": "T1 플래그십 스토어 강남",
-          "map": "서울 서초구 서초대로77길 55"
-        },
-        {
-          "name": "T1 BASE CAMP 홍대",
-          "map": "서울 마포구 양화로 147"
-        },
-        {
-          "name": "T1 BASE CAMP 부산",
-          "map": "부산 해운대구 구남로 37"
-        }
-      ]
-    },
-    {
-      "id": "emg-bolt-xmas-2026",
-      "kind": "fan",
-      "status": "confirmed",
-      "title": "이스포츠매거진 x 볼트 T1 크리스마스 이벤트",
-      "short": "볼트 카드 이벤트",
-      "start": "2026-12-18T00:00+09:00",
-      "end": "2026-12-25T00:00+09:00",
-      "allDay": true,
-      "place": "인스타그램 @esports_mag",
-      "note": "팔로우 후 소장하고 싶은 선수 댓글 · 2026 볼트 어노다이즈 T1 1박스 추첨 1명",
-      "link": "https://www.instagram.com/p/DhFRiGbGU5L/",
-      "linkName": "이벤트 게시물",
-      "source": "https://www.instagram.com/p/DhFRiGbGU5L/"
-    },
-    {
-      "id": "unicef-faker-package-2026",
-      "kind": "fan",
-      "status": "confirmed",
-      "title": "페이커 패키지 시즌2 후원자 이벤트 (유니세프)",
-      "short": "유니세프 이벤트",
-      "start": "2026-12-16T00:00+09:00",
-      "end": "2026-12-25T00:00+09:00",
-      "allDay": true,
-      "place": "인스타그램 @unicef_kr",
-      "note": "후원 후 게시물에 응원 댓글 · 시현하다 촬영권 추첨 10명 · 발표 12/29 DM",
-      "link": "https://www.instagram.com/p/DhAVLimpj_C/",
-      "linkName": "이벤트 게시물",
-      "source": "https://www.instagram.com/p/DhAVLimpj_C/"
     }
   ],
   "standings": {
