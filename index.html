@@ -266,7 +266,7 @@ function dateLabel(e){
   return `${+e.k.slice(5,7)}월 ${+e.k.slice(8)}일 (${WD[dd.getUTCDay()]})` + (e.ek && e.ek !== e.k ? ` ~ ${+e.ek.slice(5,7)}월 ${+e.ek.slice(8)}일` : '') + (e.k===todayKey ? ' · 오늘' : '');
 }
 function tag(e){
-  if (e.kind !== 'match' && e.kind !== 'event') return '';
+  if (e.kind !== 'match') return '';
   const t = (e.tour || '') + ' ' + (e.title || '');
   return /선발전/.test(t) ? '선발전' : /LCK컵/.test(t) ? 'LCK컵' : /LCK/.test(t) ? 'LCK' : /MSI|Mid-Season/.test(t) ? 'MSI'
     : /Esports World Cup|EWC/.test(t) ? 'EWC' : /KeSPA/.test(t) ? 'KeSPA컵' : /월드|Worlds|World Championship/.test(t) ? '월즈'
@@ -313,14 +313,14 @@ function renderAgenda(){
   const list = EV.filter(vis).filter(e => e.m.slice(0,4) === st.year);
   if (!list.length) return yearBar + `<p class="empty">일정 없음</p>`;
   const done = list.filter(e => e.result).length, wins = list.filter(e => e.result?.win).length;
-  let out = yearBar + (done ? `<p class="ysum">${wins}승 ${done-wins}패</p>` : '') + (list.length ? `<div class="cols" aria-hidden="true"><span>날짜</span><span>대회</span><span>상대</span><span>스코어</span><span>결과</span></div>` : ''), lastM = '';
+  let out = yearBar + (done ? `<p class="ysum">${wins}승 ${done-wins}패</p>` : '') + (list.some(e => e.k && e.kind === 'match') ? `<div class="cols" aria-hidden="true"><span>날짜</span><span>대회</span><span>상대</span><span>스코어</span><span>결과</span></div>` : ''), lastM = '';
   for (const e of list) {
     if (e.m !== lastM) {
       if (lastM) out += `</div>`;
       lastM = e.m;
       out += `<h2 class="mhead">${+e.m.slice(5)}월</h2><div class="evs">`;
     }
-    out += doneRow(e);
+    out += e.k && e.kind === 'match' ? doneRow(e) : chip(e);
   }
   return out + `</div>`;
 }
@@ -497,7 +497,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.5 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 1.6 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -517,7 +517,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '1.5';
+const APP_VERSION = '1.6';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
