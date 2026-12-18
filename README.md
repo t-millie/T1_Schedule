@@ -7,7 +7,7 @@ T1 리그 오브 레전드 경기 일정을 구글 캘린더처럼 보여주는 
 - `schedule.json` 일정 데이터. 매일 아침 이 파일만 업데이트됩니다.
 - `manifest.webmanifest`, `sw.js`, `icons/` 설치와 오프라인 지원
 - `guide.html` 설치·캘린더 연동 가이드
-- `version.txt` 배포할 때마다 숫자를 올리면 설치된 앱이 스스로 새 버전을 받습니다 (index.html의 APP_VERSION도 같이)
+- `version.txt` 배포할 때마다 버전을 올리면 설치된 앱이 스스로 새 버전을 받습니다 (index.html의 APP_VERSION·하단 "버전 N", sw.js CACHE도 같이). 규칙: 큰 업데이트는 +1 (1.0 → 2.0), 작은 업데이트는 +0.1 (1.0 → 1.1).
 - `cal/*.ics` 구글 캘린더 구독용 피드 (`python3 tools/build_ics.py`로 생성)
 
 ## 공개 방법 (GitHub Pages, 무료)
