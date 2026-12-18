@@ -63,8 +63,13 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .ev .s:empty{display:none}
 /* finished matches: one quiet line each */
 .evs:has(.done){gap:0}
-.done{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:14px 4px 14px 12px;border-left:3px solid var(--line);border-bottom:1px solid var(--line);color:var(--sub);font-size:15.5px;min-height:56px}
+.done{display:grid;grid-template-columns:4.4em 3.6em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:14px 4px 14px 12px;border-left:3px solid var(--line);border-bottom:1px solid var(--line);color:var(--sub);font-size:15.5px;min-height:56px}
 .done.intl{border-left-color:color-mix(in srgb,var(--intl) 45%,transparent)}.done.league{border-left-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.done .tg{font-weight:900;font-size:14px;white-space:nowrap}
+.done .tg.league{color:var(--red)}.done .tg.intl{color:var(--intl)}
+.ev .tg{font-weight:900;opacity:1}
+.mtg{display:block;font-weight:900;font-size:10.5px;letter-spacing:-.2px}
+
 .done .o{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .done .sc{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .wl{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 6px;border-radius:4px;font-size:13.5px;font-weight:700}
@@ -85,6 +90,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .mc{font-size:11.5px;line-height:1.25;border-radius:3px;padding:2px 4px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;color:#fff}
 .mc.league{background:var(--red)}.mc.intl{background:var(--intl)}.mc.ticket{background:var(--tk)}.mc.goods,.mc.fan{background:var(--ev)}
 .mc.past{background:var(--soft);color:var(--sub)}
+.mc.past .mtg.league{color:var(--red)}.mc.past .mtg.intl{color:var(--intl)}
 @media(min-width:700px){.cell{min-height:110px}.mc{font-size:12.5px}}
 @media(max-width:699px){.mc .mt{display:none}}
 .sec{margin:20px 0 40px}
@@ -232,13 +238,20 @@ function dateLabel(e){
   const dd = new Date(e.k + 'T12:00:00+09:00');
   return `${+e.k.slice(5,7)}월 ${+e.k.slice(8)}일 (${WD[dd.getUTCDay()]})` + (e.ek && e.ek !== e.k ? ` ~ ${+e.ek.slice(5,7)}월 ${+e.ek.slice(8)}일` : '') + (e.k===todayKey ? ' · 오늘' : '');
 }
+function tag(e){
+  if (e.kind !== 'match' || !e.opp) return '';
+  const t = (e.tour || '') + ' ' + (e.title || '');
+  return /선발전/.test(t) ? '선발전' : /LCK컵/.test(t) ? 'LCK컵' : /LCK/.test(t) ? 'LCK' : /MSI|Mid-Season/.test(t) ? 'MSI'
+    : /Esports World Cup|EWC/.test(t) ? 'EWC' : /KeSPA/.test(t) ? 'KeSPA컵' : /월드|Worlds|World Championship/.test(t) ? '월즈'
+    : /First Stand|퍼스트/.test(t) ? '퍼스트 스탠드' : '';
+}
 function chip(e){
   return `<button class="ev ${e.ty} ${e.status==='tba'?'tba':''}" data-id="${esc(e.id)}">
-    <span class="dl">${esc(dateLabel(e))}</span><span class="t">${esc(evTitle(e))}</span><span class="s">${evSub(e)}</span></button>`;
+    <span class="dl">${tag(e)?`<b class="tg">${tag(e)}</b> · `:''}${esc(dateLabel(e))}</span><span class="t">${esc(evTitle(e))}</span><span class="s">${evSub(e)}</span></button>`;
 }
 function doneRow(e){
   const dd = new Date(e.k + 'T12:00:00+09:00'), r = e.result;
-  return `<button class="done ${e.ty}" data-id="${esc(e.id)}"><span>${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}</span><span class="o">${e.kind==='match'?'vs '+esc(e.opp):esc(evTitle(e))}</span>${r?`<span class="sc"><span class="num">${esc(r.score)}</span><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span></span>'}</button>`;
+  return `<button class="done ${e.ty}" data-id="${esc(e.id)}"><span>${+e.k.slice(5,7)}.${+e.k.slice(8)} ${WD[dd.getUTCDay()]}</span><span class="tg ${e.ty}">${tag(e)}</span><span class="o">${e.kind==='match'?esc(e.opp):esc(evTitle(e))}</span>${r?`<span class="sc"><span class="num">${esc(r.score)}</span><b class="wl ${r.win?'w':'l'}">${r.win?'승':'패'}</b></span>`:'<span></span>'}</button>`;
 }
 const left = ms => { const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4); return d>0 ? `${d}일 ${h}시간` : h>0 ? `${h}시간 ${m}분` : `${m}분`; };
 
@@ -295,7 +308,7 @@ function renderMonth(){
     const k = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
     const evs = EV.filter(vis).filter(e => e.k && e.k <= k && (e.ek||e.k) >= k);
     cells.push(`<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}"><div class="n">${d.getUTCDate()}</div>${
-      evs.map(e => `<button class="mc ${e.past?'past':e.ty}" data-id="${esc(e.id)}">${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?'티켓':e.title)}</button>`).join('')
+      evs.map(e => `<button class="mc ${e.ty} ${e.past?'past':''}" data-id="${esc(e.id)}">${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?'티켓':e.title)}</button>`).join('')
     }</div>`);
   }
   return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
@@ -408,7 +421,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 23 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 24 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -428,7 +441,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '23';
+const APP_VERSION = '24';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
