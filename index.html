@@ -23,8 +23,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit}
-button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--intl);outline-offset:2px;border-radius:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--intl);outline-offset:2px;border-radius:8px}
 [hidden]{display:none!important}
 .top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
 .row1{display:flex;align-items:center;gap:10px;max-width:960px;margin:auto}
@@ -100,25 +100,11 @@ tr.me td{background:var(--redsoft);font-weight:700}
 .tips li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:15px}
 .tips li b{display:block}
 .tips .ic{width:28px;height:28px;border-radius:8px;background:var(--redsoft);color:var(--red);display:grid;place-items:center;font-weight:900;font-size:13px}
-.set{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border-bottom:0}
-.set .tx{flex:1}
-.set .tx small{display:block;color:var(--sub);font-size:13px}
-.sw{position:relative;width:52px;height:32px;flex:none}
-.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
-.sw span{position:absolute;inset:0;border-radius:16px;background:var(--line);transition:background .15s}
-.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
-.sw input:checked+span{background:var(--red)}
-.sw input:checked+span::after{transform:translateX(20px)}
-.sw input:focus-visible+span{outline:3px solid var(--intl);outline-offset:2px}
-.sw input:disabled+span{opacity:.4}
-select{border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px;font-size:16px;background:var(--card)}
-.warn{font-size:14px;border-radius:12px;background:var(--tksoft);padding:10px 12px;margin-top:10px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
 .scrim.on{display:block}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-width:640px;margin:auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
 .sheet.on{transform:none}
-@media(prefers-reduced-motion:reduce){.sheet,.sw span,.sw span::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
 .shd{display:flex;gap:12px;align-items:flex-start}
 .shd .sq{width:18px;height:18px;border-radius:5px;margin-top:8px;flex:none}
@@ -155,8 +141,7 @@ footer a{color:var(--sub)}
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="agenda" aria-selected="true">일정</button>
     <button role="tab" data-tab="month" aria-selected="false">월</button>
-    <button role="tab" data-tab="info" aria-selected="false">정보</button>
-    <button role="tab" data-tab="settings" aria-selected="false">설정</button>
+    <button role="tab" data-tab="info" aria-selected="false">팬 정보</button>
   </div>
 </header>
 
@@ -177,6 +162,14 @@ footer a{color:var(--sub)}
 
   <section id="infoView" hidden>
     <div class="sec">
+      <h2>구글 캘린더에 연동하기</h2>
+      <div class="box">
+        <p style="margin:0 0 8px;font-size:15px">구독하면 티밀리 일정이 내 캘린더에 자동으로 들어오고, 새 일정도 알아서 추가돼요. 꼭 챙길 티켓팅이나 경기는 일정을 눌러 "구글 캘린더에 추가"를 누르면 내 캘린더의 기본 알림(보통 30분 전)으로 알려줘요. 아이폰 캘린더로 구독하면 30분 전 알림이 함께 들어 있어요.</p>
+        <div class="links" id="calLinks"></div>
+        <p style="margin:10px 0 0"><a href="guide.html#calendar">연동 방법 자세히 보기 ›</a></p>
+      </div>
+    </div>
+    <div class="sec">
       <h2 id="stTitle">LCK 순위</h2>
       <div class="box" id="standings"></div>
     </div>
@@ -185,37 +178,13 @@ footer a{color:var(--sub)}
       <div class="box">
         <ul class="tips">
           <li><span class="ic">위치</span><div><b>서울 종로구 종로 33 그랑서울 3층</b>지하철 1호선 종각역에서 가까워요. <a href="https://map.naver.com/p/search/%EB%A1%A4%ED%8C%8C%ED%81%AC" target="_blank" rel="noopener">네이버 지도 ↗</a></div></li>
-          <li><span class="ic">예매</span><div><b>LCK 티켓은 NOL 티켓에서 판매돼요</b>T1 경기는 금방 매진되니 이 앱의 티켓팅 알림을 켜두세요. <a href="https://nol.yanolja.com/ticket/genre/sports/lck" target="_blank" rel="noopener">NOL 티켓 LCK ↗</a></div></li>
+          <li><span class="ic">예매</span><div><b>LCK 티켓은 NOL 티켓에서 판매돼요</b>T1 경기는 금방 매진되니 티켓팅 일정을 구글 캘린더에 추가해 두세요. <a href="https://nol.yanolja.com/ticket/genre/sports/lck" target="_blank" rel="noopener">NOL 티켓 LCK ↗</a></div></li>
           <li><span class="ic">입장</span><div><b>입장 시간과 준비물은 예매 페이지 공지가 기준이에요</b>모바일 티켓과 본인 확인 방법을 경기 전날 꼭 확인하세요.</div></li>
           <li><span class="ic">해외</span><div><b>국제전은 대회마다 장소가 달라요</b>2027 월즈는 나고야(스위스 스테이지), 수원(8강·4강), 서울 아레나(결승)에서 열려요. 각 대회 상세에서 장소와 예매처를 확인하세요.</div></li>
         </ul>
       </div>
     </div>
-  </section>
-
-  <section id="setView" hidden>
-    <div class="sec">
-      <h2>알림</h2>
-      <a class="tkbar" href="guide.html" style="text-decoration:none;color:inherit"><span class="dot d-ticket"></span><span><b>처음이세요?</b> 설치·알림 켜는 방법 보기 ›</span></a>
-      <div class="box">
-        <div class="set"><div class="tx">알림 받기<small id="permNote">휴대폰 알림으로 미리 알려드려요</small></div><label class="sw"><input type="checkbox" id="nOn" aria-label="알림 받기"><span></span></label></div>
-        <div class="set"><div class="tx">얼마나 미리 알릴까요?</div><select id="nLead" aria-label="알림 시간"><option value="10">10분 전</option><option value="30" selected>30분 전</option><option value="60">1시간 전</option></select></div>
-      </div>
-    </div>
-    <div class="sec">
-      <h2>알림 받을 일정</h2>
-      <div class="box" id="typeBox"></div>
-      <p class="warn" id="pushNote">지금은 앱이 열려 있거나 최근에 열었을 때 알림이 와요. 앱을 닫아도 오는 알림은 준비 중이에요. 그 전까지는 아래 캘린더 구독으로 확실하게 알림을 받을 수 있어요.</p>
-      <button class="lk" id="testBtn" style="margin-top:10px">테스트 알림 보내기</button>
-    </div>
-    <div class="sec">
-      <h2>캘린더로 구독하기</h2>
-      <div class="box">
-        <p style="margin:0 0 8px;font-size:15px">구글 캘린더에 구독하면 새 일정이 자동으로 들어오고, 캘린더 앱에서 알림을 받을 수 있어요. 구독 후 캘린더 설정에서 "알림 30분 전"을 켜주세요.</p>
-        <div class="links" id="calLinks"></div>
-      </div>
-    </div>
-    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 9</p>
+    <p style="font-size:12px;color:var(--sub);text-align:center">티밀리 버전 10 · <a href="guide.html">설치 가이드</a></p>
   </section>
 
   <footer>
@@ -233,13 +202,6 @@ footer a{color:var(--sub)}
 (async () => {
 const TZ = 'Asia/Seoul';
 const WD = ['일','월','화','수','목','금','토'];
-const TYPES = [
-  {k:'ticket', name:'티켓팅 오픈', d:'예매가 열리기 전에 알려드려요'},
-  {k:'match', name:'T1 경기 시작', d:'경기 시작 전에 생중계 링크와 함께'},
-  {k:'goods', name:'굿즈 판매', d:'공식 굿즈 판매 시작 전에'},
-  {k:'fan', name:'팬 이벤트', d:'팬미팅, 홈그라운드 행사 등'},
-  {k:'event', name:'대회 일정 발표·개막', d:'대회 날짜가 확정되거나 개막할 때'}
-];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keyOf = d => new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const timeOf = d => new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,hour:'numeric',minute:'2-digit',hour12:false}).format(d);
@@ -256,7 +218,6 @@ const SHORT = {'Gen.G':'GEN','한화생명e스포츠':'HLE','Hanwha Life Esports
 const abbr = n => SHORT[n] || String(n||'?').replace(/[^A-Za-z0-9가-힣]/g,'').slice(0,3).toUpperCase();
 // colour/filter type of an item
 const typeOf = e => ['ticket','goods','fan'].includes(e.kind) ? e.kind : (e.cat || 'league');
-// which notification toggle covers it
 const notifyType = e => ['ticket','goods','fan','match'].includes(e.kind) ? e.kind : 'event';
 const TNAME = {league:'리그', intl:'국제전', ticket:'티켓팅', goods:'굿즈', fan:'팬 이벤트'};
 
@@ -269,21 +230,7 @@ const EV = D.events.map(e => {
 
 const todayKey = keyOf(new Date());
 let st = Object.assign({view:'agenda', f:'all'}, store.get('t1cal', {}), {past:false, ym: todayKey.slice(0,7)});
-let S = Object.assign({on:false, lead:30, types:{ticket:true, match:true, goods:true, fan:true, event:false}}, store.get('t1set', {}));
 const saveSt = () => store.set('t1cal', {view:st.view, f:st.f});
-const saveS = () => { store.set('t1set', S); try { caches.open('t1-settings').then(c => c.put('settings.json', new Response(JSON.stringify(S)))); } catch(e) {} };
-saveS();
-let pushMod = null, pushErr = '';
-const hasPush = () => { try { return !!localStorage.getItem('t1push'); } catch(e) { return false; } };
-async function syncPush(){
-  try {
-    pushErr = S.on ? '알림 등록 준비 중…' : ''; if (st.view === 'settings') renderSettings();
-    pushMod ??= await import('./push.js?v=9');
-    if (S.on) { await pushMod.savePush(S, msg => { pushErr = '알림 등록 중… ' + msg; if (st.view === 'settings') renderSettings(); }); pushErr = ''; }
-    else await pushMod.removePush();
-  } catch (e) { pushErr = '알림 등록 실패: ' + (e?.code || e?.message || e); console.warn('push', e); }
-  if (st.view === 'settings') renderSettings();
-}
 const vis = e => st.f === 'all' || e.ty === st.f || (st.f === 'event' && (e.ty === 'goods' || e.ty === 'fan'));
 
 function evTitle(e){
@@ -392,44 +339,13 @@ function renderInfo(){
     : `<p style="margin:0;color:var(--sub)">${esc(s.note || '시즌이 시작되면 순위가 표시돼요.')}</p>`;
 }
 
-let permMsg = '';
-const notifSupported = 'Notification' in window && 'serviceWorker' in navigator;
-function renderSettings(){
-  const on = document.getElementById('nOn');
-  on.checked = S.on && notifSupported && Notification.permission === 'granted';
-  on.disabled = !notifSupported;
-  document.getElementById('nLead').value = String(S.lead);
-  document.getElementById('permNote').textContent = permMsg ? permMsg : !notifSupported ? '이 브라우저는 알림을 지원하지 않아요. 홈 화면에 설치한 뒤 다시 시도해 보세요.'
-    : Notification.permission === 'denied' ? '알림이 차단돼 있어요. 휴대폰 설정 > 앱 > 크롬(또는 T1 일정) > 알림에서 허용해 주세요.'
-    : `휴대폰 알림으로 미리 알려드려요 (권한: ${({granted:'허용됨',default:'아직 안 물어봄',denied:'차단됨'})[Notification.permission] || Notification.permission})`;
-  document.getElementById('pushNote').textContent = pushErr && S.on ? pushErr : hasPush()
-    ? '앱을 닫아도 알림이 와요. 설정을 바꾸면 바로 반영돼요.'
-    : '지금은 앱이 열려 있거나 최근에 열었을 때 알림이 와요. 앱을 닫아도 오는 알림은 준비 중이에요. 그 전까지는 아래 캘린더 구독으로 확실하게 알림을 받을 수 있어요.';
-  document.getElementById('typeBox').innerHTML = TYPES.map(t => `<div class="set"><div class="tx">${t.name}<small>${t.d}</small></div><label class="sw"><input type="checkbox" data-type="${t.k}" ${S.types[t.k]?'checked':''} ${on.checked?'':'disabled'} aria-label="${t.name} 알림"><span></span></label></div>`).join('');
+function renderCal(){
   const base = new URL('cal/', location.href).href;
   const feeds = [['all','전체 일정'],['tickets','티켓팅만'],['matches','경기만'],['events','굿즈·이벤트만']];
   document.getElementById('calLinks').innerHTML = feeds.map(([f,n],i) => {
     const webcal = base.replace(/^https?:/, 'webcal:') + f + '.ics';
     return `<a class="lk ${i===0?'pri':''}" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">구글 캘린더: ${n} ↗</a>`;
   }).join('') + `<a class="lk" href="${esc(base.replace(/^https?:/, 'webcal:'))}all.ics">다른 캘린더 앱 ↗</a>`;
-}
-
-/* notifications while the app is open (and on wake via the service worker) */
-async function notify(e, lead){
-  const reg = await navigator.serviceWorker?.ready;
-  const title = e.kind === 'ticket' ? `🎫 ${lead}분 뒤 티켓팅: ${evTitle(e)}` : e.kind === 'match' ? `${lead}분 뒤 경기: ${evTitle(e)}` : `${lead}분 뒤: ${evTitle(e)}`;
-  const body = [e.tour, e.bo, e.venue || e.place].filter(Boolean).join(' · ');
-  reg?.showNotification(title, {body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:e.id, data:{id:e.id}});
-}
-function checkAlarms(){
-  if (!S.on || !notifSupported || Notification.permission !== 'granted' || hasPush()) return;
-  const sent = store.get('t1sent', {}), now = Date.now(), lead = S.lead * 6e4;
-  for (const e of EV) {
-    if (!e.s || e.allDay || !S.types[notifyType(e)] || sent[e.id]) continue;
-    const t = e.s.getTime();
-    if (now >= t - lead && now < t) { notify(e, Math.max(1, Math.round((t - now)/6e4))); sent[e.id] = now; }
-  }
-  store.set('t1sent', sent);
 }
 
 let openId = null;
@@ -488,11 +404,9 @@ function render(){
   document.getElementById('calTop').hidden = !cal;
   document.getElementById('view').hidden = !cal;
   document.getElementById('infoView').hidden = st.view!=='info';
-  document.getElementById('setView').hidden = st.view!=='settings';
   document.getElementById('todayBtn').hidden = !cal;
   if (cal) { renderNext(); document.getElementById('view').innerHTML = st.view==='agenda' ? renderAgenda() : renderMonth(); }
-  if (st.view==='info') renderInfo();
-  if (st.view==='settings') renderSettings();
+  if (st.view==='info') { renderInfo(); renderCal(); }
 }
 
 document.addEventListener('click', async ev => {
@@ -506,30 +420,7 @@ document.addEventListener('click', async ev => {
     case 'pastBtn': st.past = true; render(); break;
     case 'closeSh': closeSheet(); break;
     case 'goInfo': closeSheet(); st.view='info'; render(); scrollTo({top:0}); break;
-    case 'testBtn':
-      if (!notifSupported) return toast('이 브라우저는 알림을 지원하지 않아요');
-      if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') return toast('알림 권한이 필요해요');
-      (await navigator.serviceWorker.ready).showNotification('티밀리 알림 테스트', {body:'알림이 잘 와요! 설정한 일정 전에 알려드릴게요.', icon:'icons/icon-192.png', tag:'test'});
-      break;
   }
-});
-document.addEventListener('change', async ev => {
-  const t = ev.target;
-  if (t.id === 'nOn') {
-    if (t.checked) {
-      permMsg = '알림 권한을 요청하는 중이에요…'; document.getElementById('permNote').textContent = permMsg;
-      const p = Notification.permission === 'granted' ? 'granted'
-        : await Promise.race([Notification.requestPermission(), new Promise(r => setTimeout(() => r('timeout'), 15000))]);
-      S.on = p === 'granted';
-      permMsg = S.on ? '' : p === 'denied'
-        ? '알림이 차단돼 있어요. 휴대폰 설정 > 애플리케이션 > 티밀리(또는 Chrome) > 알림을 허용한 뒤 다시 켜주세요.'
-        : '알림 허용 창이 뜨지 않았어요. 위의 "설치·알림 켜는 방법 보기"에서 해결 방법을 확인해 주세요.';
-      if (!S.on) toast('알림 권한이 아직 허용되지 않았어요');
-      else { toast(`일정 ${S.lead}분 전에 알려드릴게요`); try { const reg = await navigator.serviceWorker.ready; await reg.periodicSync?.register('t1-alarms', {minInterval: 15*6e4}); } catch(e) {} }
-    } else S.on = false;
-    saveS(); renderSettings(); checkAlarms(); syncPush();
-  } else if (t.id === 'nLead') { S.lead = +t.value; saveS(); if (S.on) syncPush(); }
-  else if (t.dataset.type) { S.types[t.dataset.type] = t.checked; saveS(); if (S.on) syncPush(); }
 });
 document.getElementById('scrim').addEventListener('click', closeSheet);
 addEventListener('keydown', e => {
@@ -542,17 +433,15 @@ const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
 document.getElementById('src').innerHTML = `마지막 확인: ${esc(new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,dateStyle:'long',timeStyle:'short'}).format(u))} · 경기 결과는 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a>, 티켓은 <a href="https://nol.yanolja.com/ticket/genre/sports/lck" target="_blank" rel="noopener">NOL 티켓</a>, 굿즈·이벤트는 <a href="https://x.com/T1LoL" target="_blank" rel="noopener">T1 공식 X</a>에서 확인하세요.`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
-if (['agenda','month','info','settings'].includes(qs.get('tab'))) st.view = qs.get('tab');
+if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
+if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
 render();
 if (q) openSheet(q);
-if (S.on && notifSupported && Notification.permission === 'granted') syncPush();
-checkAlarms();
-setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); checkAlarms(); }, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAlarms(); });
+setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 30000);
 })();
 </script>
 <script>
-const APP_VERSION = '9';
+const APP_VERSION = '10';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {

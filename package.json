@@ -1,7 +1,0 @@
-{
-  "name": "t1-milly-notifier",
-  "private": true,
-  "type": "module",
-  "scripts": { "notify": "node tools/notify.mjs" },
-  "dependencies": { "firebase-admin": "14.5.1" }
-}
