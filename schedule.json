@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:17+09:00",
+  "updated": "2026-12-18T14:17+09:00",
   "links": {
     "lck_streams": [
       {
@@ -108,2382 +108,6 @@
       "source": "https://lolnow.gg/lol-tournament-calendar/"
     },
     {
-      "id": "lol-113780832453061249",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 1주 차",
-      "start": "2025-01-16T19:30+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-113780832498215568",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 1주 차",
-      "start": "2025-01-18T17:30+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-113780832470559366",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 2주 차",
-      "start": "2025-01-24T19:30+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113780832484780683",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 2주 차",
-      "start": "2025-01-26T15:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113780832429533820",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 3주 차",
-      "start": "2025-02-01T15:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113939330671349609",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 플레이-인",
-      "start": "2025-02-08T15:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113480952128331400",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 플레이오프",
-      "start": "2025-02-13T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503303285252981",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 1주 차",
-      "start": "2025-04-04T19:00+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-113503303285187429",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 1주 차",
-      "start": "2025-04-06T17:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113503303285187437",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 2주 차",
-      "start": "2025-04-10T19:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113503303285187381",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 2주 차",
-      "start": "2025-04-12T15:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503303285252977",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 3주 차",
-      "start": "2025-04-16T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113503303285187417",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 3주 차",
-      "start": "2025-04-18T17:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-113503303285187433",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 4주 차",
-      "start": "2025-04-25T19:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-113503303285187425",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 4주 차",
-      "start": "2025-04-27T15:00+09:00",
-      "opp": "HANJIN BRION",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "BRO"
-    },
-    {
-      "id": "lol-113503303285187421",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 5주 차",
-      "start": "2025-05-02T17:00+09:00",
-      "opp": "DN SOOPers",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DNS"
-    },
-    {
-      "id": "lol-113503303285384225",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 5주 차",
-      "start": "2025-05-04T15:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113503303285384233",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 6주 차",
-      "start": "2025-05-08T17:00+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-113503303285384221",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 6주 차",
-      "start": "2025-05-10T15:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-113503303285384213",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 7주 차",
-      "start": "2025-05-15T19:00+09:00",
-      "opp": "HANJIN BRION",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "BRO"
-    },
-    {
-      "id": "lol-113503303285384217",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 7주 차",
-      "start": "2025-05-18T17:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113503303285384205",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 8주 차",
-      "start": "2025-05-22T19:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-113503303285384209",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 8주 차",
-      "start": "2025-05-24T17:00+09:00",
-      "opp": "DN SOOPers",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DNS"
-    },
-    {
-      "id": "lol-113503303285384169",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 9주 차",
-      "start": "2025-05-28T19:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503303285384229",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 9주 차",
-      "start": "2025-05-30T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113503303285449903",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 대표 선발전",
-      "start": "2025-06-14T15:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:1"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113503303285449909",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 대표 선발전",
-      "start": "2025-06-15T15:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113470922758215205",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2025-07-04T09:00+09:00",
-      "opp": "CTBC Flying Oyster",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "CFO"
-    },
-    {
-      "id": "lol-113470922758215223",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2025-07-06T09:00+09:00",
-      "opp": "BILIBILI GAMING",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "BLG"
-    },
-    {
-      "id": "lol-113470922758215241",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2025-07-10T09:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113470922758215265",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2025-07-12T09:00+09:00",
-      "opp": "Anyone's Legend",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "AL"
-    },
-    {
-      "id": "lol-113470922758215271",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 결승",
-      "start": "2025-07-13T09:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113503500599535250",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 10주 차",
-      "start": "2025-07-25T17:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113503500599535274",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 10주 차",
-      "start": "2025-07-27T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113503500599535278",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 11주 차",
-      "start": "2025-07-30T19:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113503500599535262",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 11주 차",
-      "start": "2025-08-02T15:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503500599535290",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 12주 차",
-      "start": "2025-08-07T19:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113503500599535314",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 12주 차",
-      "start": "2025-08-09T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113503500599535318",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 13주 차",
-      "start": "2025-08-13T17:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113503500599535302",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 13주 차",
-      "start": "2025-08-15T19:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503500599535354",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 14주 차",
-      "start": "2025-08-22T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-113503500599535358",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 14주 차",
-      "start": "2025-08-24T17:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-113503500599535342",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 15주 차",
-      "start": "2025-08-27T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503500599535330",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 15주 차",
-      "start": "2025-08-30T15:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113503500599535516",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2025-09-10T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-113503500599535528",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2025-09-14T15:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:3"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-113503500599535552",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2025-09-18T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:1"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-113503500599535558",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2025-09-21T15:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113475493522079909",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 플레이-인 토너먼트 스테이지",
-      "start": "2025-10-14T17:00+09:00",
-      "opp": "Invictus Gaming",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:1"
-      },
-      "oppCode": "IG"
-    },
-    {
-      "id": "lol-113475798006664578",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2025-10-15T18:00+09:00",
-      "opp": "FlyQuest",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "FLY"
-    },
-    {
-      "id": "lol-113475798006664590",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2025-10-16T18:00+09:00",
-      "opp": "CTBC Flying Oyster",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "0:1"
-      },
-      "oppCode": "CFO"
-    },
-    {
-      "id": "lol-113475798006664612",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2025-10-18T18:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "0:1"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-113475798006664646",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2025-10-24T20:00+09:00",
-      "opp": "100 Thieves",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "100"
-    },
-    {
-      "id": "lol-113475798006664658",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2025-10-25T20:00+09:00",
-      "opp": "Movistar KOI",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "MKOI"
-    },
-    {
-      "id": "lol-113475871523985211",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 8강",
-      "start": "2025-10-31T16:00+09:00",
-      "opp": "Anyone's Legend",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "AL"
-    },
-    {
-      "id": "lol-113475871523985235",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 4강",
-      "start": "2025-11-02T16:00+09:00",
-      "opp": "TOP ESPORTS",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "TES"
-    },
-    {
-      "id": "lol-113475871524050783",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 결승",
-      "start": "2025-11-09T16:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-115848315857267093",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 1주 차",
-      "start": "2026-01-16T19:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115848315958585771",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 1주 차",
-      "start": "2026-01-18T19:00+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-115848315902486943",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 2주 차",
-      "start": "2026-01-23T17:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-115848315926276517",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 2주 차",
-      "start": "2026-01-25T17:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-115855145849761916",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 3주 차",
-      "start": "2026-01-31T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115604876650946493",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 플레이오프",
-      "start": "2026-02-15T17:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:3"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-115604876650946523",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK컵 플레이오프",
-      "start": "2026-02-22T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115548128962840651",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 1주 차",
-      "start": "2026-04-01T19:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-115548128962578451",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 1주 차",
-      "start": "2026-04-04T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115548128962840643",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 2주 차",
-      "start": "2026-04-08T19:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-115548128962840635",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 2주 차",
-      "start": "2026-04-10T17:00+09:00",
-      "opp": "DN SOOPers",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DNS"
-    },
-    {
-      "id": "lol-115548128962840647",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 3주 차",
-      "start": "2026-04-17T19:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115548128962840659",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 3주 차",
-      "start": "2026-04-19T19:00+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-115548128962840639",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 4주 차",
-      "start": "2026-04-25T17:00+09:00",
-      "opp": "HANJIN BRION",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "BRO"
-    },
-    {
-      "id": "lol-115548128962840631",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 4주 차",
-      "start": "2026-04-26T17:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-115548128962840655",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 5주 차",
-      "start": "2026-04-29T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-115548128962906311",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 5주 차",
-      "start": "2026-05-01T19:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115548128962971887",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 6주 차",
-      "start": "2026-05-08T17:00+09:00",
-      "opp": "DN SOOPers",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DNS"
-    },
-    {
-      "id": "lol-115548128962971899",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 6주 차",
-      "start": "2026-05-10T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115548128962971907",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 7주 차",
-      "start": "2026-05-13T17:00+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-115548128962971895",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 7주 차",
-      "start": "2026-05-16T17:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-115548128962971911",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 8주 차",
-      "start": "2026-05-20T17:00+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-115548128962971891",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 8주 차",
-      "start": "2026-05-24T19:00+09:00",
-      "opp": "HANJIN BRION",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "BRO"
-    },
-    {
-      "id": "lol-115548128962971903",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 9주 차",
-      "start": "2026-05-28T19:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-115548128962971883",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 9주 차",
-      "start": "2026-05-30T19:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-115548128963037575",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 토너먼트 스테이지",
-      "start": "2026-06-12T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:3"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115548128963037587",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 토너먼트 스테이지",
-      "start": "2026-06-14T15:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-115570934355614497",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 플레이-인 토너먼트 스테이지",
-      "start": "2026-06-28T12:00+09:00",
-      "opp": "Team Liquid Alienware",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "TL"
-    },
-    {
-      "id": "lol-115570934355614509",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 플레이-인 토너먼트 스테이지",
-      "start": "2026-06-29T12:00+09:00",
-      "opp": "Karmine Corp",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "KC"
-    },
-    {
-      "id": "lol-115570969745329263",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 플레이-인 토너먼트 스테이지",
-      "start": "2026-07-01T17:00+09:00",
-      "opp": "Team Liquid Alienware",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "TL"
-    },
-    {
-      "id": "lol-115570934355614527",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2026-07-04T17:00+09:00",
-      "opp": "BILIBILI GAMING",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "BLG"
-    },
-    {
-      "id": "lol-115570934355614563",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2026-07-06T17:00+09:00",
-      "opp": "FURIA",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:0"
-      },
-      "oppCode": "FUR"
-    },
-    {
-      "id": "lol-115570934355614581",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "MSI 토너먼트 스테이지",
-      "start": "2026-07-08T17:00+09:00",
-      "opp": "G2 Esports",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/msi",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "1:3"
-      },
-      "oppCode": "G2"
-    },
-    {
-      "id": "lol-116855104460702330",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "Esports World Cup 그룹",
-      "start": "2026-07-15T19:10+09:00",
-      "opp": "GAM Esports",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "GAM"
-    },
-    {
-      "id": "lol-116855104460702332",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "Esports World Cup 그룹",
-      "start": "2026-07-16T18:00+09:00",
-      "opp": "BILIBILI GAMING",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "0:1"
-      },
-      "oppCode": "BLG"
-    },
-    {
-      "id": "lol-116855104460702338",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "Esports World Cup 그룹",
-      "start": "2026-07-16T20:20+09:00",
-      "opp": "GAM Esports",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "GAM"
-    },
-    {
-      "id": "lol-116855104460702356",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "Esports World Cup 8강",
-      "start": "2026-07-17T20:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-116855104460702372",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "Esports World Cup 4강",
-      "start": "2026-07-18T20:00+09:00",
-      "opp": "Karmine Corp",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "KC"
-    },
-    {
-      "id": "lol-116855104460702386",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "Esports World Cup 결승",
-      "start": "2026-07-19T19:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-116929405190125791",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 그룹",
-      "start": "2026-07-21T16:30+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO1",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-116929405286660334",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 그룹",
-      "start": "2026-07-21T19:30+09:00",
-      "opp": "KIWOOM DRX",
-      "bo": "BO1",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "KRX"
-    },
-    {
-      "id": "lol-116929405094115536",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 그룹",
-      "start": "2026-07-27T17:15+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO1",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-116929405398989053",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 그룹",
-      "start": "2026-07-27T18:45+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO1",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:1"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-116929405012523201",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 그룹",
-      "start": "2026-07-27T20:15+09:00",
-      "opp": "DN SOOPers",
-      "bo": "BO1",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "DNS"
-    },
-    {
-      "id": "lol-115548147900553461",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 10주 차",
-      "start": "2026-07-29T19:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-115548147900553457",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 10주 차",
-      "start": "2026-07-31T17:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-116929376557102156",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 플레이-인 토너먼트 스테이지",
-      "start": "2026-08-03T19:30+09:00",
-      "opp": "NONGSHIM RED FORCE",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "NS"
-    },
-    {
-      "id": "lol-116929376557102172",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 플레이-인 토너먼트 스테이지",
-      "start": "2026-08-04T15:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115548147900553465",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 11주 차",
-      "start": "2026-08-06T19:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115548147900487905",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 11주 차",
-      "start": "2026-08-08T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115548147900619041",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 12주 차",
-      "start": "2026-08-14T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:2"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115548147900619033",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 12주 차",
-      "start": "2026-08-16T17:00+09:00",
-      "opp": "Gen.G Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "GEN"
-    },
-    {
-      "id": "lol-116929376557102202",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "KeSPA Cup 토너먼트 스테이지",
-      "start": "2026-08-17T18:00+09:00",
-      "opp": "DN SOOPers",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:3"
-      },
-      "oppCode": "DNS"
-    },
-    {
-      "id": "lol-115548147900619037",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 13주 차",
-      "start": "2026-08-21T19:00+09:00",
-      "opp": "kt Rolster",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "2:1"
-      },
-      "oppCode": "KT"
-    },
-    {
-      "id": "lol-115548147900553481",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 13주 차",
-      "start": "2026-08-23T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO3",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "0:2"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-117030752644841589",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2026-08-29T17:00+09:00",
-      "opp": "BNK FEARX",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:2"
-      },
-      "oppCode": "BFX"
-    },
-    {
-      "id": "lol-117030752644841607",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2026-09-02T17:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "2:3"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-117030752644841631",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2026-09-06T17:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": true,
-        "score": "3:1"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-117030752644841637",
-      "kind": "match",
-      "cat": "league",
-      "status": "confirmed",
-      "tour": "LCK 플레이오프",
-      "start": "2026-09-12T14:00+09:00",
-      "opp": "Hanwha Life Esports",
-      "bo": "BO5",
-      "streams": "lck_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/lck",
-      "auto": true,
-      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
-      "tickets": "lck_tickets",
-      "result": {
-        "win": false,
-        "score": "1:3"
-      },
-      "oppCode": "HLE"
-    },
-    {
-      "id": "lol-115660540726095015",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2026-10-24T08:00+09:00",
-      "opp": "LOS",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "LOS"
-    },
-    {
-      "id": "lol-115660540726095027",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2026-10-25T08:00+09:00",
-      "opp": "Dplus KIA",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "0:1"
-      },
-      "oppCode": "DK"
-    },
-    {
-      "id": "lol-115660540726095049",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2026-10-27T02:00+09:00",
-      "opp": "CTBC Flying Oyster",
-      "bo": "BO1",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "1:0"
-      },
-      "oppCode": "CFO"
-    },
-    {
-      "id": "lol-115660540726095061",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 스위스",
-      "start": "2026-10-29T05:00+09:00",
-      "opp": "Movistar KOI",
-      "bo": "BO3",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "2:0"
-      },
-      "oppCode": "MKOI"
-    },
-    {
-      "id": "lol-115660540726095103",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 8강",
-      "start": "2026-11-07T07:00+09:00",
-      "opp": "Karmine Corp",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": true,
-        "score": "3:1"
-      },
-      "oppCode": "KC"
-    },
-    {
-      "id": "lol-115660540726095121",
-      "kind": "match",
-      "cat": "intl",
-      "status": "confirmed",
-      "tour": "월드 챔피언십 4강",
-      "start": "2026-11-09T07:00+09:00",
-      "opp": "BILIBILI GAMING",
-      "bo": "BO5",
-      "streams": "intl_streams",
-      "source": "https://lolesports.com/ko-KR/leagues/worlds",
-      "auto": true,
-      "result": {
-        "win": false,
-        "score": "1:3"
-      },
-      "oppCode": "BLG"
-    },
-    {
       "id": "t1-announce-2027",
       "kind": "fan",
       "status": "confirmed",
@@ -2582,6 +206,2382 @@
       },
       "link": "https://nol.interpark.com/ticket",
       "linkName": "NOL 티켓"
+    },
+    {
+      "id": "lol-113780832453061249",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 1주 차",
+      "start": "2025-01-16T19:30+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-113780832498215568",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 1주 차",
+      "start": "2025-01-18T17:30+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113780832470559366",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 2주 차",
+      "start": "2025-01-24T19:30+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113780832484780683",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 2주 차",
+      "start": "2025-01-26T15:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113780832429533820",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 3주 차",
+      "start": "2025-02-01T15:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113939330671349609",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 플레이-인",
+      "start": "2025-02-08T15:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113480952128331400",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 플레이오프",
+      "start": "2025-02-13T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-113503303285252981",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 1주 차",
+      "start": "2025-04-04T19:00+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285187429",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 1주 차",
+      "start": "2025-04-06T17:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-113503303285187437",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 2주 차",
+      "start": "2025-04-10T19:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285187381",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 2주 차",
+      "start": "2025-04-12T15:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-113503303285252977",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 3주 차",
+      "start": "2025-04-16T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113503303285187417",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 3주 차",
+      "start": "2025-04-18T17:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-113503303285187433",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 4주 차",
+      "start": "2025-04-25T19:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113503303285187425",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 4주 차",
+      "start": "2025-04-27T15:00+09:00",
+      "opp": "HANJIN BRION",
+      "oppCode": "BRO",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-113503303285187421",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 5주 차",
+      "start": "2025-05-02T17:00+09:00",
+      "opp": "DN SOOPers",
+      "oppCode": "DNS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285384225",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 5주 차",
+      "start": "2025-05-04T15:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285384233",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 6주 차",
+      "start": "2025-05-08T17:00+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285384221",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 6주 차",
+      "start": "2025-05-10T15:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285384213",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 7주 차",
+      "start": "2025-05-15T19:00+09:00",
+      "opp": "HANJIN BRION",
+      "oppCode": "BRO",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113503303285384217",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 7주 차",
+      "start": "2025-05-18T17:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-113503303285384205",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 8주 차",
+      "start": "2025-05-22T19:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285384209",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 8주 차",
+      "start": "2025-05-24T17:00+09:00",
+      "opp": "DN SOOPers",
+      "oppCode": "DNS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503303285384169",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 9주 차",
+      "start": "2025-05-28T19:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-113503303285384229",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 9주 차",
+      "start": "2025-05-30T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-113503303285449903",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 대표 선발전",
+      "start": "2025-06-14T15:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:1"
+      }
+    },
+    {
+      "id": "lol-113503303285449909",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 대표 선발전",
+      "start": "2025-06-15T15:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-113470922758215205",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2025-07-04T09:00+09:00",
+      "opp": "CTBC Flying Oyster",
+      "oppCode": "CFO",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-113470922758215223",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2025-07-06T09:00+09:00",
+      "opp": "BILIBILI GAMING",
+      "oppCode": "BLG",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-113470922758215241",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2025-07-10T09:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-113470922758215265",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2025-07-12T09:00+09:00",
+      "opp": "Anyone's Legend",
+      "oppCode": "AL",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-113470922758215271",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 결승",
+      "start": "2025-07-13T09:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-113503500599535250",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 10주 차",
+      "start": "2025-07-25T17:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113503500599535274",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 10주 차",
+      "start": "2025-07-27T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503500599535278",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 11주 차",
+      "start": "2025-07-30T19:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503500599535262",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 11주 차",
+      "start": "2025-08-02T15:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503500599535290",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 12주 차",
+      "start": "2025-08-07T19:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-113503500599535314",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 12주 차",
+      "start": "2025-08-09T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503500599535318",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 13주 차",
+      "start": "2025-08-13T17:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503500599535302",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 13주 차",
+      "start": "2025-08-15T19:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113503500599535354",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 14주 차",
+      "start": "2025-08-22T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113503500599535358",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 14주 차",
+      "start": "2025-08-24T17:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-113503500599535342",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 15주 차",
+      "start": "2025-08-27T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-113503500599535330",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 15주 차",
+      "start": "2025-08-30T15:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-113503500599535516",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2025-09-10T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-113503500599535528",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2025-09-14T15:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:3"
+      }
+    },
+    {
+      "id": "lol-113503500599535552",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2025-09-18T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:1"
+      }
+    },
+    {
+      "id": "lol-113503500599535558",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2025-09-21T15:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-113475493522079909",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 플레이-인 토너먼트 스테이지",
+      "start": "2025-10-14T17:00+09:00",
+      "opp": "Invictus Gaming",
+      "oppCode": "IG",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:1"
+      }
+    },
+    {
+      "id": "lol-113475798006664578",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2025-10-15T18:00+09:00",
+      "opp": "FlyQuest",
+      "oppCode": "FLY",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-113475798006664590",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2025-10-16T18:00+09:00",
+      "opp": "CTBC Flying Oyster",
+      "oppCode": "CFO",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "0:1"
+      }
+    },
+    {
+      "id": "lol-113475798006664612",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2025-10-18T18:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "0:1"
+      }
+    },
+    {
+      "id": "lol-113475798006664646",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2025-10-24T20:00+09:00",
+      "opp": "100 Thieves",
+      "oppCode": "100T",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113475798006664658",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2025-10-25T20:00+09:00",
+      "opp": "Movistar KOI",
+      "oppCode": "MKOI",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-113475871523985211",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 8강",
+      "start": "2025-10-31T16:00+09:00",
+      "opp": "Anyone's Legend",
+      "oppCode": "AL",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-113475871523985235",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 4강",
+      "start": "2025-11-02T16:00+09:00",
+      "opp": "TOP ESPORTS",
+      "oppCode": "TES",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-113475871524050783",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 결승",
+      "start": "2025-11-09T16:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-115848315857267093",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 1주 차",
+      "start": "2026-01-16T19:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115848315958585771",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 1주 차",
+      "start": "2026-01-18T19:00+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115848315902486943",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 2주 차",
+      "start": "2026-01-23T17:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115848315926276517",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 2주 차",
+      "start": "2026-01-25T17:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115855145849761916",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 3주 차",
+      "start": "2026-01-31T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-115604876650946493",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 플레이오프",
+      "start": "2026-02-15T17:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:3"
+      }
+    },
+    {
+      "id": "lol-115604876650946523",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK컵 플레이오프",
+      "start": "2026-02-22T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-115548128962840651",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 1주 차",
+      "start": "2026-04-01T19:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-115548128962578451",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 1주 차",
+      "start": "2026-04-04T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962840643",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 2주 차",
+      "start": "2026-04-08T19:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-115548128962840635",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 2주 차",
+      "start": "2026-04-10T17:00+09:00",
+      "opp": "DN SOOPers",
+      "oppCode": "DNS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962840647",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 3주 차",
+      "start": "2026-04-17T19:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-115548128962840659",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 3주 차",
+      "start": "2026-04-19T19:00+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962840639",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 4주 차",
+      "start": "2026-04-25T17:00+09:00",
+      "opp": "HANJIN BRION",
+      "oppCode": "BRO",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962840631",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 4주 차",
+      "start": "2026-04-26T17:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962840655",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 5주 차",
+      "start": "2026-04-29T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962906311",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 5주 차",
+      "start": "2026-05-01T19:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-115548128962971887",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 6주 차",
+      "start": "2026-05-08T17:00+09:00",
+      "opp": "DN SOOPers",
+      "oppCode": "DNS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962971899",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 6주 차",
+      "start": "2026-05-10T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962971907",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 7주 차",
+      "start": "2026-05-13T17:00+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962971895",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 7주 차",
+      "start": "2026-05-16T17:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115548128962971911",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 8주 차",
+      "start": "2026-05-20T17:00+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115548128962971891",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 8주 차",
+      "start": "2026-05-24T19:00+09:00",
+      "opp": "HANJIN BRION",
+      "oppCode": "BRO",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962971903",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 9주 차",
+      "start": "2026-05-28T19:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128962971883",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 9주 차",
+      "start": "2026-05-30T19:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548128963037575",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 토너먼트 스테이지",
+      "start": "2026-06-12T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:3"
+      }
+    },
+    {
+      "id": "lol-115548128963037587",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 토너먼트 스테이지",
+      "start": "2026-06-14T15:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-115570934355614497",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 플레이-인 토너먼트 스테이지",
+      "start": "2026-06-28T12:00+09:00",
+      "opp": "Team Liquid Alienware",
+      "oppCode": "TLAW",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-115570934355614509",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 플레이-인 토너먼트 스테이지",
+      "start": "2026-06-29T12:00+09:00",
+      "opp": "Karmine Corp",
+      "oppCode": "KC",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-115570969745329263",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 플레이-인 토너먼트 스테이지",
+      "start": "2026-07-01T17:00+09:00",
+      "opp": "Team Liquid Alienware",
+      "oppCode": "TLAW",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-115570934355614527",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2026-07-04T17:00+09:00",
+      "opp": "BILIBILI GAMING",
+      "oppCode": "BLG",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-115570934355614563",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2026-07-06T17:00+09:00",
+      "opp": "FURIA",
+      "oppCode": "FUR",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:0"
+      }
+    },
+    {
+      "id": "lol-115570934355614581",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "MSI 토너먼트 스테이지",
+      "start": "2026-07-08T17:00+09:00",
+      "opp": "G2 Esports",
+      "oppCode": "G2",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/msi",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "1:3"
+      }
+    },
+    {
+      "id": "lol-116855104460702330",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "Esports World Cup 그룹",
+      "start": "2026-07-15T19:10+09:00",
+      "opp": "GAM Esports",
+      "oppCode": "GAM",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-116855104460702332",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "Esports World Cup 그룹",
+      "start": "2026-07-16T18:00+09:00",
+      "opp": "BILIBILI GAMING",
+      "oppCode": "BLG",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "0:1"
+      }
+    },
+    {
+      "id": "lol-116855104460702338",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "Esports World Cup 그룹",
+      "start": "2026-07-16T20:20+09:00",
+      "opp": "GAM Esports",
+      "oppCode": "GAM",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-116855104460702356",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "Esports World Cup 8강",
+      "start": "2026-07-17T20:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-116855104460702372",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "Esports World Cup 4강",
+      "start": "2026-07-18T20:00+09:00",
+      "opp": "Karmine Corp",
+      "oppCode": "KC",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-116855104460702386",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "Esports World Cup 결승",
+      "start": "2026-07-19T19:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/ewc_lol",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-116929405190125791",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 그룹",
+      "start": "2026-07-21T16:30+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO1",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-116929405286660334",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 그룹",
+      "start": "2026-07-21T19:30+09:00",
+      "opp": "KIWOOM DRX",
+      "oppCode": "KRX",
+      "bo": "BO1",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-116929405094115536",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 그룹",
+      "start": "2026-07-27T17:15+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO1",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-116929405398989053",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 그룹",
+      "start": "2026-07-27T18:45+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO1",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:1"
+      }
+    },
+    {
+      "id": "lol-116929405012523201",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 그룹",
+      "start": "2026-07-27T20:15+09:00",
+      "opp": "DN SOOPers",
+      "oppCode": "DNS",
+      "bo": "BO1",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-115548147900553461",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 10주 차",
+      "start": "2026-07-29T19:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-115548147900553457",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 10주 차",
+      "start": "2026-07-31T17:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-116929376557102156",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 플레이-인 토너먼트 스테이지",
+      "start": "2026-08-03T19:30+09:00",
+      "opp": "NONGSHIM RED FORCE",
+      "oppCode": "NS",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-116929376557102172",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 플레이-인 토너먼트 스테이지",
+      "start": "2026-08-04T15:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115548147900553465",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 11주 차",
+      "start": "2026-08-06T19:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115548147900487905",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 11주 차",
+      "start": "2026-08-08T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-115548147900619041",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 12주 차",
+      "start": "2026-08-14T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:2"
+      }
+    },
+    {
+      "id": "lol-115548147900619033",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 12주 차",
+      "start": "2026-08-16T17:00+09:00",
+      "opp": "Gen.G Esports",
+      "oppCode": "GEN",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-116929376557102202",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "KeSPA Cup 토너먼트 스테이지",
+      "start": "2026-08-17T18:00+09:00",
+      "opp": "DN SOOPers",
+      "oppCode": "DNS",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/kespa_cup",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:3"
+      }
+    },
+    {
+      "id": "lol-115548147900619037",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 13주 차",
+      "start": "2026-08-21T19:00+09:00",
+      "opp": "kt Rolster",
+      "oppCode": "KT",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "2:1"
+      }
+    },
+    {
+      "id": "lol-115548147900553481",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 13주 차",
+      "start": "2026-08-23T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO3",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "0:2"
+      }
+    },
+    {
+      "id": "lol-117030752644841589",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2026-08-29T17:00+09:00",
+      "opp": "BNK FEARX",
+      "oppCode": "BFX",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:2"
+      }
+    },
+    {
+      "id": "lol-117030752644841607",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2026-09-02T17:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "2:3"
+      }
+    },
+    {
+      "id": "lol-117030752644841631",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2026-09-06T17:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": true,
+        "score": "3:1"
+      }
+    },
+    {
+      "id": "lol-117030752644841637",
+      "kind": "match",
+      "cat": "league",
+      "status": "confirmed",
+      "tour": "LCK 플레이오프",
+      "start": "2026-09-12T14:00+09:00",
+      "opp": "Hanwha Life Esports",
+      "oppCode": "HLE",
+      "bo": "BO5",
+      "streams": "lck_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/lck",
+      "auto": true,
+      "venue": "CHZZK 롤파크 (서울 종로구 그랑서울)",
+      "tickets": "lck_tickets",
+      "result": {
+        "win": false,
+        "score": "1:3"
+      }
+    },
+    {
+      "id": "lol-115660540726095015",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2026-10-24T08:00+09:00",
+      "opp": "LOS",
+      "oppCode": "LOS",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-115660540726095027",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2026-10-25T08:00+09:00",
+      "opp": "Dplus KIA",
+      "oppCode": "DK",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "0:1"
+      }
+    },
+    {
+      "id": "lol-115660540726095049",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2026-10-27T02:00+09:00",
+      "opp": "CTBC Flying Oyster",
+      "oppCode": "CFO",
+      "bo": "BO1",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "1:0"
+      }
+    },
+    {
+      "id": "lol-115660540726095061",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 스위스",
+      "start": "2026-10-29T05:00+09:00",
+      "opp": "Movistar KOI",
+      "oppCode": "MKOI",
+      "bo": "BO3",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "2:0"
+      }
+    },
+    {
+      "id": "lol-115660540726095103",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 8강",
+      "start": "2026-11-07T07:00+09:00",
+      "opp": "Karmine Corp",
+      "oppCode": "KC",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": true,
+        "score": "3:1"
+      }
+    },
+    {
+      "id": "lol-115660540726095121",
+      "kind": "match",
+      "cat": "intl",
+      "status": "confirmed",
+      "tour": "월드 챔피언십 4강",
+      "start": "2026-11-09T07:00+09:00",
+      "opp": "BILIBILI GAMING",
+      "oppCode": "BLG",
+      "bo": "BO5",
+      "streams": "intl_streams",
+      "source": "https://lolesports.com/ko-KR/leagues/worlds",
+      "auto": true,
+      "result": {
+        "win": false,
+        "score": "1:3"
+      }
     }
   ],
   "standings": {
