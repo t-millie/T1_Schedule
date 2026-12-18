@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .done .tg{font-weight:900;font-size:14px;white-space:nowrap}
 .done .tg.league{color:var(--red)}.done .tg.intl{color:var(--intl)}
 .ev .tg{font-weight:900;opacity:1}
-.mtg{display:block;font-weight:900;font-size:10.5px;letter-spacing:-.2px}
+.mtg{font-weight:900;margin-right:3px}
 
 .done .o{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .done .sc{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -93,7 +93,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .mc.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.mc.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
 .mc.league{background:var(--red)}.mc.intl{background:var(--intl)}.mc.ticket{background:var(--tk)}.mc.goods,.mc.fan{background:var(--ev)}
 .mc.past{background:var(--soft);color:var(--sub)}
-.mc .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .mq{display:inline-block;white-space:nowrap}
+.mc.mv{text-overflow:clip}
+.mc.mv .mq{animation:mq var(--t,6s) ease-in-out 2s infinite}
+@keyframes mq{0%,12%{transform:translateX(0)}50%,72%{transform:translateX(var(--d))}92%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.mc.mv{text-overflow:ellipsis}.mc.mv .mq{animation:none}}
 .mc.past.fan,.mc.past.goods{background:color-mix(in srgb,var(--ev) 14%,var(--bg));color:var(--ev)}.mc.past.ticket{background:color-mix(in srgb,var(--tk) 14%,var(--bg));color:var(--tk)}
 .mc.past .mtg.league{color:var(--red)}.mc.past .mtg.intl{color:var(--intl)}
 @media(min-width:700px){.wk{min-height:110px}.mc{font-size:12.5px}}
@@ -305,16 +309,7 @@ function renderAgenda(){
   return out + `</div>`;
 }
 
-function twoLines(t){
-  const w = String(t).split(' ');
-  if (w.length < 2) return esc(t);
-  let best = 1, score = 1e9;
-  for (let i=1;i<w.length;i++){ const m = Math.max(w.slice(0,i).join(' ').length, w.slice(i).join(' ').length); if (m < score) { score = m; best = i; } }
-  const parts = score > 4 && w.length > 2 ? w.slice(0,3) : [w.slice(0,best).join(' '), w.slice(best).join(' ')];
-  return parts.map(x => `<span class="ln">${esc(x)}</span>`).join('');
-}
 function mcLabel(e, one){
-  if (one && e.kind !== 'match') return twoLines(e.kind==='ticket' ? (e.short||'티켓') : (e.short||e.title));
   return `${e.s&&!e.allDay&&!e.past?'<span class="mt">'+esc(timeOf(e.s))+' </span>':''}${e.kind==='match'&&tag(e)?`<b class="mtg ${e.ty}">${tag(e)}</b>`:''}${esc(e.kind==='match'?abbr(e.opp)+(e.result?' '+e.result.score:''):e.kind==='ticket'?(e.short||'티켓'):(e.short||e.title))}`;
 }
 function renderMonth(){
@@ -351,12 +346,12 @@ function renderMonth(){
     const words = String(name).split(' ');
     if (list.every(x => x.a === x.b) && words.length >= list.length) {
       const per = Math.ceil(words.length / list.length);
-      list.forEach((x,i) => x.label = `<span class="ln">${esc(words.slice(i*per, (i+1)*per).join(' '))}</span>`);
-    } else list.forEach(x => { if (x.a === x.b) x.label = `<span class="ln">${esc(name)}</span>`; });
+      list.forEach((x,i) => x.label = esc(words.slice(i*per, (i+1)*per).join(' ')));
+    }
   }
   for (const {days, evs, n} of wkData) {
     const cells = days.map(([d,k],i) => `<div class="cell ${d.getUTCMonth()!==m-1?'out':''} ${k===todayKey?'now':''}" style="grid-column:${i+1};grid-row:1 / span ${n+2}"><div class="n">${d.getUTCDate()}</div></div>`).join('');
-    const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}">${x.label || mcLabel(x.e, x.b===x.a)}</button>`).join('');
+    const bars = evs.map(x => `<button class="mc ${x.e.ty} ${x.e.past?'past':''} ${x.b>x.a?'span':''} ${x.l?'cl':''} ${x.r?'cr':''}" style="grid-column:${x.a+1} / ${x.b+2};grid-row:${x.lane+2}" data-id="${esc(x.e.id)}"><span class="mq">${x.label || mcLabel(x.e)}</span></button>`).join('');
     weeks.push(`<div class="wk" style="grid-template-rows:28px repeat(${n},auto) minmax(6px,1fr)">${cells}${bars}</div>`);
   }
   return `<div class="mnav"><h2>${y}년 ${m}월</h2><button id="prevM" aria-label="이전 달">‹</button><button id="nextM" aria-label="다음 달">›</button></div>
@@ -438,6 +433,16 @@ function openSheet(id, fromHistory){
 function closeSheet(){ if (openId && history.state?.open) return history.back(); hideSheet(); }
 function hideSheet(){ openId = null; document.getElementById('sheet').classList.remove('on'); document.getElementById('scrim').classList.remove('on'); }
 
+// Month chips stay on one line; names that don't fit show the start, then slowly slide to the end.
+function slideLong(){
+  requestAnimationFrame(() => document.querySelectorAll('.mc').forEach(b => {
+    const q = b.querySelector('.mq'); if (!q) return;
+    const over = q.scrollWidth - (b.clientWidth - 8);
+    b.classList.toggle('mv', over > 1);
+    if (over > 1) { b.style.setProperty('--d', `-${over + 2}px`); b.style.setProperty('--t', `${Math.max(5, over / 8)}s`); }
+  }));
+}
+addEventListener('resize', () => { if (st.view === 'month') slideLong(); });
 function render(){
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===st.view));
   const cal = st.view==='agenda' || st.view==='month';
@@ -445,7 +450,7 @@ function render(){
   document.getElementById('view').hidden = !cal;
   document.getElementById('infoView').hidden = st.view!=='info';
   document.getElementById('todayBtn').hidden = !cal;
-  if (cal) { renderNext(); renderFilters(); document.getElementById('view').innerHTML = st.view==='agenda' ? renderAgenda() : renderMonth(); }
+  if (cal) { renderNext(); renderFilters(); document.getElementById('view').innerHTML = st.view==='agenda' ? renderAgenda() : renderMonth(); if (st.view==='month') slideLong(); }
   if (st.view==='info') renderInfo();
 }
 
@@ -471,7 +476,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `T1 경기 일정 · ${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 32 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 33 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -491,7 +496,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 })();
 </script>
 <script>
-const APP_VERSION = '32';
+const APP_VERSION = '33';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
