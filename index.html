@@ -547,7 +547,7 @@ addEventListener('keydown', e => {
 
 const u = new Date(D.updated);
 document.getElementById('upd').textContent = `${new Intl.DateTimeFormat('ko-KR',{timeZone:TZ,month:'long',day:'numeric'}).format(u)} 업데이트`;
-document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 3.3 · <a href="guide.html">설치 방법</a>`;
+document.getElementById('src').innerHTML = `경기 데이터 <a href="https://lolesports.com/ko-KR" target="_blank" rel="noopener">LoL Esports</a> · 버전 3.4 · <a href="guide.html">설치 방법</a>`;
 const qs = new URLSearchParams(location.search), q = qs.get('open');
 if (['agenda','month','info'].includes(qs.get('tab'))) st.view = qs.get('tab');
 if (!['agenda','month','info'].includes(st.view)) st.view = 'agenda';
@@ -571,7 +571,7 @@ setInterval(() => { if (st.view==='agenda'||st.view==='month') renderNext(); }, 
 const TABN = {agenda:'경기 일정', month:'캘린더', info:'팬 정보'};
 function countTab(){ const go = () => window.goatcounter?.count?.({path: 'tab/' + st.view, title: TABN[st.view] || st.view}); window.goatcounter?.count ? go() : addEventListener('load', go, {once:true}); }
 countTab();
-const APP_VERSION = '3.3';
+const APP_VERSION = '3.4';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {});
 // Auto-update: if a newer version is published, refresh once to load it.
 async function checkUpdate() {
