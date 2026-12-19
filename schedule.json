@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T06:51+09:00",
+  "updated": "2026-12-20T06:47+09:00",
   "links": {
     "lck_streams": [
       {
@@ -287,6 +287,19 @@
       "link": "https://www.instagram.com/p/DhAVLimpj_C/",
       "linkName": "이벤트 게시물",
       "source": "https://www.instagram.com/p/DhAVLimpj_C/"
+    },
+    {
+      "id": "zeus-bday-cafe-2027",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "제우스 생일 카페 Cafe 0131: For Zeus (Double L)",
+      "short": "제우스 생일 카페",
+      "start": "2027-01-27T00:00+09:00",
+      "end": "2027-01-31T00:00+09:00",
+      "allDay": true,
+      "place": "언더스탠드에비뉴 (서울 성동구 왕십리로 63)",
+      "map": "서울 성동구 왕십리로 63",
+      "note": "매일 11:00~22:00"
     },
     {
       "id": "lol-113780832453061249",
@@ -2663,19 +2676,6 @@
         "win": false,
         "score": "1:3"
       }
-    },
-    {
-      "id": "zeus-bday-cafe-2027",
-      "kind": "fan",
-      "status": "confirmed",
-      "title": "제우스 생일 카페 Cafe 0131: For Zeus (Double L)",
-      "short": "제우스 생일 카페",
-      "start": "2027-01-27T00:00+09:00",
-      "end": "2027-01-31T00:00+09:00",
-      "allDay": true,
-      "place": "언더스탠드에비뉴 (서울 성동구 왕십리로 63)",
-      "map": "서울 성동구 왕십리로 63",
-      "note": "매일 11:00~22:00"
     }
   ],
   "standings": {
