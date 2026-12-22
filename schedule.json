@@ -2678,23 +2678,6 @@
       }
     },
     {
-      "id": "t1-membership-2027",
-      "kind": "ticket",
-      "status": "confirmed",
-      "title": "2027 T1 멤버십 연간권 판매",
-      "short": "T1 멤버십",
-      "start": "2026-12-28T10:00+09:00",
-      "phase": "프리미엄 연간권 12/31까지 · 연간권 1/31까지",
-      "price": "프리미엄 118,900원 · 연간권 89,000원",
-      "note": "얼리버드 12/28~12/31 연간권 구매 시 1,000포인트 · 월 8,500원 정기 결제 상시",
-      "tickets": {
-        "name": "t1.fan",
-        "url": "https://t1.fan"
-      },
-      "link": "https://t1.fan",
-      "linkName": "t1.fan"
-    },
-    {
       "id": "faker-ama-2026",
       "kind": "fan",
       "status": "confirmed",
@@ -2706,6 +2689,44 @@
       "link": "https://www.sooplive.com/station/leesh2148/post/215962465",
       "linkName": "공지 게시물",
       "source": "https://www.sooplive.com/station/leesh2148/post/215962465"
+    },
+    {
+      "kind": "ticket",
+      "status": "confirmed",
+      "allDay": true,
+      "start": "2026-12-28T00:00+09:00",
+      "tickets": {
+        "name": "t1.fan",
+        "url": "https://t1.fan/contents/6b29ecb27dd3091c91972630"
+      },
+      "link": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "linkName": "멤버십 안내",
+      "source": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "id": "t1-membership-premium-2027",
+      "title": "2027 T1 멤버십 프리미엄 연간권 판매",
+      "short": "멤버십 프리미엄",
+      "end": "2026-12-31T00:00+09:00",
+      "price": "118,900원",
+      "note": "12/28 10:00 ~ 12/31 23:59 · 얼리버드 1,000포인트"
+    },
+    {
+      "kind": "ticket",
+      "status": "confirmed",
+      "allDay": true,
+      "start": "2026-12-28T00:00+09:00",
+      "tickets": {
+        "name": "t1.fan",
+        "url": "https://t1.fan/contents/6b29ecb27dd3091c91972630"
+      },
+      "link": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "linkName": "멤버십 안내",
+      "source": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "id": "t1-membership-annual-2027",
+      "title": "2027 T1 멤버십 연간권 판매",
+      "short": "멤버십 연간권",
+      "end": "2027-01-31T00:00+09:00",
+      "price": "89,000원",
+      "note": "12/28 10:00 ~ 1/31 23:59 · 12/31까지 구매 시 얼리버드 1,000포인트"
     }
   ],
   "standings": {
