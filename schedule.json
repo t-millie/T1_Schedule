@@ -2693,6 +2693,19 @@
       },
       "link": "https://t1.fan",
       "linkName": "t1.fan"
+    },
+    {
+      "id": "faker-ama-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "페이커 \"무엇이든 물어보세요!\" 방송",
+      "short": "페이커 AMA 방송",
+      "start": "2026-12-26T13:00+09:00",
+      "place": "SOOP 페이커 방송국",
+      "note": "질문은 12/25(금) 17:00까지 게시글 댓글로 접수",
+      "link": "https://www.sooplive.com/station/leesh2148/post/215962465",
+      "linkName": "공지 게시물",
+      "source": "https://www.sooplive.com/station/leesh2148/post/215962465"
     }
   ],
   "standings": {
