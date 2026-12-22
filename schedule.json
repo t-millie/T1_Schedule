@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:56+09:00",
+  "updated": "2026-12-23T06:54+09:00",
   "links": {
     "lck_streams": [
       {
@@ -300,6 +300,57 @@
       "place": "언더스탠드에비뉴 (서울 성동구 왕십리로 63)",
       "map": "서울 성동구 왕십리로 63",
       "note": "매일 11:00~22:00"
+    },
+    {
+      "id": "faker-ama-2026",
+      "kind": "fan",
+      "status": "confirmed",
+      "title": "페이커 \"무엇이든 물어보세요!\" 방송",
+      "short": "페이커 AMA 방송",
+      "start": "2026-12-26T13:00+09:00",
+      "place": "SOOP 페이커 방송국",
+      "note": "질문은 12/25(금) 17:00까지 게시글 댓글로 접수",
+      "link": "https://www.sooplive.com/station/leesh2148/post/215962465",
+      "linkName": "공지 게시물",
+      "source": "https://www.sooplive.com/station/leesh2148/post/215962465"
+    },
+    {
+      "kind": "ticket",
+      "status": "confirmed",
+      "allDay": true,
+      "start": "2026-12-28T00:00+09:00",
+      "tickets": {
+        "name": "t1.fan",
+        "url": "https://t1.fan/contents/6b29ecb27dd3091c91972630"
+      },
+      "link": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "linkName": "멤버십 안내",
+      "source": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "id": "t1-membership-premium-2027",
+      "title": "2027 T1 멤버십 프리미엄 연간권 판매",
+      "short": "멤버십 프리미엄",
+      "end": "2026-12-31T00:00+09:00",
+      "price": "118,900원",
+      "note": "12/28 10:00 ~ 12/31 23:59 · 얼리버드 1,000포인트"
+    },
+    {
+      "kind": "ticket",
+      "status": "confirmed",
+      "allDay": true,
+      "start": "2026-12-28T00:00+09:00",
+      "tickets": {
+        "name": "t1.fan",
+        "url": "https://t1.fan/contents/6b29ecb27dd3091c91972630"
+      },
+      "link": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "linkName": "멤버십 안내",
+      "source": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
+      "id": "t1-membership-annual-2027",
+      "title": "2027 T1 멤버십 연간권 판매",
+      "short": "멤버십 연간권",
+      "end": "2027-01-31T00:00+09:00",
+      "price": "89,000원",
+      "note": "12/28 10:00 ~ 1/31 23:59 · 12/31까지 구매 시 얼리버드 1,000포인트"
     },
     {
       "id": "lol-113780832453061249",
@@ -2676,57 +2727,6 @@
         "win": false,
         "score": "1:3"
       }
-    },
-    {
-      "id": "faker-ama-2026",
-      "kind": "fan",
-      "status": "confirmed",
-      "title": "페이커 \"무엇이든 물어보세요!\" 방송",
-      "short": "페이커 AMA 방송",
-      "start": "2026-12-26T13:00+09:00",
-      "place": "SOOP 페이커 방송국",
-      "note": "질문은 12/25(금) 17:00까지 게시글 댓글로 접수",
-      "link": "https://www.sooplive.com/station/leesh2148/post/215962465",
-      "linkName": "공지 게시물",
-      "source": "https://www.sooplive.com/station/leesh2148/post/215962465"
-    },
-    {
-      "kind": "ticket",
-      "status": "confirmed",
-      "allDay": true,
-      "start": "2026-12-28T00:00+09:00",
-      "tickets": {
-        "name": "t1.fan",
-        "url": "https://t1.fan/contents/6b29ecb27dd3091c91972630"
-      },
-      "link": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
-      "linkName": "멤버십 안내",
-      "source": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
-      "id": "t1-membership-premium-2027",
-      "title": "2027 T1 멤버십 프리미엄 연간권 판매",
-      "short": "멤버십 프리미엄",
-      "end": "2026-12-31T00:00+09:00",
-      "price": "118,900원",
-      "note": "12/28 10:00 ~ 12/31 23:59 · 얼리버드 1,000포인트"
-    },
-    {
-      "kind": "ticket",
-      "status": "confirmed",
-      "allDay": true,
-      "start": "2026-12-28T00:00+09:00",
-      "tickets": {
-        "name": "t1.fan",
-        "url": "https://t1.fan/contents/6b29ecb27dd3091c91972630"
-      },
-      "link": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
-      "linkName": "멤버십 안내",
-      "source": "https://t1.fan/contents/6b29ecb27dd3091c91972630",
-      "id": "t1-membership-annual-2027",
-      "title": "2027 T1 멤버십 연간권 판매",
-      "short": "멤버십 연간권",
-      "end": "2027-01-31T00:00+09:00",
-      "price": "89,000원",
-      "note": "12/28 10:00 ~ 1/31 23:59 · 12/31까지 구매 시 얼리버드 1,000포인트"
     }
   ],
   "standings": {
