@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//t1-milly//KO
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ohtnyc-t1-2026@t1-milly
+DTSTAMP:20261223T062130Z
+SUMMARY:OHTNYC x T1 컬렉션 팝업
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270107
+LOCATION:더현대 서울 B2 아이코닉 존 (서울 영등포구 여의대로 108)
+DESCRIPTION:스페셜 의류 컬렉션 · 선수 아이덴티티 커스텀 펜던트\n비공식 팬 제작 · 티밀리
+URL:https://www.instagram.com/t1lol/
+END:VEVENT
+END:VCALENDAR
